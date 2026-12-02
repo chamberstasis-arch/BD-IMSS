@@ -1,0 +1,247 @@
+hospitalizacion_id,cita_id,fecha_hora_ingreso,motivo_ingreso
+1,84,2025-12-07 07:15:00,"Edema facial, sibilancias e hipotensión tras exposición a alérgeno"
+2,87,2025-12-07 13:00:00,Sangrado activo moderado en herida cortante
+3,88,2025-12-07 20:45:00,Adormecimiento en plantas de ambos pies de 1 semana de evolución
+4,109,2025-12-08 20:15:00,"Eritema, calor local y edema progresivo en espalda"
+5,107,2025-12-09 01:00:00,Dolor lumbar en fosa renal derecha irradiado a ingle (cólico renal)
+6,152,2025-12-11 14:00:00,Inflamación y aumento de volumen en muñeca izquierda
+7,177,2025-12-13 04:15:00,Dolor cervical con tensión muscular con rigidez al despertar
+8,218,2025-12-15 23:30:00,Dolor en fosa ilíaca derecha de 48 horas de evolución
+9,222,2025-12-16 13:45:00,Comezón intensa y enrojecimiento en rostro y cuello
+10,256,2025-12-18 18:45:00,Exantema maculopapular pruriginoso generalizado
+11,307,2025-12-20 21:00:00,Fiebre persistente en paciente con quimioterapia reciente
+12,328,2025-12-22 08:45:00,Dolor articular crónico en rodilla izquierda con rigidez matutina
+13,349,2025-12-23 22:45:00,Flujo vaginal amarillo-verdoso espumoso con irritación
+14,356,2025-12-23 23:15:00,Ideas delirantes de persecución
+15,362,2025-12-24 21:45:00,Esputo hemoptoico (flema con estrías de sangre)
+16,416,2025-12-28 03:30:00,Dolor en fosa ilíaca izquierda de 48 horas de evolución
+17,434,2025-12-29 07:15:00,Disnea súbita en reposo de inicio agudo
+18,446,2025-12-29 16:30:00,Sangrado nasal leve recurrente de 1 semana de evolución
+19,452,2025-12-30 01:30:00,Pérdida súbita indolora de la visión en un ojo
+20,501,2026-01-01 05:45:00,Episodios de vértigo al girar la cabeza de 1 semana de evolución
+21,516,2026-01-02 07:30:00,Síncope durante el esfuerzo físico
+22,518,2026-01-02 12:00:00,Otalgia pulsátil intensa en oído derecho
+23,581,2026-01-06 21:30:00,Secreción láctea por pezón fuera de lactancia (galactorrea)
+24,583,2026-01-07 02:00:00,Dolor en epigastrio tipo ardoroso de inicio agudo e intensidad progresiva
+25,617,2026-01-09 12:15:00,Sensación de mareo al caminar que empeora con el estrés laboral
+26,622,2026-01-09 17:30:00,Tristeza persistente y llanto fácil la mayor parte del día
+27,673,2026-01-13 17:00:00,Inflamación y aumento de volumen en codo derecho
+28,741,2026-01-17 21:15:00,Sudoración nocturna profusa que empapa la ropa
+29,762,2026-01-19 09:15:00,Dolor en fosa ilíaca derecha de 48 horas de evolución
+30,769,2026-01-19 14:15:00,Dolor en epigastrio tipo ardoroso de inicio agudo e intensidad progresiva
+31,778,2026-01-20 13:30:00,Vómito de contenido gastroalimentario con intolerancia a la vía oral
+32,797,2026-01-22 15:15:00,Limitación funcional dolorosa en columna lumbar
+33,835,2026-01-24 14:15:00,"Edema facial, sibilancias e hipotensión tras exposición a alérgeno"
+34,911,2026-01-30 01:30:00,Parestesias (hormigueo) de intensidad severa refractaria a analgésicos
+35,917,2026-01-30 02:30:00,Opresión leve en el pecho al caminar rápido de 1 semana de evolución
+36,924,2026-01-30 19:45:00,Afonía completa posterior a cuadro gripal
+37,949,2026-02-01 13:00:00,Desviación de la comisura labial de inicio súbito
+38,971,2026-02-03 20:15:00,"Temblor, sudoración intensa y ansiedad por suspensión brusca de alcohol"
+39,992,2026-02-05 02:45:00,Dolor precordial opresivo con diaforesis fría y náusea
+40,1026,2026-02-06 14:45:00,Diplopía (visión doble) binocular de inicio reciente
+41,1044,2026-02-07 12:30:00,Dolor abdominal periumbilical de inicio agudo e intensidad progresiva
+42,1055,2026-02-07 23:00:00,Edema maleolar bilateral acompañado de disnea
+43,1062,2026-02-08 18:00:00,Dolor torácico opresivo retroesternal irradiado a brazo izquierdo
+44,1079,2026-02-09 22:30:00,Zumbido persistente en los oídos de 2 días de evolución
+45,1098,2026-02-10 21:30:00,Ortopnea (dificultad para respirar al acostarse) acompañada de sibilancias
+46,1115,2026-02-12 14:30:00,Sangrado activo moderado en herida cortante
+47,1141,2026-02-13 21:45:00,Dolor en hombro que impide elevar el brazo por encima de la cabeza
+48,1143,2026-02-14 07:30:00,Dolor localizado tras picadura de alacrán con parestesias locales
+49,1195,2026-02-17 07:15:00,Melena (evacuaciones negras fétidas)
+50,1227,2026-02-18 22:30:00,"Episodios de euforia extrema, verborrea y disminución de la necesidad de dormir"
+51,1237,2026-02-19 19:15:00,Obstrucción nasal crónica unilateral persistente
+52,1248,2026-02-20 15:30:00,Claudicación intermitente en pantorrillas al caminar
+53,1247,2026-02-20 19:45:00,Cefalea holocraneana de intensidad severa refractaria a analgésicos
+54,1273,2026-02-21 22:45:00,Dolor neuropático ardoroso de intensidad severa refractaria a analgésicos
+55,1290,2026-02-22 19:30:00,Distensión abdominal y meteorismo de inicio agudo e intensidad progresiva
+56,1318,2026-02-24 18:15:00,Ardor al orinar de 2 semanas de evolución
+57,1456,2026-03-06 12:30:00,Episodios de vértigo al girar la cabeza de 1 semana de evolución
+58,1472,2026-03-07 19:00:00,Dolor lumbar en fosa renal derecha irradiado a ingle (cólico renal)
+59,1497,2026-03-09 10:15:00,Dolor lumbar mecánico de 2 semanas de evolución
+60,1525,2026-03-11 04:00:00,Impotencia funcional completa tras caída sobre muñeca
+61,1554,2026-03-12 22:00:00,Evacuaciones diarreicas líquidas frecuentes con intolerancia a la vía oral
+62,1558,2026-03-13 14:00:00,Sensación de basurita en el ojo de 1 semana de evolución
+63,1620,2026-03-17 04:15:00,Sentimientos frecuentes de inutilidad o culpa excesiva
+64,1652,2026-03-20 08:30:00,Sangrado arterial pulsátil abundante en extremidad
+65,1655,2026-03-20 23:45:00,Dolor cervical con tensión muscular que limita actividades laborales
+66,1706,2026-03-23 22:15:00,Dolor en pantorrillas al caminar dos cuadras de evolución progresiva en el último mes
+67,1719,2026-03-25 05:15:00,Disnea paroxística nocturna de inicio agudo
+68,1731,2026-03-25 16:00:00,Mareo leve al ponerse de pie de inicio reciente
+69,1738,2026-03-26 12:30:00,Disfagia tanto a sólidos como a líquidos
+70,1752,2026-03-27 07:15:00,Dolor en epigastrio tipo ardoroso con irradiación hacia espalda
+71,1779,2026-03-29 01:15:00,Disnea paroxística nocturna acompañada de sibilancias
+72,1782,2026-03-29 08:15:00,Dolor dorsal interescapular de inicio agudo tras esfuerzo
+73,1793,2026-03-29 17:00:00,Sangrado activo moderado en herida cortante
+74,1798,2026-03-30 08:15:00,Dolor mecánico en rodilla izquierda que aumenta con el movimiento
+75,1805,2026-03-30 13:30:00,"Eritema, calor local y edema progresivo en pie derecho"
+76,1859,2026-04-02 21:15:00,Dolor mecánico en hombro derecho que aumenta con el movimiento
+77,1861,2026-04-03 10:15:00,Ortopnea (dificultad para respirar al acostarse) acompañada de sibilancias
+78,1868,2026-04-03 17:45:00,Acúfeno bilateral crónico
+79,1898,2026-04-05 09:30:00,Dolor de cabeza opresivo bilateral con respuesta parcial a analgésicos
+80,1995,2026-04-11 15:15:00,Sensación de piernas cansadas y pesadas que mejora con el reposo
+81,2051,2026-04-16 14:00:00,Adormecimiento en plantas de ambos pies de evolución crónica intermitente
+82,2063,2026-04-16 21:15:00,Disnea de pequeños esfuerzos de inicio agudo
+83,2108,2026-04-19 18:15:00,Ardor en la boca del estómago asociado a alimentos irritantes
+84,2133,2026-04-21 09:45:00,Percepción de moscas volantes (miodesopsias) y destellos luminosos (fotopsias)
+85,2143,2026-04-21 19:45:00,Sensación de falta de aire al caminar de 5 días de evolución
+86,2177,2026-04-23 19:45:00,Dolor mamario bilateral acompañado de malestar general
+87,2266,2026-04-29 15:15:00,Contracciones uterinas regulares dolorosas antes de la semana 37
+88,2347,2026-05-04 04:15:00,Equimosis y dolor postraumático en tobillo derecho
+89,2453,2026-05-11 02:30:00,Trismo y dolor intenso unilateral de garganta con voz gangosa
+90,2500,2026-05-13 18:45:00,Ardor al orinar de 2 semanas de evolución
+91,2515,2026-05-15 13:45:00,Petequias y equimosis espontáneas sin antecedente de traumatismo
+92,2524,2026-05-15 16:15:00,Lumbalgia aguda tras cargar objeto pesado
+93,2530,2026-05-15 18:45:00,Herida superficial dolorosa en pierna derecha
+94,2570,2026-05-19 15:15:00,Equimosis y dolor postraumático en muñeca derecha
+95,2575,2026-05-19 18:15:00,Tenesmo rectal persistente
+96,2648,2026-05-24 11:00:00,Masa inguinal irreductible muy dolorosa con náusea
+97,2660,2026-05-24 19:00:00,Dolor pleurítico punzante que aumenta con la inspiración profunda
+98,2676,2026-05-25 15:45:00,Sensación de inestabilidad o falseo de rodilla al caminar
+99,2708,2026-05-27 13:45:00,Temblor fino en reposo de mano dominante
+100,2707,2026-05-27 18:00:00,Estado de ánimo decaído y falta de motivación que afecta el rendimiento laboral o escolar
+101,2735,2026-05-28 15:15:00,Sensación súbita de miedo intenso a morir con opresión torácica
+102,2799,2026-05-31 23:15:00,Sudoración excesiva nocturna que afecta el rendimiento laboral o escolar
+103,2832,2026-06-03 15:30:00,Herida superficial dolorosa en región inguinal
+104,2856,2026-06-05 03:15:00,Melena (evacuaciones negras fétidas)
+105,2858,2026-06-05 09:15:00,Dolor en hipocondrio derecho tipo cólico con irradiación hacia espalda
+106,2911,2026-06-08 17:15:00,Disnea de pequeños esfuerzos acompañada de sibilancias
+107,2955,2026-06-11 18:00:00,Sensación de inestabilidad o falseo de rodilla al caminar
+108,2965,2026-06-12 12:15:00,Vómito de contenido gastroalimentario acompañado de dolor abdominal cólico
+109,2967,2026-06-12 14:45:00,Disnea de medianos esfuerzos de inicio agudo
+110,3003,2026-06-14 17:15:00,"Eritema, calor local y edema progresivo en pierna derecha"
+111,3033,2026-06-16 16:00:00,Limitación progresiva de arcos de movilidad en cadera
+112,3079,2026-06-19 11:30:00,Limitación funcional dolorosa en columna lumbar
+113,3106,2026-06-20 16:45:00,Ronquido nocturno intenso con pausas respiratorias presenciadas
+114,3111,2026-06-21 05:00:00,Equimosis y dolor postraumático en codo derecho
+115,3132,2026-06-21 22:15:00,Tos paroxística emetizante que empeora con el frío y el polvo
+116,3137,2026-06-22 10:15:00,Dolor en fosa ilíaca derecha tras ingesta de alimentos grasosos o irritantes
+117,3167,2026-06-23 17:30:00,Incapacidad para apoyar el pie izquierdo tras torcedura de tobillo
+118,3162,2026-06-23 18:00:00,Tiraje intercostal y uso de músculos accesorios
+119,3199,2026-06-24 22:45:00,"Eritema, calor local y edema progresivo en antebrazo derecho"
+120,3218,2026-06-26 00:00:00,Dificultad para conciliar el sueño de 3 semanas de evolución
+121,3219,2026-06-26 11:00:00,Limitación funcional dolorosa en tobillo izquierdo
+122,3235,2026-06-26 20:45:00,Dolor lumbar mecánico que limita actividades laborales
+123,3278,2026-06-29 20:15:00,Dolor abdominal difuso tipo cólico de 48 horas de evolución
+124,3289,2026-06-29 22:45:00,Tos persistente asociada a accesos de fatiga
+125,3305,2026-06-30 20:30:00,Asintomático (acude a renovación de receta resurtible)
+126,3313,2026-07-01 13:30:00,Dificultad para conciliar el sueño de 3 semanas de evolución
+127,3323,2026-07-02 13:15:00,Equimosis y dolor postraumático en codo derecho
+128,3347,2026-07-03 22:45:00,Dolor mecánico en rodilla izquierda que aumenta con el movimiento
+129,3349,2026-07-04 09:15:00,Deformidad evidente y crepitación ósea tras traumatismo en extremidad
+130,3376,2026-07-05 21:15:00,Dificultad para iniciar la micción de 2 semanas de evolución
+131,3387,2026-07-06 19:30:00,Equimosis y dolor postraumático en rodilla izquierda
+132,3393,2026-07-07 05:45:00,Ortopnea (dificultad para respirar al acostarse) de inicio agudo
+133,3394,2026-07-07 06:30:00,Dolor en hipocondrio derecho tipo cólico con irradiación hacia espalda
+134,3395,2026-07-07 09:00:00,Frialdad distal y palidez en pie izquierdo
+135,3452,2026-07-10 01:15:00,Disminución progresiva de la sensibilidad en plantas de los pies
+136,3474,2026-07-10 22:15:00,Mareo inespecífico con sensación de inestabilidad
+137,3560,2026-07-16 17:00:00,Pensamientos recurrentes de muerte sin plan estructurado
+138,3586,2026-07-18 15:15:00,Dolor frontal opresivo con rinorrea purulenta
+139,3601,2026-07-19 17:15:00,Dolor en fosa ilíaca izquierda tras ingesta de alimentos grasosos o irritantes
+140,3616,2026-07-20 07:00:00,Hormigueo en dedos de la mano derecha que empeora con el estrés laboral
+141,3619,2026-07-20 13:15:00,Equimosis y dolor postraumático en tobillo izquierdo
+142,3667,2026-07-24 14:30:00,Ortopnea (dificultad para respirar al acostarse) de evolución progresiva
+143,3685,2026-07-25 13:30:00,Cansancio persistente sin causa aparente acompañado de irritabilidad
+144,3791,2026-08-01 02:30:00,Estado de ánimo decaído y falta de motivación que afecta el rendimiento laboral o escolar
+145,3808,2026-08-02 17:30:00,Aumento progresivo del perímetro abdominal por líquido (ascitis)
+146,3837,2026-08-04 16:00:00,Sensación de opresión torácica con falta de aire nocturna
+147,3850,2026-08-05 17:00:00,Edema maleolar bilateral acompañado de disnea
+148,3844,2026-08-05 20:00:00,Estado de ánimo decaído y falta de motivación de más de 1 mes de evolución
+149,3877,2026-08-07 05:00:00,Debilidad muscular progresiva de intensidad severa refractaria a analgésicos
+150,3891,2026-08-08 06:45:00,Debilidad muscular progresiva de predominio vespertino
+151,3897,2026-08-08 21:15:00,Actividad uterina regular cada 5 minutos en embarazo de término
+152,3974,2026-08-13 20:30:00,Pérdida del apetito y debilidad que afecta el rendimiento laboral o escolar
+153,3983,2026-08-14 19:00:00,Pérdida del apetito y debilidad de 3 semanas de evolución
+154,3993,2026-08-14 23:45:00,Disnea de pequeños esfuerzos acompañada de sibilancias
+155,3995,2026-08-15 07:30:00,Diarrea con moco y sangre (disentería) acompañado de dolor abdominal cólico
+156,4034,2026-08-17 16:30:00,Dificultad para conciliar el sueño de 1 semana de evolución
+157,4045,2026-08-18 14:15:00,Parestesias (hormigueo) en miembro inferior izquierdo
+158,4116,2026-08-22 14:30:00,Hormigueo en dedos de la mano izquierda con respuesta parcial a analgésicos
+159,4120,2026-08-22 15:30:00,Disnea súbita en reposo de inicio agudo
+160,4121,2026-08-22 16:00:00,Incapacidad total para orinar con globo vesical doloroso
+161,4126,2026-08-22 18:45:00,Sensación de inestabilidad o falseo de rodilla al caminar
+162,4133,2026-08-23 04:45:00,Mareo leve al ponerse de pie de evolución progresiva en el último mes
+163,4166,2026-08-25 17:15:00,Dolor precordial de inicio súbito en reposo
+164,4179,2026-08-26 00:30:00,Asimetría facial súbita con imposibilidad para cerrar el ojo
+165,4180,2026-08-26 05:45:00,Náusea persistente con intolerancia a la vía oral
+166,4197,2026-08-27 01:30:00,Incapacidad total para orinar con globo vesical doloroso
+167,4257,2026-08-30 21:30:00,Presión dolorosa en frente y mejillas de predominio vespertino
+168,4311,2026-09-03 08:15:00,Dolor precordial acompañado de fatiga fácil
+169,4327,2026-09-04 04:45:00,Dolor precordial acompañado de disnea
+170,4326,2026-09-04 08:30:00,Sensación constante de nerviosismo y tensión que afecta el rendimiento laboral o escolar
+171,4335,2026-09-04 14:30:00,Pérdida de cabello en placas circulares lisas en cuero cabelludo
+172,4343,2026-09-04 20:30:00,Tos con flema amarillenta sin mejoría con automedicación
+173,4352,2026-09-05 04:15:00,Equimosis y dolor postraumático en hombro izquierdo
+174,4399,2026-09-07 18:30:00,Dolor en fosa ilíaca izquierda de inicio agudo e intensidad progresiva
+175,4408,2026-09-08 18:15:00,Dolor en epigastrio tipo ardoroso que cede parcialmente con analgésicos
+176,4410,2026-09-09 00:15:00,Hormigueo en dedos de la mano izquierda con respuesta parcial a analgésicos
+177,4416,2026-09-09 12:15:00,Latidos acelerados en reposo que mejora con el reposo
+178,4463,2026-09-12 09:00:00,Zumbido de cabeza y pesadez occipital que empeora con el estrés laboral
+179,4533,2026-09-17 01:15:00,Taquipnea persistente en reposo
+180,4539,2026-09-17 16:00:00,Dolor facial punzante tipo descarga eléctrica en hemicara izquierda
+181,4614,2026-09-21 18:45:00,Pérdida transitoria del estado de alerta tras traumatismo craneal
+182,4632,2026-09-22 15:00:00,Dificultad para conciliar el sueño de 3 semanas de evolución
+183,4646,2026-09-22 22:00:00,Dolor en hombro izquierdo al cargar de inicio agudo tras esfuerzo
+184,4647,2026-09-22 22:15:00,Inflamación y aumento de volumen en cadera derecha
+185,4685,2026-09-25 17:00:00,Dolor dorsal interescapular de 4 días de evolución
+186,4735,2026-09-27 17:00:00,Dolor mecánico en hombro izquierdo que aumenta con el movimiento
+187,4742,2026-09-28 00:00:00,Inflamación y aumento de volumen en cadera derecha
+188,4745,2026-09-28 02:45:00,Frialdad distal y palidez en pie izquierdo
+189,4756,2026-09-29 17:15:00,Ingurgitación yugular referida con fatiga extrema
+190,4770,2026-09-30 04:45:00,Estreñimiento con evacuaciones duras y escasas acompañado de fiebre
+191,4800,2026-10-01 19:00:00,Disnea de pequeños esfuerzos de inicio agudo
+192,4826,2026-10-03 08:15:00,Escalofríos intensos y piloerección
+193,4829,2026-10-03 15:00:00,Cansancio rápido al subir escaleras que mejora con el reposo
+194,4839,2026-10-03 23:45:00,Disnea paroxística nocturna de evolución progresiva
+195,4840,2026-10-04 05:30:00,Prurito generalizado intenso de predominio nocturno en pliegues y muñecas
+196,4859,2026-10-05 08:15:00,Rechazo al alimento y letargia en lactante
+197,4885,2026-10-07 02:30:00,Cefalea holocraneana de intensidad severa refractaria a analgésicos
+198,4912,2026-10-08 18:45:00,Hormigueo en dedos de la mano derecha que empeora con el estrés laboral
+199,4923,2026-10-09 13:15:00,Prurito anal intenso de predominio nocturno
+200,4940,2026-10-10 11:30:00,"Eritema, calor local y edema progresivo en tórax anterior"
+201,4965,2026-10-11 22:15:00,Disnea súbita en reposo de inicio agudo
+202,5059,2026-10-18 11:00:00,Fiebre persistente mayor a 39.5 °C que no cede con antipiréticos
+203,5070,2026-10-19 02:45:00,Dolor en fosa ilíaca derecha con irradiación hacia espalda
+204,5071,2026-10-19 07:45:00,"Edema facial, sibilancias e hipotensión tras exposición a alérgeno"
+205,5074,2026-10-19 15:15:00,Necesidad frecuente de orinar de 5 días de evolución
+206,5084,2026-10-20 15:45:00,Dolor abdominal difuso tipo cólico de inicio agudo e intensidad progresiva
+207,5111,2026-10-21 16:30:00,Disminución o ausencia de movimientos fetales percibidos
+208,5126,2026-10-22 18:30:00,Dolor en epigastrio tipo ardoroso de inicio agudo e intensidad progresiva
+209,5121,2026-10-22 20:00:00,Cansancio rápido al subir escaleras de 1 semana de evolución
+210,5137,2026-10-23 17:00:00,Hematuria macroscópica indolora
+211,5147,2026-10-23 18:45:00,Prurito anal intenso de predominio nocturno
+212,5160,2026-10-24 17:45:00,Necesidad frecuente de orinar de 5 días de evolución
+213,5171,2026-10-25 04:00:00,"Eritema, calor local y edema progresivo en cara"
+214,5191,2026-10-26 11:30:00,Estreñimiento con evacuaciones duras y escasas acompañado de fiebre
+215,5209,2026-10-27 19:00:00,Dolor en fosa ilíaca derecha de 48 horas de evolución
+216,5297,2026-11-02 01:30:00,Sangrado transvaginal postmenopáusico
+217,5338,2026-11-03 22:45:00,Sangrado transvaginal postmenopáusico
+218,5346,2026-11-04 20:15:00,Regurgitación ácida nocturna
+219,5387,2026-11-06 22:00:00,Cefalea pulsátil asociada a presión alta que mejora con el reposo
+220,5400,2026-11-08 03:15:00,Impotencia funcional completa tras caída sobre muñeca
+221,5420,2026-11-08 18:30:00,Herida superficial dolorosa en tórax anterior
+222,5426,2026-11-09 13:30:00,Cansancio rápido al subir escaleras en paciente con hipertensión conocida
+223,5435,2026-11-10 11:15:00,Pérdida del apetito y debilidad de 3 semanas de evolución
+224,5441,2026-11-10 16:00:00,Eritema y prurito localizado en región inguinal
+225,5505,2026-11-13 22:45:00,Palpitaciones que aumenta con la actividad física
+226,5517,2026-11-14 08:00:00,Cefalea en trueno de inicio súbito e intensidad máxima
+227,5550,2026-11-16 03:00:00,Hemiparesia súbita derecha (pérdida de fuerza en brazo y pierna)
+228,5551,2026-11-16 04:45:00,Cansancio persistente sin causa aparente de 1 semana de evolución
+229,5552,2026-11-16 08:15:00,Dolor precordial que aumenta con la actividad física
+230,5579,2026-11-17 16:00:00,Dolor articular crónico en hombro izquierdo con rigidez matutina
+231,5592,2026-11-18 15:00:00,Edema en miembros inferiores con signo de fóvea de varias semanas de evolución
+232,5588,2026-11-18 15:45:00,Masa inguinal irreductible muy dolorosa con náusea
+233,5603,2026-11-19 00:30:00,Oliguria (disminución marcada del volumen urinario en 24 h)
+234,5624,2026-11-20 17:45:00,Dolor neuropático ardoroso en miembro inferior izquierdo
+235,5631,2026-11-21 00:00:00,Dolor mecánico en rodilla derecha que aumenta con el movimiento
+236,5688,2026-11-24 15:00:00,Dolor generalizado de cuerpo y articulaciones de 3 semanas de evolución
+237,5715,2026-11-26 03:15:00,Asimetría facial súbita con imposibilidad para cerrar el ojo
+238,5726,2026-11-26 21:30:00,Sibilancias audibles a distancia
+239,5729,2026-11-27 07:45:00,Dolor precordial opresivo con diaforesis fría y náusea
+240,5737,2026-11-27 15:15:00,Dolor de garganta con fiebre de 1 semana de evolución
+241,5738,2026-11-27 16:15:00,Eructos frecuentes y aerofagia
+242,5748,2026-11-27 22:15:00,Polifagia (aumento marcado del apetito con pérdida de peso)
+243,5761,2026-11-29 03:00:00,Percepción de moscas volantes (miodesopsias) y destellos luminosos (fotopsias)
+244,5774,2026-11-30 09:00:00,Otorrea purulenta fétida en oído derecho
+245,5785,2026-12-01 01:30:00,Inflamación y aumento de volumen en columna lumbar
+246,5798,2026-12-01 15:30:00,Eructos frecuentes y aerofagia

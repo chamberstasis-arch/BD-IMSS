@@ -1,0 +1,10 @@
+tipo_nota_id,nombre,contexto
+1,Inicial,consulta
+2,Evolución,consulta
+3,Interconsulta,consulta
+4,Referencia,consulta
+5,Inicial,urgencias
+6,Evolución,urgencias
+7,Ingreso,hospitalización
+8,Evolución,hospitalización
+9,Egreso,hospitalización

@@ -1,0 +1,4 @@
+tipo_incapacidad_id,clave,nombre,descripcion
+1,INI,Inicial,Primer certificado del padecimiento
+2,SUB,Subsecuente,Continuación de una incapacidad previa
+3,REC,Recaída,Reaparición del padecimiento después del alta

@@ -1,0 +1,26 @@
+organo_id,umae_id,especialidad_principal,director,telefono,calle,numero,colonia,codigo_postal,ciudad,municipio,estado
+36,1,Especialidades Médico-Quirúrgicas,,55 5782 0129; 55 5724 5900,Calle Seris,S/N,La Raza,02990,Ciudad de México,Azcapotzalco,Ciudad de México
+37,2,Alta Especialidad General y Pediátrica,,55 5583 3646; 55 5724 5900,Circuito Interior Paseo de las Jacarandas,S/N,La Raza,02990,Ciudad de México,Azcapotzalco,Ciudad de México
+38,3,Ginecología y Obstetricia,,55 5724 5900; 55 5583 6408,Av. Vallejo Esq. Antonio Valeriano,S/N,La Raza,02990,Ciudad de México,Azcapotzalco,Ciudad de México
+39,4,"Traumatología, Ortopedia y Rehabilitación",,55 5754 6627; 55 5747 3500,Av. Colector 15,S/N,Magdalena de las Salinas,07760,Ciudad de México,Gustavo A. Madero,Ciudad de México
+40,5,Especialidades Médico-Quirúrgicas,,55 5627 6900; 55 5578 9521,Av. Cuauhtémoc,330,Doctores,06720,Ciudad de México,Cuauhtémoc,Ciudad de México
+41,6,Cardiología y Cirugía Cardiovascular,,55 5761 0969; 55 5627 6900,Av. Cuauhtémoc,330,Doctores,06720,Ciudad de México,Cuauhtémoc,Ciudad de México
+42,7,Pediatría de Alta Especialidad,,55 5627 6900; 55 5761 0258,Av. Cuauhtémoc,330,Doctores,06720,Ciudad de México,Cuauhtémoc,Ciudad de México
+43,8,Oncología Médica y Quirúrgica,,55 5761 0525; 55 5627 6900,Av. Cuauhtémoc,330,Doctores,06720,Ciudad de México,Cuauhtémoc,Ciudad de México
+44,9,Ginecología y Obstetricia,,55 5616 2591; 55 5616 2350,Eje 10 Sur Río Magdalena,289,Tizapán San Ángel,01090,Ciudad de México,Álvaro Obregón,Ciudad de México
+45,10,Traumatología y Ortopedia,,55 5373 8140; 55 5371 0800,Av. Lomas Verdes,52,Santa Cruz Acatlán,53150,Naucalpan de Juárez,Naucalpan de Juárez,Estado de México
+46,11,Especialidades Médico-Quirúrgicas,,33 3618 2760; 33 3668 3000,Calle Belisario Domínguez,1000,Independencia Oriente,44340,Guadalajara,Guadalajara,Jalisco
+47,12,Pediatría de Alta Especialidad,,33 3618 8318; 33 3618 8618,Calle Belisario Domínguez,735,Independencia Oriente,44340,Guadalajara,Guadalajara,Jalisco
+48,13,Ginecología y Obstetricia,,33 3617 1687; 33 3668 3000,Calle Belisario Domínguez,771,Independencia Oriente,44340,Guadalajara,Guadalajara,Jalisco
+49,14,Especialidades Médico-Quirúrgicas,,81 8371 4100; 81 8371 2031,Av. Fidel Velázquez y Av. Abraham Lincoln,S/N,Nueva Morelos,64180,Monterrey,Monterrey,Nuevo León
+50,15,Cardiología y Cirugía Cardiovascular,,81 8381 4813; 81 8399 4300,Av. Abraham Lincoln,S/N,Valle Verde 2do Sector,64360,Monterrey,Monterrey,Nuevo León
+51,16,Traumatología y Ortopedia,,81 8342 4371; 81 8150 3190,Av. Pino Suárez y Juan Ignacio Ramón,S/N,Monterrey Centro,64000,Monterrey,Monterrey,Nuevo León
+52,17,Ginecología y Obstetricia,,81 8344 1853; 81 8150 3132,Av. Constitución Esq. Av. Félix U. Gómez,S/N,Obrera,64010,Monterrey,Monterrey,Nuevo León
+53,18,Especialidades Médico-Quirúrgicas,,871 721 2893; 871 729 0800,Blvd. Revolución y Calle 27,S/N,Torreón Jardín,27200,Torreón,Torreón,Coahuila de Zaragoza
+54,19,Especialidades Médico-Quirúrgicas,,222 232 9029; 222 242 4520,Calle 2 Norte,2004,Centro,72000,Heroica Puebla de Zaragoza,Puebla,Puebla
+55,20,Traumatología y Ortopedia,,222 231 8410; 222 249 3099,Diagonal Defensores de la República,S/N,Amor,72140,Heroica Puebla de Zaragoza,Puebla,Puebla
+56,21,Especialidades Médico-Quirúrgicas,,477 717 3004; 477 717 4800,Blvd. Adolfo López Mateos,S/N,Los Paraísos,37328,León de los Aldama,León,Guanajuato
+57,22,"Ginecología, Obstetricia y Pediatría",,477 717 5076; 477 717 4800,Av. Paseo de los Insurgentes,S/N,Los Paraísos,37320,León de los Aldama,León,Guanajuato
+58,23,Especialidades Médico-Quirúrgicas,,644 414 4246; 644 414 4135,Calle del Seguro,S/N,Multifamiliares IMSS,85120,Ciudad Obregón,Cajeme,Sonora
+59,24,Especialidades Médico-Quirúrgicas,,229 934 2031; 229 934 3500,Av. Cuauhtémoc,S/N,Formando Hogar,91810,Veracruz,Veracruz,Veracruz de Ignacio de la Llave
+60,25,Especialidades Médico-Quirúrgicas,,999 922 5606; 999 922 5656,Calle 41 x 34 Ex Terrenos El Fénix,439,Industrial,97150,Mérida,Mérida,Yucatán

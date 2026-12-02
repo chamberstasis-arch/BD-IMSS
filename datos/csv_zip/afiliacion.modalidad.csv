@@ -1,0 +1,13 @@
+modalidad_id,clave,descripcion,regimen,permite_beneficiarios
+1,10,Trabajadores permanentes y eventuales de la ciudad (incluye personas trabajadoras independientes en esquema integral),Obligatorio,True
+2,17,Reversión de cuotas por subrogación de servicios,Obligatorio,True
+3,30,Productores de caña de azúcar,Obligatorio,True
+4,32,"Seguro facultativo para estudiantes de instituciones públicas de nivel medio superior, superior y posgrado",Voluntario,False
+5,33,Seguro de Salud para la Familia,Voluntario,True
+6,34,Personas trabajadoras del hogar (antes trabajadores domésticos),Obligatorio,True
+7,35,Patrones personas físicas con trabajadores asegurados a su servicio (incorporación voluntaria al régimen obligatorio),Voluntario,True
+8,38,"Trabajadores al servicio de las administraciones públicas de la Federación, entidades federativas y municipios (sin riesgos de trabajo)",Voluntario,True
+9,40,"Continuación voluntaria en el Régimen Obligatorio (solo seguros de Invalidez y Vida, y Retiro, Cesantía en Edad Avanzada y Vejez; sin servicio médico)",Voluntario,False
+10,42,"Trabajadores al servicio de las administraciones públicas de la Federación, entidades federativas y municipios (esquema integral con riesgos de trabajo)",Voluntario,True
+11,43,"Incorporación voluntaria del campo al Régimen Obligatorio (ejidatarios, comuneros, colonos y pequeños propietarios)",Voluntario,True
+12,44,"Trabajadores en industrias familiares y los independientes no asalariados (profesionales, comerciantes en pequeño y artesanos)",Voluntario,True

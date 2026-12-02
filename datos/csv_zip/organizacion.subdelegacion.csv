@@ -1,0 +1,135 @@
+subdelegacion_id,ooad_id,nombre,municipio
+1,1,Subdelegación Aguascalientes Norte,Aguascalientes
+2,1,Subdelegación Aguascalientes Sur,Aguascalientes
+3,2,Subdelegación Ensenada,Ensenada
+4,2,Subdelegación Mexicali,Mexicali
+5,2,Subdelegación San Luis Río Colorado,San Luis Río Colorado
+6,2,Subdelegación Tecate,Tecate
+7,2,Subdelegación Tijuana,Tijuana
+8,3,Subdelegación Cabo San Lucas,Los Cabos
+9,3,Subdelegación La Paz,La Paz
+10,4,Subdelegación Campeche,Campeche
+11,4,Subdelegación Ciudad del Carmen,Carmen
+12,5,Subdelegación Tapachula,Tapachula
+13,5,Subdelegación Tuxtla Gutiérrez,Tuxtla Gutiérrez
+14,6,Subdelegación Chihuahua,Chihuahua
+15,6,Subdelegación Cuauhtémoc,Cuauhtémoc
+16,6,Subdelegación Delicias,Delicias
+17,6,Subdelegación Hidalgo del Parral,Hidalgo del Parral
+18,6,Subdelegación Juárez 1,Juárez
+19,6,Subdelegación Juárez 2,Juárez
+20,6,Subdelegación Nuevo Casas Grandes,Nuevo Casas Grandes
+21,7,Subdelegación Ciudad Acuña,Acuña
+22,7,Subdelegación Monclova,Monclova
+23,7,Subdelegación Piedras Negras,Piedras Negras
+24,7,Subdelegación Sabinas,Sabinas
+25,7,Subdelegación Saltillo,Saltillo
+26,7,Subdelegación Torreón,Torreón
+27,8,Subdelegación Colima,Colima
+28,8,Subdelegación Manzanillo,Manzanillo
+29,8,Subdelegación Tecomán,Tecomán
+30,9,Subdelegación 1 Magdalena de las Salinas,Gustavo A. Madero
+31,9,Subdelegación 2 Santa María la Ribera,Cuauhtémoc
+32,9,Subdelegación 3 Polanco,Cuauhtémoc
+33,9,Subdelegación 4 Guerrero,Cuauhtémoc
+34,9,Subdelegación 5 Centro,Cuauhtémoc
+35,10,Subdelegación 6 Piedad Narvarte,Cuauhtémoc
+36,10,Subdelegación 7 Del Valle,Benito Juárez
+37,10,Subdelegación 8 San Ángel,Álvaro Obregón
+38,10,Subdelegación 9 Santa Anita,Iztapalapa
+39,10,Subdelegación 10 Churubusco,Iztapalapa
+40,11,Subdelegación Durango,Durango
+41,11,Subdelegación Gómez Palacio,Gómez Palacio
+42,12,Subdelegación Ecatepec,Ecatepec de Morelos
+43,12,Subdelegación Los Reyes La Paz,La Paz
+44,12,Subdelegación Tlalnepantla,Tlalnepantla de Baz
+45,13,Subdelegación Naucalpan,Naucalpan de Juárez
+46,13,Subdelegación Toluca,Toluca
+47,14,Subdelegación Celaya,Celaya
+48,14,Subdelegación Guanajuato,Guanajuato
+49,14,Subdelegación Irapuato,Irapuato
+50,14,Subdelegación León,León
+51,14,Subdelegación Salamanca,Salamanca
+52,15,Subdelegación Acapulco,Acapulco de Juárez
+53,15,Subdelegación Chilpancingo,Chilpancingo de los Bravo
+54,15,Subdelegación Iguala,Iguala de la Independencia
+55,15,Subdelegación Zihuatanejo,Zihuatanejo de Azueta
+56,16,Subdelegación Ciudad Sahagún,Tepeapulco
+57,16,Subdelegación Pachuca,Pachuca de Soto
+58,16,Subdelegación Tula de Allende,Tula de Allende
+59,16,Subdelegación Tulancingo,Tulancingo de Bravo
+60,17,Subdelegación Ciudad Guzmán,Zapotlán el Grande
+61,17,Subdelegación Hidalgo,Guadalajara
+62,17,Subdelegación Juárez,Guadalajara
+63,17,Subdelegación Libertad Reforma,Guadalajara
+64,17,Subdelegación Ocotlán,Ocotlán
+65,17,Subdelegación Puerto Vallarta,Puerto Vallarta
+66,17,Subdelegación Tepatitlán de Morelos,Tepatitlán de Morelos
+67,18,Subdelegación Lázaro Cárdenas,Lázaro Cárdenas
+68,18,Subdelegación Morelia,Morelia
+69,18,Subdelegación Uruapan,Uruapan
+70,18,Subdelegación Zamora,Zamora
+71,18,Subdelegación Zitácuaro,Zitácuaro
+72,19,Subdelegación Cuautla,Cuautla
+73,19,Subdelegación Cuernavaca,Cuernavaca
+74,19,Subdelegación Zacatepec,Zacatepec
+75,20,Subdelegación Bahía de Banderas,Bahía de Banderas
+76,20,Subdelegación Tepic,Tepic
+77,21,Subdelegación 1 Noroeste,Monterrey
+78,21,Subdelegación 2 Noreste,Monterrey
+79,21,Subdelegación 3 Suroeste,Monterrey
+80,21,Subdelegación 4 Sureste,Guadalupe
+81,21,Subdelegación Apodaca,Apodaca
+82,21,Subdelegación Montemorelos,Montemorelos
+83,22,Subdelegación Oaxaca,Oaxaca de Juárez
+84,22,Subdelegación Salina Cruz,Salina Cruz
+85,22,Subdelegación San Juan Bautista Tuxtepec,San Juan Bautista Tuxtepec
+86,22,Subdelegación Santa María Huatulco,Santa María Huatulco
+87,23,Subdelegación Izúcar de Matamoros,Izúcar de Matamoros
+88,23,Subdelegación Puebla Norte,Puebla
+89,23,Subdelegación Puebla Sur,Puebla
+90,23,Subdelegación Tehuacán,Tehuacán
+91,23,Subdelegación Teziutlán,Teziutlán
+92,24,Subdelegación Querétaro,Querétaro
+93,24,Subdelegación San Juan del Río,San Juan del Río
+94,25,Subdelegación Cancún,Benito Juárez
+95,25,Subdelegación Chetumal,Othón P. Blanco
+96,25,Subdelegación Playa del Carmen,Solidaridad
+97,26,Subdelegación Ciudad Valles,Ciudad Valles
+98,26,Subdelegación Matehuala,Matehuala
+99,26,Subdelegación San Luis Potosí Oriente,San Luis Potosí
+100,26,Subdelegación San Luis Potosí Poniente,San Luis Potosí
+101,27,Subdelegación Culiacán,Culiacán
+102,27,Subdelegación Guasave,Guasave
+103,27,Subdelegación Los Mochis,Ahome
+104,27,Subdelegación Mazatlán,Mazatlán
+105,28,Subdelegación Agua Prieta,Agua Prieta
+106,28,Subdelegación Caborca,Caborca
+107,28,Subdelegación Ciudad Obregón,Cajeme
+108,28,Subdelegación Guaymas,Guaymas
+109,28,Subdelegación Hermosillo,Hermosillo
+110,28,Subdelegación Nacozari de García,Nacozari de García
+111,28,Subdelegación Navojoa,Navojoa
+112,28,Subdelegación Nogales,Nogales
+113,29,Subdelegación Cárdenas,Cárdenas
+114,29,Subdelegación Villahermosa,Centro
+115,30,Subdelegación Ciudad Mante,El Mante
+116,30,Subdelegación Ciudad Victoria,Victoria
+117,30,Subdelegación Matamoros,Matamoros
+118,30,Subdelegación Nuevo Laredo,Nuevo Laredo
+119,30,Subdelegación Reynosa,Reynosa
+120,30,Subdelegación Tampico,Tampico
+121,31,Subdelegación Tlaxcala,Tlaxcala
+122,32,Subdelegación Lerdo de Tejada,San Andrés Tuxtla
+123,32,Subdelegación Martínez de la Torre,Martínez de la Torre
+124,32,Subdelegación Poza Rica,Poza Rica de Hidalgo
+125,32,Subdelegación Veracruz,Veracruz
+126,32,Subdelegación Xalapa,Xalapa
+127,33,Subdelegación Coatzacoalcos,Coatzacoalcos
+128,33,Subdelegación Córdoba,Córdoba
+129,33,Subdelegación Cosamaloapan,Cosamaloapan de Carpio
+130,33,Subdelegación Orizaba,Orizaba
+131,34,Subdelegación Mérida Norte,Mérida
+132,34,Subdelegación Mérida Sur,Mérida
+133,35,Subdelegación Ciudad de Zacatecas,Guadalupe
+134,35,Subdelegación Fresnillo,Fresnillo

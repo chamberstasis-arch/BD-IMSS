@@ -1,0 +1,479 @@
+egreso_id,indicacion
+1,Acudir a urgencias ante datos de alarma
+1,Tomar los medicamentos indicados
+2,Reposo relativo en casa
+2,Acudir a urgencias ante datos de alarma
+2,Tomar los medicamentos indicados
+3,Tomar los medicamentos indicados
+3,Acudir a urgencias ante datos de alarma
+4,Acudir a urgencias ante datos de alarma
+4,Dieta blanda
+5,Acudir a su UMF en 7 días
+5,Tomar los medicamentos indicados
+5,Dieta blanda
+6,Acudir a urgencias ante datos de alarma
+6,Dieta blanda
+7,Acudir a su UMF en 7 días
+8,Tomar los medicamentos indicados
+9,Dieta blanda
+9,Acudir a su UMF en 7 días
+9,Reposo relativo en casa
+10,Dieta blanda
+10,Tomar los medicamentos indicados
+11,Dieta blanda
+11,Acudir a su UMF en 7 días
+12,Acudir a urgencias ante datos de alarma
+12,Reposo relativo en casa
+12,Acudir a su UMF en 7 días
+13,Tomar los medicamentos indicados
+13,Dieta blanda
+14,Tomar los medicamentos indicados
+15,Tomar los medicamentos indicados
+15,Acudir a urgencias ante datos de alarma
+15,Acudir a su UMF en 7 días
+16,Dieta blanda
+16,Reposo relativo en casa
+17,Acudir a su UMF en 7 días
+17,Reposo relativo en casa
+18,Acudir a urgencias ante datos de alarma
+18,Reposo relativo en casa
+19,Acudir a su UMF en 7 días
+19,Tomar los medicamentos indicados
+19,Acudir a urgencias ante datos de alarma
+20,Acudir a su UMF en 7 días
+20,Tomar los medicamentos indicados
+21,Tomar los medicamentos indicados
+21,Reposo relativo en casa
+21,Acudir a su UMF en 7 días
+22,Dieta blanda
+22,Acudir a urgencias ante datos de alarma
+22,Reposo relativo en casa
+23,Acudir a su UMF en 7 días
+23,Dieta blanda
+24,Acudir a su UMF en 7 días
+25,Acudir a urgencias ante datos de alarma
+25,Acudir a su UMF en 7 días
+26,Reposo relativo en casa
+26,Acudir a su UMF en 7 días
+26,Tomar los medicamentos indicados
+27,Acudir a su UMF en 7 días
+28,Acudir a urgencias ante datos de alarma
+28,Dieta blanda
+29,Dieta blanda
+29,Reposo relativo en casa
+29,Tomar los medicamentos indicados
+30,Dieta blanda
+30,Acudir a urgencias ante datos de alarma
+30,Reposo relativo en casa
+31,Tomar los medicamentos indicados
+31,Acudir a su UMF en 7 días
+31,Reposo relativo en casa
+32,Acudir a su UMF en 7 días
+32,Dieta blanda
+33,Acudir a urgencias ante datos de alarma
+34,Acudir a urgencias ante datos de alarma
+35,Tomar los medicamentos indicados
+35,Reposo relativo en casa
+36,Reposo relativo en casa
+37,Reposo relativo en casa
+37,Dieta blanda
+38,Tomar los medicamentos indicados
+38,Acudir a urgencias ante datos de alarma
+38,Acudir a su UMF en 7 días
+39,Acudir a su UMF en 7 días
+40,Tomar los medicamentos indicados
+40,Acudir a urgencias ante datos de alarma
+41,Dieta blanda
+42,Tomar los medicamentos indicados
+42,Acudir a urgencias ante datos de alarma
+42,Acudir a su UMF en 7 días
+43,Reposo relativo en casa
+43,Tomar los medicamentos indicados
+43,Acudir a urgencias ante datos de alarma
+44,Acudir a urgencias ante datos de alarma
+45,Dieta blanda
+45,Acudir a urgencias ante datos de alarma
+46,Dieta blanda
+46,Acudir a urgencias ante datos de alarma
+46,Reposo relativo en casa
+47,Acudir a su UMF en 7 días
+48,Tomar los medicamentos indicados
+48,Reposo relativo en casa
+49,Acudir a su UMF en 7 días
+49,Reposo relativo en casa
+49,Dieta blanda
+50,Tomar los medicamentos indicados
+50,Acudir a su UMF en 7 días
+50,Acudir a urgencias ante datos de alarma
+51,Reposo relativo en casa
+51,Dieta blanda
+51,Acudir a su UMF en 7 días
+52,Reposo relativo en casa
+52,Tomar los medicamentos indicados
+52,Acudir a su UMF en 7 días
+53,Acudir a su UMF en 7 días
+53,Dieta blanda
+53,Tomar los medicamentos indicados
+54,Acudir a urgencias ante datos de alarma
+55,Tomar los medicamentos indicados
+56,Acudir a su UMF en 7 días
+57,Acudir a su UMF en 7 días
+57,Reposo relativo en casa
+57,Acudir a urgencias ante datos de alarma
+58,Reposo relativo en casa
+58,Acudir a su UMF en 7 días
+58,Acudir a urgencias ante datos de alarma
+59,Acudir a su UMF en 7 días
+59,Tomar los medicamentos indicados
+59,Reposo relativo en casa
+60,Acudir a su UMF en 7 días
+60,Reposo relativo en casa
+60,Tomar los medicamentos indicados
+61,Dieta blanda
+61,Acudir a su UMF en 7 días
+61,Acudir a urgencias ante datos de alarma
+62,Tomar los medicamentos indicados
+63,Reposo relativo en casa
+63,Acudir a su UMF en 7 días
+63,Tomar los medicamentos indicados
+64,Tomar los medicamentos indicados
+64,Dieta blanda
+64,Acudir a su UMF en 7 días
+65,Dieta blanda
+66,Dieta blanda
+66,Acudir a su UMF en 7 días
+66,Reposo relativo en casa
+67,Tomar los medicamentos indicados
+67,Acudir a su UMF en 7 días
+68,Acudir a su UMF en 7 días
+68,Tomar los medicamentos indicados
+69,Acudir a urgencias ante datos de alarma
+70,Tomar los medicamentos indicados
+71,Reposo relativo en casa
+72,Acudir a urgencias ante datos de alarma
+72,Reposo relativo en casa
+73,Dieta blanda
+73,Acudir a urgencias ante datos de alarma
+73,Acudir a su UMF en 7 días
+74,Acudir a su UMF en 7 días
+74,Acudir a urgencias ante datos de alarma
+74,Reposo relativo en casa
+75,Acudir a su UMF en 7 días
+75,Reposo relativo en casa
+75,Tomar los medicamentos indicados
+76,Acudir a su UMF en 7 días
+76,Dieta blanda
+76,Acudir a urgencias ante datos de alarma
+77,Acudir a su UMF en 7 días
+77,Acudir a urgencias ante datos de alarma
+78,Acudir a su UMF en 7 días
+79,Reposo relativo en casa
+79,Tomar los medicamentos indicados
+80,Acudir a urgencias ante datos de alarma
+81,Acudir a urgencias ante datos de alarma
+82,Dieta blanda
+83,Tomar los medicamentos indicados
+84,Acudir a urgencias ante datos de alarma
+84,Tomar los medicamentos indicados
+84,Reposo relativo en casa
+85,Dieta blanda
+86,Reposo relativo en casa
+86,Acudir a su UMF en 7 días
+87,Acudir a su UMF en 7 días
+87,Acudir a urgencias ante datos de alarma
+88,Acudir a urgencias ante datos de alarma
+88,Reposo relativo en casa
+88,Dieta blanda
+89,Acudir a su UMF en 7 días
+89,Reposo relativo en casa
+90,Tomar los medicamentos indicados
+90,Acudir a su UMF en 7 días
+90,Reposo relativo en casa
+91,Acudir a urgencias ante datos de alarma
+92,Acudir a urgencias ante datos de alarma
+92,Reposo relativo en casa
+92,Dieta blanda
+93,Dieta blanda
+93,Tomar los medicamentos indicados
+94,Acudir a su UMF en 7 días
+95,Tomar los medicamentos indicados
+96,Tomar los medicamentos indicados
+96,Acudir a su UMF en 7 días
+96,Dieta blanda
+97,Acudir a urgencias ante datos de alarma
+97,Acudir a su UMF en 7 días
+98,Dieta blanda
+98,Acudir a su UMF en 7 días
+99,Reposo relativo en casa
+99,Acudir a urgencias ante datos de alarma
+99,Dieta blanda
+100,Acudir a su UMF en 7 días
+100,Tomar los medicamentos indicados
+100,Acudir a urgencias ante datos de alarma
+101,Tomar los medicamentos indicados
+101,Reposo relativo en casa
+102,Dieta blanda
+102,Tomar los medicamentos indicados
+102,Acudir a urgencias ante datos de alarma
+103,Acudir a urgencias ante datos de alarma
+103,Tomar los medicamentos indicados
+103,Dieta blanda
+104,Tomar los medicamentos indicados
+105,Dieta blanda
+105,Reposo relativo en casa
+105,Tomar los medicamentos indicados
+106,Tomar los medicamentos indicados
+107,Acudir a su UMF en 7 días
+107,Tomar los medicamentos indicados
+108,Acudir a su UMF en 7 días
+109,Dieta blanda
+109,Acudir a su UMF en 7 días
+109,Acudir a urgencias ante datos de alarma
+110,Tomar los medicamentos indicados
+110,Acudir a su UMF en 7 días
+111,Acudir a su UMF en 7 días
+111,Acudir a urgencias ante datos de alarma
+112,Acudir a urgencias ante datos de alarma
+112,Dieta blanda
+112,Acudir a su UMF en 7 días
+113,Reposo relativo en casa
+114,Dieta blanda
+115,Reposo relativo en casa
+115,Acudir a urgencias ante datos de alarma
+115,Dieta blanda
+116,Tomar los medicamentos indicados
+116,Reposo relativo en casa
+116,Acudir a urgencias ante datos de alarma
+117,Reposo relativo en casa
+118,Acudir a urgencias ante datos de alarma
+118,Dieta blanda
+119,Tomar los medicamentos indicados
+119,Acudir a urgencias ante datos de alarma
+119,Acudir a su UMF en 7 días
+120,Tomar los medicamentos indicados
+120,Dieta blanda
+121,Acudir a urgencias ante datos de alarma
+122,Acudir a su UMF en 7 días
+122,Tomar los medicamentos indicados
+123,Acudir a su UMF en 7 días
+124,Tomar los medicamentos indicados
+124,Reposo relativo en casa
+124,Acudir a urgencias ante datos de alarma
+125,Dieta blanda
+126,Dieta blanda
+126,Reposo relativo en casa
+127,Dieta blanda
+127,Acudir a urgencias ante datos de alarma
+127,Reposo relativo en casa
+128,Dieta blanda
+129,Acudir a su UMF en 7 días
+129,Tomar los medicamentos indicados
+129,Acudir a urgencias ante datos de alarma
+130,Acudir a urgencias ante datos de alarma
+131,Reposo relativo en casa
+131,Acudir a su UMF en 7 días
+131,Acudir a urgencias ante datos de alarma
+132,Tomar los medicamentos indicados
+132,Dieta blanda
+132,Reposo relativo en casa
+133,Tomar los medicamentos indicados
+133,Dieta blanda
+133,Acudir a urgencias ante datos de alarma
+134,Acudir a urgencias ante datos de alarma
+134,Reposo relativo en casa
+135,Dieta blanda
+135,Reposo relativo en casa
+136,Tomar los medicamentos indicados
+137,Dieta blanda
+137,Acudir a urgencias ante datos de alarma
+138,Tomar los medicamentos indicados
+139,Tomar los medicamentos indicados
+140,Dieta blanda
+140,Reposo relativo en casa
+140,Tomar los medicamentos indicados
+141,Tomar los medicamentos indicados
+141,Dieta blanda
+142,Reposo relativo en casa
+142,Tomar los medicamentos indicados
+142,Dieta blanda
+143,Acudir a su UMF en 7 días
+144,Acudir a urgencias ante datos de alarma
+144,Reposo relativo en casa
+145,Acudir a urgencias ante datos de alarma
+146,Acudir a urgencias ante datos de alarma
+147,Tomar los medicamentos indicados
+147,Acudir a su UMF en 7 días
+148,Dieta blanda
+148,Reposo relativo en casa
+149,Acudir a su UMF en 7 días
+149,Reposo relativo en casa
+150,Acudir a su UMF en 7 días
+151,Dieta blanda
+151,Acudir a su UMF en 7 días
+151,Reposo relativo en casa
+152,Acudir a urgencias ante datos de alarma
+153,Reposo relativo en casa
+153,Tomar los medicamentos indicados
+153,Acudir a urgencias ante datos de alarma
+154,Acudir a urgencias ante datos de alarma
+155,Acudir a su UMF en 7 días
+155,Dieta blanda
+156,Acudir a urgencias ante datos de alarma
+156,Acudir a su UMF en 7 días
+156,Reposo relativo en casa
+157,Dieta blanda
+158,Acudir a urgencias ante datos de alarma
+159,Dieta blanda
+159,Reposo relativo en casa
+159,Tomar los medicamentos indicados
+160,Reposo relativo en casa
+160,Acudir a urgencias ante datos de alarma
+160,Tomar los medicamentos indicados
+161,Tomar los medicamentos indicados
+162,Tomar los medicamentos indicados
+163,Dieta blanda
+163,Acudir a urgencias ante datos de alarma
+164,Dieta blanda
+164,Reposo relativo en casa
+164,Tomar los medicamentos indicados
+165,Tomar los medicamentos indicados
+165,Dieta blanda
+165,Acudir a su UMF en 7 días
+166,Acudir a su UMF en 7 días
+166,Reposo relativo en casa
+167,Dieta blanda
+167,Acudir a urgencias ante datos de alarma
+168,Tomar los medicamentos indicados
+168,Acudir a su UMF en 7 días
+169,Dieta blanda
+169,Acudir a su UMF en 7 días
+169,Acudir a urgencias ante datos de alarma
+170,Acudir a su UMF en 7 días
+171,Reposo relativo en casa
+172,Dieta blanda
+172,Tomar los medicamentos indicados
+172,Acudir a urgencias ante datos de alarma
+173,Acudir a urgencias ante datos de alarma
+174,Tomar los medicamentos indicados
+174,Reposo relativo en casa
+174,Acudir a urgencias ante datos de alarma
+175,Dieta blanda
+175,Reposo relativo en casa
+176,Acudir a su UMF en 7 días
+177,Acudir a su UMF en 7 días
+177,Acudir a urgencias ante datos de alarma
+178,Acudir a urgencias ante datos de alarma
+179,Dieta blanda
+179,Acudir a urgencias ante datos de alarma
+180,Acudir a urgencias ante datos de alarma
+181,Acudir a urgencias ante datos de alarma
+182,Tomar los medicamentos indicados
+182,Reposo relativo en casa
+183,Dieta blanda
+184,Acudir a su UMF en 7 días
+184,Acudir a urgencias ante datos de alarma
+185,Acudir a urgencias ante datos de alarma
+185,Reposo relativo en casa
+186,Reposo relativo en casa
+187,Dieta blanda
+188,Acudir a su UMF en 7 días
+188,Reposo relativo en casa
+189,Acudir a urgencias ante datos de alarma
+190,Acudir a su UMF en 7 días
+191,Tomar los medicamentos indicados
+192,Tomar los medicamentos indicados
+192,Acudir a su UMF en 7 días
+192,Reposo relativo en casa
+193,Tomar los medicamentos indicados
+194,Reposo relativo en casa
+194,Tomar los medicamentos indicados
+195,Reposo relativo en casa
+195,Acudir a urgencias ante datos de alarma
+196,Reposo relativo en casa
+196,Acudir a su UMF en 7 días
+196,Tomar los medicamentos indicados
+197,Tomar los medicamentos indicados
+198,Dieta blanda
+199,Reposo relativo en casa
+199,Tomar los medicamentos indicados
+199,Acudir a urgencias ante datos de alarma
+200,Reposo relativo en casa
+201,Tomar los medicamentos indicados
+202,Acudir a urgencias ante datos de alarma
+203,Acudir a su UMF en 7 días
+204,Dieta blanda
+204,Tomar los medicamentos indicados
+204,Reposo relativo en casa
+205,Reposo relativo en casa
+206,Acudir a su UMF en 7 días
+207,Acudir a urgencias ante datos de alarma
+207,Reposo relativo en casa
+208,Tomar los medicamentos indicados
+208,Dieta blanda
+209,Acudir a urgencias ante datos de alarma
+209,Dieta blanda
+209,Tomar los medicamentos indicados
+210,Reposo relativo en casa
+211,Acudir a urgencias ante datos de alarma
+211,Dieta blanda
+212,Reposo relativo en casa
+212,Acudir a su UMF en 7 días
+212,Tomar los medicamentos indicados
+213,Dieta blanda
+213,Reposo relativo en casa
+214,Reposo relativo en casa
+215,Dieta blanda
+215,Tomar los medicamentos indicados
+216,Dieta blanda
+217,Dieta blanda
+217,Acudir a su UMF en 7 días
+217,Acudir a urgencias ante datos de alarma
+218,Acudir a su UMF en 7 días
+219,Tomar los medicamentos indicados
+220,Acudir a su UMF en 7 días
+220,Dieta blanda
+221,Acudir a urgencias ante datos de alarma
+221,Reposo relativo en casa
+221,Dieta blanda
+222,Acudir a su UMF en 7 días
+222,Reposo relativo en casa
+223,Acudir a su UMF en 7 días
+223,Dieta blanda
+223,Tomar los medicamentos indicados
+224,Reposo relativo en casa
+225,Reposo relativo en casa
+225,Acudir a su UMF en 7 días
+225,Dieta blanda
+226,Acudir a urgencias ante datos de alarma
+227,Dieta blanda
+227,Acudir a su UMF en 7 días
+228,Reposo relativo en casa
+228,Tomar los medicamentos indicados
+228,Acudir a urgencias ante datos de alarma
+229,Acudir a urgencias ante datos de alarma
+230,Dieta blanda
+230,Reposo relativo en casa
+231,Reposo relativo en casa
+231,Dieta blanda
+231,Tomar los medicamentos indicados
+232,Reposo relativo en casa
+232,Dieta blanda
+232,Acudir a su UMF en 7 días
+233,Acudir a urgencias ante datos de alarma
+233,Tomar los medicamentos indicados
+233,Reposo relativo en casa
+234,Dieta blanda
+234,Reposo relativo en casa
+234,Acudir a urgencias ante datos de alarma
+235,Reposo relativo en casa
+235,Tomar los medicamentos indicados
+236,Acudir a su UMF en 7 días
+236,Tomar los medicamentos indicados
+237,Tomar los medicamentos indicados
+238,Tomar los medicamentos indicados
+238,Reposo relativo en casa
+239,Acudir a urgencias ante datos de alarma
+239,Dieta blanda
+240,Acudir a su UMF en 7 días
+241,Dieta blanda
+242,Tomar los medicamentos indicados

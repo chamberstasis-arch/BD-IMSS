@@ -1,0 +1,56 @@
+estudio_id,area_medica_id,nombre,tipo
+1,45,Biometría Hemática Completa (BHC),laboratorio
+2,45,Velocidad de Sedimentación Globular (VSG),laboratorio
+3,45,Recuento de Reticulocitos,laboratorio
+4,45,Grupo Sanguíneo y Factor Rh,laboratorio
+5,45,"Tiempos de Coagulación (TP, TTPa e INR)",laboratorio
+6,45,Dímero D Cuantitativo,laboratorio
+7,45,Fibrinógeno Plasmático,laboratorio
+8,45,Glucosa Sérica en Ayunas,laboratorio
+9,45,Química Sanguínea de 3 Elementos,laboratorio
+10,45,Química Sanguínea de 6 Elementos,laboratorio
+11,45,Hemoglobina Glucosilada (HbA1c),laboratorio
+12,45,Curva de Tolerancia a la Glucosa Oral (CTGO 75 g),laboratorio
+13,45,Perfil de Lípidos Completo,laboratorio
+14,45,Pruebas de Función Hepática (PFH),laboratorio
+15,45,Electrolitos Séricos,laboratorio
+16,45,Pruebas de Función Renal,laboratorio
+17,45,Enzimas Pancreáticas (Amilasa y Lipasa),laboratorio
+18,45,Perfil de Hierro Completo,laboratorio
+19,45,Proteínas Totales y Relación Albúmina/Globulina,laboratorio
+20,45,Perfil de Enzimas Cardíacas y Biomarcadores,laboratorio
+21,45,Gasometría Arterial,laboratorio
+22,45,Perfil Tiroideo Completo,laboratorio
+23,45,Fracción Beta de Gonadotropina Coriónica Humana (Beta-hCG),laboratorio
+24,45,Prolactina Sérica,laboratorio
+25,45,Cortisol Sérico Matutino,laboratorio
+26,45,Insulina Basal e Índice HOMA-IR,laboratorio
+27,45,Examen General de Orina (EGO),laboratorio
+28,45,Microalbuminuria y Relación Albúmina/Creatinina en Orina,laboratorio
+29,45,Depuración de Creatinina en Orina de 24 Horas,laboratorio
+30,45,Coproparasitoscópico Seriado (3 Muestras),laboratorio
+31,45,Coprológico General y Sangre Oculta en Heces,laboratorio
+32,45,Reacciones Febriles,laboratorio
+33,45,VDRL (Serología para Sífilis),laboratorio
+34,45,Serología para VIH 1 y 2 (Tamizaje),laboratorio
+35,45,Panel Viral de Hepatitis (VHB y VHC),laboratorio
+36,45,"Perfil Reumático e Inflamatorio (PCR, FR, ASLO)",laboratorio
+37,45,Antígeno Prostático Específico (APE Total y Libre),laboratorio
+38,45,Prueba Inmunológica de Embarazo en Orina (PIE),laboratorio
+39,45,Perfil Prenatal Básico IMSS,laboratorio
+40,45,Urocultivo con Antibiograma,laboratorio
+41,45,Cultivo de Exudado Faríngeo con Antibiograma,laboratorio
+42,45,Coprocultivo con Antibiograma,laboratorio
+43,45,Baciloscopía en Expectoración (BAAR Seriada),laboratorio
+44,47,Citología Cervical (Papanicolaou),laboratorio
+45,46,Radiografía de Tórax (PA y Lateral),gabinete
+46,46,Radiografía Simple de Abdomen,gabinete
+47,46,Radiografía Ósea / Extremidades (AP y Lateral),gabinete
+48,46,Ultrasonido Abdominal Total,gabinete
+49,46,Ultrasonido Obstétrico,gabinete
+50,46,Ultrasonido Pélvico / Ginecológico,gabinete
+51,46,Mastografía Bilateral,gabinete
+52,46,Tomografía Axial Computarizada (TAC),gabinete
+53,46,Resonancia Magnética Nuclear (RMN),gabinete
+54,18,Electrocardiograma en Reposo de 12 Derivaciones (ECG),gabinete
+55,26,Espirometría Basal y Postbroncodilatador,gabinete

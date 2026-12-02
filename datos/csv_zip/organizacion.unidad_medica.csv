@@ -1,0 +1,1488 @@
+unidad_medica_id,tipo_unidad_medica_id,organo_id,numero_unidad,nombre,hora_apertura,hora_cierre,calle,numero,colonia,codigo_postal,ciudad,municipio,estado
+1,1,1,1,UMF 1 Aguascalientes,08:00,20:00,Boulevard José María Chávez,1202,Lindavista,20270,Aguascalientes,Aguascalientes,Aguascalientes
+2,1,1,10,UMF 10 Aguascalientes,08:00,20:00,Avenida Convención de 1914 Norte,102,Industrial,20030,Aguascalientes,Aguascalientes,Aguascalientes
+3,1,1,11,UMF 11 Aguascalientes,08:00,20:00,Avenida Mariano Hidalgo,510,Morelos I,20198,Aguascalientes,Aguascalientes,Aguascalientes
+4,1,1,12,UMF 12 Aguascalientes,08:00,20:00,Avenida Valle de los Romeros,1603,Villa de Nuestra Señora de la Asunción,20126,Aguascalientes,Aguascalientes,Aguascalientes
+5,1,1,2,UMF 2 Rincón de Romos,08:00,20:00,Avenida Insurgentes,126,Centro Rincón de Romos,20400,Rincon de Romos,Rincon de Romos,Aguascalientes
+6,1,1,3,UMF 3 Pabellón Arteaga,08:00,20:00,Avenida Revolución,S/N,Zona Centro,20670,Pabellon de Arteaga,Pabellon de Arteaga,Aguascalientes
+7,1,1,4,UMF 4 Calvillo,08:00,20:00,Avenida Rodolfo Landeros,320,Bugambilias,20800,Calvillo,Calvillo,Aguascalientes
+8,1,1,5,UMF 5 Asientos,08:00,20:00,Avenida Nicolás Bravo,1,INFONAVIT,20715,Asientos,Asientos,Aguascalientes
+9,1,1,6,UMF 6 Jesús María,08:00,20:00,Avenida Agua Potable,S/N,Agua Clara,20924,Jesus Maria,Jesus Maria,Aguascalientes
+10,1,1,7,UMF 7 San Marcos,08:00,20:00,Avenida Aguascalientes,603,San Marcos,20070,Aguascalientes,Aguascalientes,Aguascalientes
+11,1,1,8,UMF 8 Aguascalientes,08:00,20:00,Avenida Alameda,702,Del Trabajo,20180,Aguascalientes,Aguascalientes,Aguascalientes
+12,1,1,9,UMF 9 Aguascalientes,08:00,20:00,Avenida Siglo XXI,301,Municipio Libre,20199,Aguascalientes,Aguascalientes,Aguascalientes
+13,13,1,1,HGZ 1 Aguascalientes,00:00,23:59,Boulevard José María Chávez,1202,Lindavista,20270,Aguascalientes,Aguascalientes,Aguascalientes
+14,13,1,2,HGZ 2 Aguascalientes,00:00,23:59,Avenida los Conos,102,Ojocaliente,20190,Aguascalientes,Aguascalientes,Aguascalientes
+15,13,1,3,HGZ 3 Jesús María,00:00,23:59,Prolongación Gral. Ignacio Zaragoza,905,Jesús María,20908,Jesus Maria,Jesus Maria,Aguascalientes
+16,22,1,1,UMAA 1 Aguascalientes (AUT),08:00,20:00,Avenida Convención de 1914 Norte,102,Industrial,20030,Aguascalientes,Aguascalientes,Aguascalientes
+17,1,2,11,UMF 11 El Sauzal,08:00,20:00,Carretera Transpeninsular,S/N,El Sauzal,22760,El Sauzal de Rodriguez,Ensenada,Baja California
+18,1,2,14,UMF 14 Valle Guadalupe,08:00,20:00,Calle Emiliano Zapata,S/N,El Porvenir,22755,El Porvenir (Guadalupe),Ensenada,Baja California
+19,1,2,16,UMF 16 Mexicali,08:00,20:00,Avenida Uxmal,S/N,Guajardo,21050,Mexicali,Mexicali,Baja California
+20,1,2,17,UMF 17 Rosarito,08:00,20:00,Calle Acacias,19,Zona Centro,22700,Playas de Rosarito,Playas de Rosarito,Baja California
+21,1,2,18,UMF 18 Tijuana,08:00,20:00,Circuito de los Carlos,S/N,El Laurel I,22253,Tijuana,Tijuana,Baja California
+22,1,2,19,UMF 19 Tijuana,08:00,20:00,Calle 5 de Mayo,1111,Zona Centro,22000,Tijuana,Tijuana,Baja California
+23,1,2,21,UMF 21 Rosarito,00:00,20:00,Camino Vecinal,19,17 de Agosto de 1938,22710,Playas de Rosarito,Playas de Rosarito,Baja California
+24,1,2,22,UMF 22 San Vicente,08:00,20:00,Calle Melchor Ocampo,S/N,San Vicente,22900,San Vicente,Ensenada,Baja California
+25,1,2,25,UMF 25 Ensenada,08:00,20:00,Calle Junípero Serra,S/N,Los Maestros,22840,Ensenada,Ensenada,Baja California
+26,1,2,26,UMF 26 Mexicali,08:00,20:00,Calle Rio Loreto,S/N,Lázaro Cárdenas,21370,Mexicali,Mexicali,Baja California
+27,1,2,27,UMF 27 Tijuana,08:00,20:00,Boulevard Gustavo Díaz Ordaz,S/N,Las Huertas 5ta. Sección,22127,Tijuana,Tijuana,Baja California
+28,1,2,28,UMF 28 Mexicali,08:00,20:00,Calzada Independencia Jaripeo,S/N,Calafia,21040,Mexicali,Mexicali,Baja California
+29,1,2,29,UMF 29 Rosario,08:00,20:00,Carretera Transpeninsular San Quintín-guerrero Negro,S/N,El Rosario de Arriba,22960,El Rosario de Arriba,San Quintin,Baja California
+30,1,2,32,UMF 32 Ensenada,08:00,20:00,Calle Alvarado,297,Zona Centro,22800,Ensenada,Ensenada,Baja California
+31,1,2,33,UMF 33 Tijuana,08:00,20:00,Avenida Padre Kino,750,Soler,22530,Tijuana,Tijuana,Baja California
+32,1,2,34,UMF 34 El Florido,08:00,20:00,Calle Principal,24512,El Florido 1era Sección,22237,Tijuana,Tijuana,Baja California
+33,1,2,35,UMF 35 Los Lobos,08:00,20:00,Paseo de los Lobos,6203,Los Lobos,22534,Tijuana,Tijuana,Baja California
+34,1,2,37,UMF 37 Palmar,08:00,20:00,Calle Cuarta y Palmar de Sta. Anita,S/N,Palmar de Santa Anita,21376,Mexicali,Mexicali,Baja California
+35,1,2,39,UMF 39 Tecate,08:00,20:00,Calle Primera,500,Maclovio Herrera,21480,Tecate,Tecate,Baja California
+36,1,2,40,UMF 40 Villas del Rey,08:00,20:00,Calzada de los Monarcas,1400,Villas del Rey,22785,Mexicali,Mexicali,Baja California
+37,1,2,36,Umf-umaa 36 Mesa de Otay,08:00,20:00,Avenida Tecnológico,15100,Mesa de Otay,22430,Tijuana,Tijuana,Baja California
+38,2,2,10,UMFH 10 Guadalupe Victoria,08:00,20:00,Avenida Insurgente,S/N,Guadalupe Victoria,21720,Ciudad Guadalupe Victoria (Kilometro Cuarenta y Tres),Mexicali,Baja California
+39,2,2,13,UMFH 13 San Quintín,08:00,20:00,Carretera San Quintín,295,San Quintín,22940,Lazaro Cardenas,San Quintin,Baja California
+40,2,2,15,UMFH 15 E. Hermosillo,08:00,20:00,Avenida Benito Juárez,S/N,Hermosillo,21840,Mexicali,Mexicali,Baja California
+41,2,2,2,UMFH 2 Benito Juárez,08:00,20:00,Avenida Vicente Guerrero,S/N,Benito Juárez,21900,Mexicali,Mexicali,Baja California
+42,2,2,24,UMFH 24 San Felipe,08:00,20:00,Calle Mar de Cortes,S/N,Centro Sección II,21850,San Felipe,San Felipe,Baja California
+43,2,2,3,UMFH 3 C. Morelos,08:00,20:00,Avenida San Luis Rio Colorado,S/N,Ciudad Morelos,21960,Mexicali,Mexicali,Baja California
+44,2,2,4,UMFH 4 E. Durango,08:00,20:00,Avenida Allende,S/N,Durango,21735,Mexicali,Mexicali,Baja California
+45,2,2,5,UMFH 5 E. Nuevo León,08:00,20:00,Carretera Puebla-compuertas,S/N,Nuevo León,21705,Mexicali,Mexicali,Baja California
+46,4,2,,UDDX CAMA Tijuana,08:00,20:00,Paseo del Río,16801,Río Tijuana 3RA Etapa,22226,Tijuana,Tijuana,Baja California
+47,10,2,,"Centro de Atención para Repatriados (CAPRE) ""Flamingos Eventos""",08:00,20:00,Boulevard Cuauhtemoc Sur,6897,Planetario,22034,Tijuana,Tijuana,Baja California
+48,11,2,6,HGS 6 Tecate,00:00,23:59,Calle Primera,500-B,Maclovio Herrera,21440,Tecate,Tecate,Baja California
+49,14,2,8,HGZMF 8 Ensenada,00:00,23:59,Boulevard Reforma,84,Bahía,22880,Ensenada,Ensenada,Baja California
+50,15,2,1,HGR 1 Tijuana,00:00,23:59,Calle Canadá,16801,Rio Tijuana 3era Etapa,22226,Tijuana,Tijuana,Baja California
+51,15,2,20,HGR 20 Tijuana,00:00,23:59,Boulevard Gustavo Díaz Ordaz,4001,Gas y Anexas,22115,Tijuana,Tijuana,Baja California
+52,15,2,23,Hospital General Regional No 23,00:00,23:59,Carretera Transpeninsular,10412,Transpeninsular,22785,Ensenada,Ensenada,Baja California
+53,15,2,30,Hospital General Regional No. 30,00:00,23:59,Avenida Sebastian Lerdo de Tejada,1498,Segunda Sección,21100,Mexicali,Mexicali,Baja California
+54,18,2,7,HGOMF 7 Tijuana,00:00,23:59,Boulevard Salinas,802,Aviación,22014,Tijuana,Tijuana,Baja California
+55,20,2,31,HGPMF 31 Mexicali,00:00,23:59,Avenida Lerdo,1500,Nueva,21100,Mexicali,Mexicali,Baja California
+56,1,3,10,UMF 10 Adolfo López Mateos,08:00,20:00,Calle Miguel Alemán,S/N,Centro,23710,Puerto Adolfo Lopez Mateos,Comondu,Baja California Sur
+57,1,3,11,UMF 11 Loreto,08:00,20:00,Calle Salvatierra,S/N,Centro,23880,Loreto,Loreto,Baja California Sur
+58,1,3,12,UMF 12 Isla de Cedros,08:00,20:00,Calle Francisco de Ulloa,81,Pueblo,22990,La Isla,Mulege,Baja California Sur
+59,1,3,14,UMF 14 B. Tortugas,08:00,20:00,Avenida Lic. Benito Juárez,49,Bahía Tortugas,23950,Bahia Tortugas,Mulege,Baja California Sur
+60,1,3,15,UMF 15 B. Asunción,08:00,20:00,Avenida Lic. Benito Juárez,S/N,Bahía Asunción,23960,Bahia Asuncion,Mulege,Baja California Sur
+61,1,3,16,UMF 16 La Bocana,08:00,20:00,Calle Fundadores,S/N,La Bocana,23973,Estero de la Bocana,Mulege,Baja California Sur
+62,1,3,19,UMF 19 Vizcaíno,08:00,20:00,Avenida Fundadores,S/N,Gustavo Díaz Ordaz,23935,Gustavo Diaz Ordaz,Mulege,Baja California Sur
+63,1,3,3,UMF 3 Villa Insurgentes,08:00,20:00,Calle Ignacio Allende,S/N,Ciudad Insurgentes,23700,Ciudad Insurgentes,Comondu,Baja California Sur
+64,1,3,35,UMF 35 Guerrero Negro,08:00,20:00,Calle Dr. Sergio Noyola,S/N,Loma Bonita,23940,Guerrero Negro,Mulege,Baja California Sur
+65,1,3,39,UMF 39 Cabo San Lucas,08:00,20:00,Calle Palma Senegal,S/N,Las Palmas,23477,Cabo San Lucas,Los Cabos,Baja California Sur
+66,1,3,4,UMF 4 San Carlos,08:00,20:00,Avenida Puerto la Paz,S/N,Centro,23740,Puerto San Carlos,Comondu,Baja California Sur
+67,1,3,6,UMF 6 San José del Cabo,08:00,20:00,Calle Miguel Hidalgo,S/N,Centro,23400,San Jose del Cabo,Los Cabos,Baja California Sur
+68,1,3,7,UMF 7 Cabo San Lucas,08:00,20:00,Avenida San Lucas,S/N,Centro,23450,Cabo San Lucas,Los Cabos,Baja California Sur
+69,1,3,8,UMF 8 Santa Rosalía,08:00,20:00,Calle Municipio Libre,S/N,Centro,23920,Santa Rosalia,Mulege,Baja California Sur
+70,1,3,34,Umf-umaa 34 La Paz,08:00,20:00,Boulevard Francisco J. Mújica,4090,Indeco,23070,La Paz,La Paz,Baja California Sur
+71,1,3,40,Unidad de Medicina Familiar No. 40,06:45,23:00,Calle del Rio,S/N,La Fuente,23088,La Paz,La Paz,Baja California Sur
+72,11,3,38,HGS 38 San José del Cabo,00:00,23:59,Boulevard Tecnológico,346,Lomas de Guaymitas,23445,San Jose del Cabo,Los Cabos,Baja California Sur
+73,11,3,5,HGS 5 Guerrero Negro,00:00,23:59,Boulevard Emiliano Zapata,S/N,Loma Bonita,23940,Guerrero Negro,Mulege,Baja California Sur
+74,12,3,13,HGSMF 13 Isla de Cedros,00:00,23:59,Calle Punta Morro Redondo,S/N,Morro Redondo,22990,La Isla,Mulege,Baja California Sur
+75,12,3,2,HGSMF 2 Cd. Constitución,00:00,23:59,Boulevard Agustín Olachea,200,Real,23680,Ciudad Constitucion,Comondu,Baja California Sur
+76,12,3,26,HGSMF 26 Cabo San Lucas,00:00,23:59,Carretera 19 Cabo San Lucas - Todos los Santos Km 2.5,S/N,Brisas del Pacifico,23473,Cabo San Lucas,Los Cabos,Baja California Sur
+77,14,3,1,HGZMF 1 La Paz,00:00,23:59,Boulevard 5 de Febrero,S/N,Pueblo Nuevo,23060,La Paz,La Paz,Baja California Sur
+78,1,4,10,UMF 10 Santa Lucía,08:00,20:00,Avenida Álvaro Obregón,S/N,Santa Lucia,24020,San Francisco de Campeche,Campeche,Campeche
+79,1,4,11,UMF 11 Ah Kim Pech,08:00,20:00,Avenida Ma. Lavalle Urbina,S/N,San Francisco,24010,San Francisco de Campeche,Campeche,Campeche
+80,1,4,12,UMF 12 Cd. del Carmen,08:00,20:00,Avenida Puerto de Campeche,S/N,Santa Isabel,24157,Ciudad del Carmen,Carmen,Campeche
+81,1,4,13,UMF 13 Campeche,08:00,20:00,Avenida Concordia,112,Ampliación Cd. Concordia,24085,San Francisco de Campeche,Campeche,Campeche
+82,1,4,3,UMF 3 La Joya,08:00,20:00,Carretera Champotón Campeche,S/N,Champotón,24451,La Joya,Champoton,Campeche
+83,1,4,5,UMF 5 Escarcega,08:00,20:00,Calle 23,S/N,Escárcega Centro,24350,Escarcega,Escarcega,Campeche
+84,1,4,8,UMF 8 Hopelchen,08:00,20:00,Calle 18,86,Hopelchen Centro,24600,Hopelchen,Hopelchen,Campeche
+85,1,4,9,UMF 9 Palizada,08:00,20:00,Carretera Palizada - Campeche,S/N,Palizada Centro,24200,Palizada,Palizada,Campeche
+86,2,4,2,UMFH 2 Champotón,08:00,20:00,Avenida Revolución,1,Champotón-centro,24400,Champoton,Champoton,Campeche
+87,14,4,1,HGZMF 1 Campeche,00:00,23:59,Avenida López Mateos,S/N,Centro,24000,San Francisco de Campeche,Campeche,Campeche
+88,14,4,4,HGZMF 4 Cd. del Carmen,00:00,23:59,"Calle 41 ""B""",S/N,Ciudad del Carmen del Centro,24100,Ciudad del Carmen,Carmen,Campeche
+89,17,4,15,Hospital de Gineco Pediatria No. 15,00:00,23:59,Avenida Central,138,Héroe de Nacozari,24158,Ciudad del Carmen,Carmen,Campeche
+90,22,4,,UMAA Campeche (AUT),08:00,20:00,Avenida Lázaro Cárdenas,104,Las Flores,24097,San Francisco de Campeche,Campeche,Campeche
+91,1,5,11,UMF 11 Tapachula,08:00,20:00,Carretera Costera y Anillo Periférico,S/N,Centro,30700,Tapachula de Cordova y Ordoñez,Tapachula,Chiapas
+92,1,5,12,UMF 12 Cacahoatan,08:00,20:00,Calle Sexta Oriente y Avenida Sur,20,Centro,30890,Cacahoatan,Cacahoatan,Chiapas
+93,1,5,13,UMF 13 Tuxtla Gutiérrez,08:00,20:00,Calzada Emilio Rabasa,S/N,Centro,29000,Tuxtla Gutierrez,Tuxtla Gutierrez,Chiapas
+94,1,5,14,UMF 14 I. Pujiltic,08:00,20:00,Avenida Cuahutemoc,S/N,Centro,30885,San Francisco Pujiltic,Venustiano Carranza,Chiapas
+95,1,5,16,UMF 16 Arriaga,08:00,20:00,Boulevard Francisco Sarabia,S/N,Centro,30450,Arriaga,Arriaga,Chiapas
+96,1,5,17,UMF 17 S.cristobal,08:00,20:00,Diagonal Hermanos Paniagua Esq. Tabasco,S/N,San Ramon,29240,San Cristobal de las Casas,San Cristobal de las Casas,Chiapas
+97,1,5,18,UMF 18 Comitan,08:00,20:00,Boulevard Sur Poniente,S/N,Nicalock,30000,Comitan de Dominguez,Comitan de Dominguez,Chiapas
+98,1,5,20,UMF 20 Angostura,08:00,20:00,Calle Entrada Principal al Ingenio Pujiltic,S/N,Centro,30310,La Angostura,Venustiano Carranza,Chiapas
+99,1,5,21,UMF 21 Chicoasen,08:00,20:00,Carretera Tuxtla-chicoasen Km. 33,S/N,Juy Juy,29640,Chicoasen,Chicoasen,Chiapas
+100,1,5,22,UMF 22 Acapetahua,08:00,20:00,Calle Primera Oriente,5,Centro,30600,Acapetahua,Acapetahua,Chiapas
+101,1,5,23,UMF 23 Tuxtla Gutiérrez,08:00,20:00,Calle Primera Poniente y Cuarta Norte,S/N,Centro,30470,Tuxtla Gutierrez,Tuxtla Gutierrez,Chiapas
+102,1,5,24,UMF 24 Cintalapa,08:00,20:00,Avenida Decimo Tercera Avenida Sur y Sexta Calle Oriente,S/N,Centro,30400,Cintalapa de Figueroa,Cintalapa de Figueroa,Chiapas
+103,1,5,25,UMF 25 Tuxtla Gutiérrez,08:00,20:00,Calle Antonio Pariente Algarín,250,Colonia Patria Nueva,29045,Tuxtla Gutierrez,Tuxtla Gutierrez,Chiapas
+104,1,5,26,UMF 26 Escuintla,08:00,20:00,Calle Allende Esquina 20 de Noviembre,S/N,Centro,30600,Escuintla,Escuintla,Chiapas
+105,1,5,27,UMF 27 Frontera,08:00,20:00,Avenida Belisario Domínguez,S/N,Centro,30140,Frontera Comalapa,Frontera Comalapa,Chiapas
+106,1,5,29,UMF 29 Mapastepec,08:00,20:00,Avenida Francisco Sarabia,S/N,Centro,30560,Mapastepec,Mapastepec,Chiapas
+107,1,5,33,UMF 33 Pijijiapan,08:00,20:00,Calle Sexta Poniente,S/N,Centro,30540,Pijijiapan,Pijijiapan,Chiapas
+108,1,5,34,UMF 34 V.flores,08:00,20:00,Calle Central Hidroeléctrica Belisario Domínguez,S/N,Centro,30200,Villaflores,Villaflores,Chiapas
+109,1,5,4,UMF 4 E.sto. Domingo,08:00,20:00,Boulevard Articulo 123 Esq. Av. Presa Chicoasen,S/N,Las Palmas,29040,Santo Domingo,Union Juarez,Chiapas
+110,1,5,40,UMF 40 C. Reforma,08:00,20:00,Carretera Reforma,S/N,Centro,29500,Reforma,Reforma,Chiapas
+111,1,5,41,UMF 41 Mal Paso,08:00,20:00,Carretera a Nueva Alemania Km. 16.5,S/N,Centro,30700,Raudales Malpaso,Mezcalapa,Chiapas
+112,1,5,42,UMF 42 Peñitas,08:00,20:00,Calle Campamento de C.f.e,S/N,Centro,29550,Peñitas,Ostuacan,Chiapas
+113,1,5,43,UMF 43 Pichucalco,08:00,20:00,Carretera Pichucalco / Teapa Km. 1,S/N,Centro,29520,Pichucalco,Pichucalco,Chiapas
+114,1,5,44,UMF 44 E.juárez,08:00,20:00,Calle Olimpiada del 68,14,San Juanito,29510,Juarez,Juarez,Chiapas
+115,1,5,45,UMF 45 Palenque,08:00,20:00,Calle Nuevo Mundo,S/N,Centro,29960,Palenque,Palenque,Chiapas
+116,1,5,5,UMF 5 Cd. Hidalgo,08:00,20:00,Calle Central Poniente Esq. 3a. Norte,S/N,Centro,30840,Ciudad Hidalgo,Suchiate,Chiapas
+117,1,5,6,UMF 6 F.chapultepec,08:00,20:00,Carretera Costera y Anillo Periférico,S/N,Centro,30700,Chapultepec,Tapachula,Chiapas
+118,1,5,7,UMF 7 Mazatan,08:00,20:00,Avenida Juarez,S/N,Centro,30650,Mazatan,Mazatan,Chiapas
+119,1,5,1,Uniad de Medicina Familiar No. 1 Tapachula,08:00,20:00,Carretera Costera y Anillo Periférico,S/N,Centro,30700,Tapachula de Cordova y Ordoñez,Tapachula,Chiapas
+120,12,5,15,HGSMF 15 Tonala,00:00,23:59,Avenida Hidalgo,S/N,Evolucion,30500,Tonala,Tonala,Chiapas
+121,12,5,19,HGSMF 19 Huixtla,00:00,23:59,Calle Abasolo Esq. Carretera Costera,S/N,Centro,30640,Huixtla,Huixtla,Chiapas
+122,13,5,2,HGZ 2 Tuxtla Gutiérrez,00:00,23:59,Calzada Emiliano Rabasa,S/N,Centro,29000,Tuxtla Gutierrez,Tuxtla Gutierrez,Chiapas
+123,13,5,1,Hospital General de Zona 1 Tapachula,00:00,23:59,Carretera Costera Huixtla-tapachula,S/N,Framboyanes INFONAVIT,30767,Tapachula de Cordova y Ordoñez,Tapachula,Chiapas
+124,15,5,13,Hospital General Regional N0 13 Xiv de Septiembre,00:00,23:59,Carretera Chicoasen,S/N,Plan de Ayala,29020,Tuxtla Gutierrez,Tuxtla Gutierrez,Chiapas
+125,1,6,10,UMF 10 V. Ahumada,08:00,20:00,Calle Díaz Ordas,100,Ahumada,32800,Miguel Ahumada,Ahumada,Chihuahua
+126,1,6,12,UMF 12 Meoqui,08:00,20:00,Calle Ocampo,402,Meoqui,33130,Pedro Meoqui,Meoqui,Chihuahua
+127,1,6,13,UMF 13 Saucillo,08:00,20:00,Calle Reforma,S/N,Saucillo Centro,33620,Saucillo,Saucillo,Chihuahua
+128,1,6,14,UMF 14 Rosales,08:00,20:00,Calle Durango,S/N,Víctor Rosales,33120,Santa Cruz de Rosales,Rosales,Chihuahua
+129,1,6,2,UMF 2 Nombre de Dios,08:00,20:00,Calle Montes de Oca,S/N,Nombre de Dios,31150,Chihuahua,Chihuahua,Chihuahua
+130,1,6,20,UMF 20 Delicias,00:00,23:59,Calle las Huertas,200,Las Huertas,33086,Delicias,Delicias,Chihuahua
+131,1,6,27,UMF 27 Lázaro Cárdenas,08:00,20:00,Calle Francisco I Madero,S/N,Gral. Lázaro Cárdenas,33131,Lazaro Cardenas,Cuauhtemoc,Chihuahua
+132,1,6,28,UMF 28 Fco. Portillo,08:00,20:00,Calle sin Nombre,S/N,Aquiles Serdán,31657,Santo Domingo (Francisco Portillo),Aquiles Serdan,Chihuahua
+133,1,6,29,UMF 29 Chihuahua,08:00,20:00,Calle Carlos Fuero,S/N,Bellavista,31020,Chihuahua,Chihuahua,Chihuahua
+134,1,6,3,UMF 3 Villa Aldama,08:00,20:00,Avenida Hidalgo,15,Aldama Centro,32910,Juan Aldama,Aldama,Chihuahua
+135,1,6,32,UMF 32 E. Creel,08:00,20:00,Avenida Adolfo López Mateos,S/N,Creel,33200,San Rafael,Urique,Chihuahua
+136,1,6,34,UMF 34 Cd. Juárez,08:00,20:00,Avenida Valentin Fuentes,2582,Casas Grandes INFONAVIT,32600,Juarez,Juarez,Chihuahua
+137,1,6,37,UMF 37 Ascención,08:00,20:00,Calle San Carlos,S/N,La Ascensión,31820,Ascension,Ascension,Chihuahua
+138,1,6,38,UMF 38 Guerrero,08:00,20:00,Avenida Francisco I Madero,S/N,Guerrero Centro,31680,Ciudad Guerrero,Guerrero,Chihuahua
+139,1,6,39,UMF 39 El Molino,08:00,20:00,Avenida Independencia,207,El Molino,31964,Namiquipa,Namiquipa,Chihuahua
+140,1,6,4,UMF 4 Ávalos,08:00,20:00,Calle Ávalos Manza 1 y 2,S/N,Ávalos,31074,Chihuahua,Chihuahua,Chihuahua
+141,1,6,40,UMF 40 Ricardo Flores,08:00,20:00,Carretera Federal 10,S/N,Ricardo Flores Magón,31880,Flores Magon,Buenaventura,Chihuahua
+142,1,6,41,UMF 41 Gómez Farias,08:00,20:00,Calle Libertad,S/N,Gómez Farías Centro,31900,Valentin Gomez Farias,Gomez Farias,Chihuahua
+143,1,6,42,UMF 42 Casas Grandes,08:00,20:00,Calle 5 de Mayo,S/N,Casas Grandes,31850,Nuevo Casas Grandes,Nuevo Casas Grandes,Chihuahua
+144,1,6,43,UMF 43 Gpe Distrito,08:00,20:00,Avenida Juárez,266,Guadalupe Bravo,32740,Guadalupe,Guadalupe,Chihuahua
+145,1,6,44,UMF 44 Chihuahua,08:00,20:00,Avenida Tecnológico,S/N,Militar,31100,Chihuahua,Chihuahua,Chihuahua
+146,1,6,45,UMF 45 Rodrigo M. Quevedo,08:00,20:00,Calle Álvaro Obregón,S/N,Gral. Rodrigo M Quevedo,31830,El Camello [colonia Menonita],Ascension,Chihuahua
+147,1,6,46,UMF 46 Cd. Juárez,08:00,20:00,Avenida Henry Dunant,610,PRONAF,32310,Juarez,Juarez,Chihuahua
+148,1,6,47,UMF 47 Cd. Juárez,08:00,20:00,Calle Libertad,2110,Chaveña,32060,Juarez,Juarez,Chihuahua
+149,1,6,48,UMF 48 Cd. Juárez,08:00,20:00,Calle Manuel J Cloutier,8625,Ángel Trías INFONAVIT,32668,Juarez,Juarez,Chihuahua
+150,1,6,50,UMF 50 Cd. Juárez,08:00,20:00,Calle Irlanda,S/N,Mirador,32260,Juarez,Juarez,Chihuahua
+151,1,6,54,UMF 54 N. Casas Grandes,08:00,20:00,Avenida Benito Juárez,1901,Nuevo Casas Grandes Centro,31700,Nuevo Casas Grandes,Nuevo Casas Grandes,Chihuahua
+152,1,6,55,UMF 55 Valle Buenaventura,08:00,20:00,Avenida Benito Juárez,11,Buenaventura,31890,San Buenaventura,Buenaventura,Chihuahua
+153,1,6,56,UMF 56 Cd. Juárez,08:00,20:00,Calle Miguel Hidalgo,3904,Durango,32160,Juarez,Juarez,Chihuahua
+154,1,6,57,UMF 57 Delicias,08:00,20:00,Calle 7A,S/N,Ciudad Delicias Centro,33000,Delicias,Delicias,Chihuahua
+155,1,6,58,UMF 58 Chihuahua,08:00,20:00,Boulevard Saucito,2601,Los Mezquites,31110,Chihuahua,Chihuahua,Chihuahua
+156,1,6,61,UMF 61 Cd. Juárez,08:00,20:00,Calle Carlos Villareal,S/N,Zona PRONAF,32315,Juarez,Juarez,Chihuahua
+157,1,6,62,UMF 62 Cd. Juárez,08:00,20:00,Calle Porfirio Parra,S/N,Francisco I. Madero,32170,Juarez,Juarez,Chihuahua
+158,1,6,63,UMF 63 Cd. Juárez,08:00,20:00,Calle Coatepec,4829,Gustavo Díaz Ordaz,32220,Juarez,Juarez,Chihuahua
+159,1,6,64,UMF 64 Cd. Juárez,08:00,20:00,Avenida Henequen Esq 3A,1581,Desarrollo Salvarcar,32573,Juarez,Juarez,Chihuahua
+160,1,6,65,UMF 65 Cd. Juárez,08:00,20:00,Calle Ejido Galeana,1833,Manuel Valdés,32590,Juarez,Juarez,Chihuahua
+161,1,6,67,UMF 67 Cd. Juárez,08:00,20:00,Avenida Santos Dumont,654,Panamericana,32320,Juarez,Juarez,Chihuahua
+162,1,6,69,UMF 69 Chihuahua,08:00,20:00,Calle Puerta de Alcalá,300,Los Portales,31137,Chihuahua,Chihuahua,Chihuahua
+163,1,6,70,UMF 70 Cd. Juárez,08:00,20:00,Calle Hacienda de los Fresnos,9703,Las Huertas,32577,Juarez,Juarez,Chihuahua
+164,1,6,8,UMF 8 Sta. Barbara,08:00,20:00,Avenida Centenario de la Constitucion,S/N,Santa Bárbara Centro,33580,Santa Barbara,Santa Barbara,Chihuahua
+165,1,6,9,UMF 9 S. Fco. del Oro,08:00,20:00,Avenida 20 de Noviembre,S/N,San Francisco del Oro Centro,33500,San Francisco del Oro,San Francisco del Oro,Chihuahua
+166,2,6,21,UMFH 21 C. Camargo,08:00,20:00,Calle Lerdo de Tejada,206,Ciudad Camargo Centro,33700,Santa Rosalia de Camargo,Camargo,Chihuahua
+167,2,6,24,UMFH 24 C. Jiménez,08:00,20:00,Calle Abraham Gonzalez,403,José Mariano Jiménez Centro,33980,Jose Mariano Jimenez,Jimenez,Chihuahua
+168,2,6,25,UMFH 25 Naica,08:00,20:00,Prolongación Hidalgo,S/N,Naica,33640,Naica,Saucillo,Chihuahua
+169,2,6,30,UMFH 30 Ojinaga,08:00,20:00,Boulevard Libre Comercio,S/N,Rio Bravo,32882,Manuel Ojinaga,Ojinaga,Chihuahua
+170,2,6,31,UMFH 31 La Junta,08:00,20:00,Calle Ferrocarriles,S/N,La Junta Centro,31690,Los Tablones,Guerrero,Chihuahua
+171,2,6,5,UMFH 5 C. Madera,08:00,20:00,Carretera Cuauhtémoc Km 1,1005,Noroeste,31940,Madera,Madera,Chihuahua
+172,2,6,7,UMFH 7 Mesa Huracán,08:00,20:00,Calle sin Nombre,S/N,Mesa del Huracán,31953,El Huracan,Madera,Chihuahua
+173,3,6,33,Umf-umaa 33 Chihuahua,08:00,20:00,Avenida Melchor Ocampo,S/N,El Palomar,31204,Chihuahua,Chihuahua,Chihuahua
+174,4,6,,UDDX CAMA Chihuahua,08:00,20:00,Avenida Independencia,900,San Felipe Viejo,31203,Chihuahua,Chihuahua,Chihuahua
+175,11,6,22,HGS 22 N. Casas Grandes,00:00,23:59,Avenida Benito Juárez,1901,Nuevo Casas Grandes Centro,31700,Nuevo Casas Grandes,Nuevo Casas Grandes,Chihuahua
+176,12,6,17,HGSMF 17 Anáhuac,00:00,23:59,Avenida Aldama,S/N,Anáhuac Centro,31600,Colonia Anahuac,Cuauhtemoc,Chihuahua
+177,13,6,6,HGZ 6 Cd. Juárez,00:00,23:59,Calle S Mejia,450,PRONAF,32315,Juarez,Juarez,Chihuahua
+178,13,6,35,Hgz-umaa 35 Cd. Juárez,00:00,23:59,Calle Valentin Fuentes,2582,Casas Grandes INFONAVIT 1era. Secc,32600,Juarez,Juarez,Chihuahua
+179,14,6,11,HGZMF 11 Cd. Delicias,00:00,23:59,Avenida Rio Conchos,S/N,Ciudad Delicias Centro,33000,Delicias,Delicias,Chihuahua
+180,14,6,16,HGZMF 16 Cd. Cuauhtémoc,00:00,23:59,Avenida 16 de Septiembre,S/N,Progreso,31550,Cuauhtemoc,Cuauhtemoc,Chihuahua
+181,14,6,23,HGZMF 23 Hidalgo Parral,00:00,23:59,Prolongación Independencia,S/N,Hidalgo del Parral Centro,33800,Hidalgo del Parral,Hidalgo del Parral,Chihuahua
+182,15,6,1,HGR 1 Chihuahua,00:00,23:59,Avenida Universidad,S/N,Chihuahua Centro,31000,Chihuahua,Chihuahua,Chihuahua
+183,15,6,66,HGR 66 Cd. Juárez,00:00,23:59,Calle Ramon Rayon,951,Paseo de las Torres,32575,Juarez,Juarez,Chihuahua
+184,15,6,2,Hospital General Regional No. 2,00:00,23:59,Avenida Vicente Guerrero,8560,Las Quintas,32424,Juarez,Juarez,Chihuahua
+185,17,6,15,HGO 15 Chihuahua,00:00,23:59,Prolongación Divsion del Norte,S/N,Santo Niño,31200,Chihuahua,Chihuahua,Chihuahua
+186,1,9,1,UMF 1 Col. Roma,08:00,20:00,Calle Orizaba,15,Roma Norte,06700,Ciudad de México,Cuauhtemoc,Ciudad de México
+187,1,9,11,UMF 11 Peralvillo,08:00,20:00,Calle Caruso,302,Nueva Industrial Vallejo,07870,Ciudad de México,Gustavo A. Madero,Ciudad de México
+188,1,10,12,UMF 12 Santa Fe,08:00,20:00,Calle Plaza de los Heroes,S/N,Unidad Habitacional Santa Fe,01170,Ciudad de México,Alvaro Obregon,Ciudad de México
+189,1,10,120,UMF 120 Zaragoza,08:00,20:00,Avenida Ignacio Zaragoza,1812,Cabeza de Juárez,09227,Ciudad de México,Iztapalapa,Ciudad de México
+190,1,9,13,UMF 13 Azcapotzalco,08:00,20:00,Calle Reforma,6,Azcapotzalco,02000,Ciudad de México,Azcapotzalco,Ciudad de México
+191,1,9,14,UMF 14 Aeropuerto,08:00,20:00,Boulevard Aeropuerto,88,Santa Cruz Aviación,15540,Ciudad de México,Venustiano Carranza,Ciudad de México
+192,1,10,140,UMF 140 La Teja,08:00,20:00,Calle la Teja,50,Pueblo Nuevo Bajo,10640,Ciudad de México,La Magdalena Contreras,Ciudad de México
+193,1,10,15,UMF 15 Ermita Iztapalapa,08:00,20:00,Eje Vial 8 Sur Calzada Ermita Iztapalapa,411,Prado Churubusco,04230,Ciudad de México,Coyoacan,Ciudad de México
+194,1,9,16,UMF 16 Col. Guerrero,08:00,20:00,Calle Francisco González Bocanegra,10,Guerrero,06300,Ciudad de México,Cuauhtemoc,Ciudad de México
+195,1,10,160,UMF 160 El Vergel,08:00,20:00,Avenida Tláhuac,4687,El Vergel,09880,Ciudad de México,Iztapalapa,Ciudad de México
+196,1,10,163,UMF 163 Villa Coapa,08:00,20:00,Calzada de las Bombas,117,Exhacienda Coapa,04980,Ciudad de México,Coyoacan,Ciudad de México
+197,1,10,164,UMF 164,08:00,20:00,Avenida Tláhuac,5662,Los Olivos,13360,Ciudad de México,Iztapalapa,Ciudad de México
+198,1,9,17,UMF 17 Legaria,08:00,20:00,Calzada Legaria,364,Pensil Norte,11430,Ciudad de México,Miguel Hidalgo,Ciudad de México
+199,1,10,18,UMF 18 Contreras,08:00,20:00,Avenida Mexico,98,Santa Teresa Contreras,10710,Ciudad de México,La Magdalena Contreras,Ciudad de México
+200,1,10,19,UMF 19 Coyoacán,08:00,20:00,Calle Presidente Carranza,100,Coyoacán,04000,Ciudad de México,Coyoacan,Ciudad de México
+201,1,9,2,UMF 2 Sta. María,08:00,20:00,Calle Sor Juana Ines de la Cruz,81,Santa María la Ribera,06400,Ciudad de México,Cuauhtemoc,Ciudad de México
+202,1,9,20,UMF 20 Vallejo,08:00,20:00,Calzada Vallejo,675,Magdalena de las Salinas,07760,Ciudad de México,Gustavo A. Madero,Ciudad de México
+203,1,9,21,UMF 21 Fco. del Paso,08:00,20:00,Avenida Francisco del Paso y Troncoso,281,Santa Anita,08300,Ciudad de México,Venustiano Carranza,Ciudad de México
+204,1,9,23,UMF 23 Unidad Morelos,08:00,20:00,Calzada San Jua de Aragón,311,San Pedro el Chico,07480,Ciudad de México,Gustavo A. Madero,Ciudad de México
+205,1,10,26,UMF 26 Condesa,08:00,20:00,Calle Tlaxcala,159,Hipódromo,06170,Ciudad de México,Cuauhtemoc,Ciudad de México
+206,1,10,28,UMF 28 del Valle,08:00,20:00,Eje Vial 2 Poniente Gabriel Mancera,88,Del Valle,03100,Ciudad de México,Benito Juarez,Ciudad de México
+207,1,9,3,UMF 3 La Joya,08:00,20:00,Calle Oriente 91,3498,La Joya,07890,Ciudad de México,Gustavo A. Madero,Ciudad de México
+208,1,10,31,UMF 31 Iztapalapa,08:00,20:00,Eje Vial 8 Sur Calzada Ermita Iztapalapa,1771,El Manto,09830,Ciudad de México,Iztapalapa,Ciudad de México
+209,1,9,33,UMF 33 Rosario,08:00,20:00,Avenida de las Culturas,S/N,El Rosario,02100,Ciudad de México,Azcapotzalco,Ciudad de México
+210,1,10,34,UMF 34 C. Pantitlán,08:00,20:00,Avenida México,S/N,Pantitlán,08100,Ciudad de México,Iztacalco,Ciudad de México
+211,1,10,35,UMF 35 C. 7 Zaragoza,08:00,20:00,Calle 7,200,Pantitlán,08100,Ciudad de México,Iztacalco,Ciudad de México
+212,1,9,36,UMF 36 C. Atzacoalco,08:00,20:00,Cerrada 5 de Mayo,S/N,Santiago Atzacoalco,07040,Ciudad de México,Gustavo A. Madero,Ciudad de México
+213,1,9,37,UMF 37 Cfe. Alameda,08:00,20:00,Avenida Valerio Trujano,17,Guerrero,06300,Ciudad de México,Cuauhtemoc,Ciudad de México
+214,1,10,38,UMF 38 Cfe. Parque España,08:00,20:00,Calle Parque España,9,Hipódromo Condesa,06170,Ciudad de México,Cuauhtemoc,Ciudad de México
+215,1,10,39,UMF 39 Cfe. Xola,08:00,20:00,Calle Nicolás San Juan,453,Del Valle,03100,Ciudad de México,Benito Juarez,Ciudad de México
+216,1,9,4,UMF 4 Doctores,08:00,20:00,Calle Niños Heroes Esquina Doctor Velasco,165,Doctores,06720,Ciudad de México,Cuauhtemoc,Ciudad de México
+217,1,9,40,UMF 40 Azcapotzalco,08:00,20:00,Avenida Hidalgo,24,Santa Bárbara,02230,Ciudad de México,Azcapotzalco,Ciudad de México
+218,1,9,41,UMF 41 Fortuna,08:00,20:00,Avenida Colector 15,S/N,Capultitlan,07370,Ciudad de México,Gustavo A. Madero,Ciudad de México
+219,1,10,43,UMF 43 Rojo Gómez,08:00,20:00,Eje Vial 8 Sur Calzada Ermita Iztapalapa,1515,El Manto,09830,Ciudad de México,Iztapalapa,Ciudad de México
+220,1,9,44,UMF 44 La Escalera,08:00,20:00,Avenida Plan de San Luis,S/N,La Escalera,07320,Ciudad de México,Gustavo A. Madero,Ciudad de México
+221,1,10,45,UMF 45 Iztacalco,08:00,20:00,Calle Sur 159,1418,Gabriel Ramos Millán,08020,Ciudad de México,Iztacalco,Ciudad de México
+222,1,10,46,UMF 46 Soriano,08:00,20:00,Calzada Tlalpan,2655,Xotepingo,04610,Ciudad de México,Coyoacan,Ciudad de México
+223,1,9,49,UMF 49 El Arbolillo,08:00,20:00,Avenida Tenayuca Chalmita,S/N,El Arbolillo,07740,Ciudad de México,Gustavo A. Madero,Ciudad de México
+224,1,9,5,UMF 5 C. Anahuac,08:00,20:00,Avenida Marina Nacional,S/N,Anáhuac,11320,Ciudad de México,Miguel Hidalgo,Ciudad de México
+225,1,9,6,UMF 6 Merced,08:00,20:00,Avenida Circunvalación,S/N,Merced Balbuena,15810,Ciudad de México,Cuauhtemoc,Ciudad de México
+226,1,10,7,UMF 7 Calz. Tlalpan,08:00,20:00,Calzada de Tlalpan,4200,San Lorenzo Huipulco,14370,Ciudad de México,Tlalpan,Ciudad de México
+227,1,10,9,UMF 9 San Pedro Pinos,08:00,20:00,Avenida Revolución Esquina Calle 7,S/N,San Pedro de los Pinos,03800,Ciudad de México,Benito Juarez,Ciudad de México
+228,1,9,94,UMF 94 San Juan Aragón,08:00,20:00,Camino Antigüo a San Juan de Aragón,235,Casas Alemán,07580,Ciudad de México,Gustavo A. Madero,Ciudad de México
+229,1,10,22,Unidad de Medicina Familiar No 22,08:00,20:00,Calle Río Chico Esquina San Ramón,S/N,San Jerónimo Lidice,10200,Ciudad de México,La Magdalena Contreras,Ciudad de México
+230,3,10,161,Umf-umaa 161 Av. Toluca,08:00,20:00,Avenida Toluca,160,Olivar de los Padres,01780,Ciudad de México,Alvaro Obregon,Ciudad de México
+231,3,10,162,Umf-umaa 162 Tláhuac,08:00,20:00,Avenida Tláhuac,5662,Los Olivos,13360,Ciudad de México,Iztapalapa,Ciudad de México
+232,3,10,42,Umf-umaa 42 Cuajimalpa,08:00,20:00,Calle Jesús del Monte Esquina Monte Alto,S/N,Cuajimalpa,05000,Ciudad de México,Cuajimalpa de Morelos,Ciudad de México
+233,4,9,,UDDX CAMA Condesa,08:00,20:00,Calle José Vasconcelos,25,Condesa,06140,Ciudad de México,Cuauhtemoc,Ciudad de México
+234,4,9,,UDDX CAMA D.f. Norte,08:00,20:00,Avenida Instituto Politecnico Nacional,S/N,Magdalena de las Salinas,07760,Ciudad de México,Gustavo A. Madero,Ciudad de México
+235,4,10,,UDDX CAMA Tláhuac,08:00,20:00,Avenida Tláhuac,5662 A,San Lorenzo Tezonco,09790,Ciudad de México,Iztapalapa,Ciudad de México
+236,6,9,,UMFR Conjunto Colonia,08:00,20:00,Calle Sullivan,S/N,San Rafael,06470,Ciudad de México,Cuauhtemoc,Ciudad de México
+237,6,9,,UMFR Magdalena de las Salinas,08:00,20:00,Avenida Instituto Politécnico Nacional,1603,Magdalena de las Salinas,07760,Ciudad de México,Gustavo A. Madero,Ciudad de México
+238,6,10,,UMFR Villa Coapa,08:00,20:00,Calzada del Hueso,S/N,Exhacienda Coapa,14310,Ciudad de México,Coyoacan,Ciudad de México
+239,7,9,,BS CMN La Raza,07:00,19:00,Calle Jacarandas y Seris,S/N,La Raza,02990,Ciudad de México,Azcapotzalco,Ciudad de México
+240,7,10,,BS CMN Siglo XXI,07:00,19:00,Avenida Cuauhtémoc,330,Doctores,06720,Ciudad de México,Cuauhtemoc,Ciudad de México
+241,13,10,1A,HGZ 1A Venados,00:00,23:59,Eje Vial 7 Sur Municipio Libre,270,Portales,03300,Ciudad de México,Benito Juarez,Ciudad de México
+242,13,9,24,HGZ 24 Insurgentes,00:00,23:59,Avenida Insrgentes Norte,1322,Magdalena de las Salinas,07760,Ciudad de México,Gustavo A. Madero,Ciudad de México
+243,13,9,27,HGZ 27 Tlatelolco,00:00,23:59,Calle Lerdo,S/N,Nonoalco Tlatelolco,06900,Ciudad de México,Cuauhtemoc,Ciudad de México
+244,13,10,2A,HGZ 2A Pasotroncoso,00:00,23:59,Eje Vial 3 Sur Añil,144,Granjas México,08400,Ciudad de México,Iztacalco,Ciudad de México
+245,13,10,30,HGZ 30 Iztacalco,00:00,23:59,Eje Vial 4 Sur Av. Plutarco Elías Calles,473,Santa Anita,08300,Ciudad de México,Iztacalco,Ciudad de México
+246,13,10,47,HGZ 47 Vicente Guerrero,00:00,23:59,Avenida Campaña del Ebano,S/N,Unidad Vicente Guerrero,09200,Ciudad de México,Iztapalapa,Ciudad de México
+247,13,9,48,HGZ 48 San Pedro Xalpa,00:00,23:59,Calle Elpidio Cortez,300,Ampliación San Pedro Xalpa,02470,Ciudad de México,Azcapotzalco,Ciudad de México
+248,13,10,20,HGZ 20 Tláhuac,00:00,23:59,Avenida Tláhuac,1660,San Lorenzo Tezonco,09790,Ciudad de México,Iztapalapa,Ciudad de México
+249,13,10,32,Hospital General de Zona No. 32,00:00,23:59,Calzada del Hueso,S/N,Exhacienda Coapa,04980,Ciudad de México,Coyoacan,Ciudad de México
+250,14,9,29,HGZMF 29 S. Juan Aragón,00:00,23:59,Avenida 510,100,San Juan de Aragón Primera Sección,07920,Ciudad de México,Gustavo A. Madero,Ciudad de México
+251,14,10,8,HGZMF 8 San Ángel,00:00,23:59,Avenida Río Magdalena,289,Tizapán San Ángel,01090,Ciudad de México,Alvaro Obregon,Ciudad de México
+252,15,10,2,HGR 2 Villa Coapa,00:00,23:59,Calzada de las Bombas,117,Exhacienda Coapa,04980,Ciudad de México,Coyoacan,Ciudad de México
+253,15,10,1,"Hospital General Regional 1 ""Dr. Carlos Mac Gregor Sanchez Navarro""",00:00,23:59,Calle Gabriel Mancera,222,Del Valle,03100,Ciudad de México,Benito Juarez,Ciudad de México
+254,15,10,25,"Hospital General Regional No. 25 ""General Ignacio Zaragoza""",00:00,23:59,Calzada Ignacio Zaragoza,1840,Juan Escutia,09100,Ciudad de México,Iztapalapa,Ciudad de México
+255,19,9,3A,HGP 3A Magdalena Salinas,00:00,23:59,Avenida Instituto Politécnico Nacional,S/N,Magdalena de las Salinas,07760,Ciudad de México,Gustavo A. Madero,Ciudad de México
+256,21,10,10,HPSIQ MF 10 Postal,00:00,23:59,Calzada de Tlalpan,931,Niños Héroes,03400,Ciudad de México,Benito Juarez,Ciudad de México
+257,23,9,,C Externa CMN La Raza,06:30,07:30,Calle Seris,S/N,La Raza,02990,Ciudad de México,Azcapotzalco,Ciudad de México
+258,24,9,,Centro de Atención Temporal COVID Lindavista,00:00,23:59,Avenida Insurgentes Norte,1322,Magdalena de las Salinas,07760,Ciudad de México,Gustavo A. Madero,Ciudad de México
+259,25,36,,HES CMN La Raza,00:00,23:59,Calle Seris,S/N,La Raza,02990,Ciudad de México,Azcapotzalco,Ciudad de México
+260,25,40,,HES CMN Siglo XXI,00:00,23:59,Avenida Cuauhtémoc,330,Doctores,06720,Ciudad de México,Cuauhtemoc,Ciudad de México
+261,26,37,,HG CMN La Raza,00:00,23:59,Circuito Interor Paseo de las Jacarandas,S/N,La Raza,02990,Ciudad de México,Azcapotzalco,Ciudad de México
+262,27,38,3,HGO 3 CMN La Raza,00:00,23:59,Avenida Vallejo Esq Antono Valeriano,S/N,La Raza,02990,Ciudad de México,Azcapotzalco,Ciudad de México
+263,27,44,4,HGO 4 CMN Siglo XXI San Ángel,00:00,23:59,Eje Vial 10 Sur Río Magdalena,289,Tizapán San Ángel,01090,Ciudad de México,Alvaro Obregon,Ciudad de México
+264,29,42,,HP CMN Siglo XXI,00:00,23:59,Avenida Cuauhtémoc,330,Doctores,06720,Ciudad de México,Cuauhtemoc,Ciudad de México
+265,30,41,,HC CMN Siglo XXI,00:00,23:59,Avenida Cuauhtémoc,330,Doctores,06720,Ciudad de México,Cuauhtemoc,Ciudad de México
+266,31,43,,HONCO CMN Siglo XXI,00:00,23:59,Avenida Cuauhtémoc,330,Doctores,06720,Ciudad de México,Cuauhtemoc,Ciudad de México
+267,33,39,,HTO Magdalena de las Salinas,00:00,23:59,Avenida Colector 15,S/N,Magdalena de las Salinas,07760,Ciudad de México,Gustavo A. Madero,Ciudad de México
+268,34,39,,HORTO Magdalena de las Salinas,00:00,23:59,Avenida Colector 15,S/N,Magdalena de las Salinas,07760,Ciudad de México,Gustavo A. Madero,Ciudad de México
+269,35,37,,HINF CMN La Raza,00:00,23:59,Circuito Interor Paseo de las Jacarandas,S/N,La Raza,02990,Ciudad de México,Azcapotzalco,Ciudad de México
+270,36,9,,HPSIQ Morelos,00:00,23:59,Avenida San Juan de Aragón,311,San Pedro el Chico,07480,Ciudad de México,Gustavo A. Madero,Ciudad de México
+271,36,10,,HPSIQ San Fernando,00:00,23:59,Avenida San Fernando,201,Toriello Guerra,14050,Ciudad de México,Tlalpan,Ciudad de México
+272,1,7,86,Anexo Unidad de Medicina Familiar 86,08:00,20:00,Boulevard San José,1205,Mirador,25749,Monclova,Monclova,Coahuila de Zaragoza
+273,1,7,10,UMF 10 S. Buenaventura,08:00,20:00,Calle Hidalgo,S/N,San Buenaventura Centro,25500,San Buenaventura,San Buenaventura,Coahuila de Zaragoza
+274,1,7,12,UMF 12 Allende,08:00,20:00,Calle Juárez,807,Zona Centro,26530,Allende,Allende,Coahuila de Zaragoza
+275,1,7,14,UMF 14 Zaragoza,08:00,20:00,Calle Nicolás Bravo,S/N,Zaragoza Centro,26450,Zaragoza,Zaragoza,Coahuila de Zaragoza
+276,1,7,15,UMF 15 Villa Unión,08:00,20:00,Calle Allende,S/N,Villa Unión Centro,26600,Villa Union,Villa Union,Coahuila de Zaragoza
+277,1,7,23,UMF 23 Sabinas,08:00,20:00,Avenida Amador Chapa,S/N,Centenario,26750,San Juan de Sabinas,San Juan de Sabinas,Coahuila de Zaragoza
+278,1,7,25,UMF 25 Melchor Muz,08:00,20:00,Calle 5 de Mayo,323,Zona Centro,26340,Ciudad Melchor Muzquiz,Muzquiz,Coahuila de Zaragoza
+279,1,7,26,UMF 26 Agujita,08:00,20:00,Calzada Hospitales,S/N,Ciudad Sabinas Centro,26700,San Juan de Sabinas,San Juan de Sabinas,Coahuila de Zaragoza
+280,1,7,28,UMF 28 Rancherías,08:00,20:00,Carretera Km 14,S/N,Rancherías,26345,Rancherias,Muzquiz,Coahuila de Zaragoza
+281,1,7,29,UMF 29 Esperanzas,08:00,20:00,Carretera 22 el Saúz Palaú,S/N,Esperanzas Centro,26360,Las Esperanzas,Muzquiz,Coahuila de Zaragoza
+282,1,7,3,UMF 3 Ramos Arizpe,08:00,20:00,Boulevard Plan de Guadalupe,S/N,Ramos Arizpe Centro,25900,Ramos Arizpe,Ramos Arizpe,Coahuila de Zaragoza
+283,1,7,31,UMF 31 Barroteran,08:00,20:00,Avenida Mineros,18,Zona Centro,26370,Minas de Barroteran,Muzquiz,Coahuila de Zaragoza
+284,1,7,32,UMF 32 San José Aura,08:00,20:00,Avenida Benito Juárez,S/N,San José de Aura,25430,San Jose de Aura,Progreso,Coahuila de Zaragoza
+285,1,7,4,UMF 4 Arteaga,08:00,20:00,Calle Hidalgo,S/N,Arteaga Centro,25350,Arteaga,Arteaga,Coahuila de Zaragoza
+286,1,7,50,UMF 50 Cuatro Ciénegas,08:00,20:00,Calle Mercado,101,Cuatrociénegas de Carranza Centro,27640,Cuatro Cienegas de Carranza,Cuatro Cienegas,Coahuila de Zaragoza
+287,1,7,60,UMF 60 Nava,08:00,20:00,Calle Tepic,261,Nava Centro,26170,Nava,Nava,Coahuila de Zaragoza
+288,1,7,61,UMF 61 Laguna del Rey,08:00,20:00,Boulevard Fidel Velázquez,S/N,Laguna del Rey,27630,Salina del Rey (Del Rey Sur),Sierra Mojada,Coahuila de Zaragoza
+289,1,7,62,UMF 62 Gral. Cepeda,08:00,20:00,Calle Hidalgo,S/N,Gral. Cepeda,25950,General Cepeda,General Cepeda,Coahuila de Zaragoza
+290,1,7,64,UMF 64 Morelos,08:00,20:00,Calle Xicoténcatl,303,Morelos Centro,26500,Morelos,Morelos,Coahuila de Zaragoza
+291,1,7,66,UMF 66 Torreón,08:00,20:00,Calzada Ávila Camacho,3020,Las Carolinas,27040,Torreon,Torreon,Coahuila de Zaragoza
+292,1,7,67,UMF 67 E. Hipólito,08:00,20:00,Calle Hipólito Rural 01,S/N,Hipólito,25935,Hipolito,Ramos Arizpe,Coahuila de Zaragoza
+293,1,7,70,UMF 70 Saltillo,08:00,20:00,Calle Presidente Cárdenas,S/N,Saltillo Centro,25000,Saltillo,Saltillo,Coahuila de Zaragoza
+294,1,7,73,UMF 73 Saltillo,08:00,20:00,Calle Pablo de Mejía,526,Saltillo Centro,25000,Saltillo,Saltillo,Coahuila de Zaragoza
+295,1,7,74,UMF 74 Nadadores,08:00,20:00,Calle Juárez,S/N,Nadadores Centro,27550,Nadadores,Nadadores,Coahuila de Zaragoza
+296,1,7,79,UMF 79 Piedras Negras,08:00,20:00,Calle México,707,Roma,26025,Piedras Negras,Piedras Negras,Coahuila de Zaragoza
+297,1,7,8,UMF 8 Castaños,08:00,20:00,Calle Juárez,S/N,Zona Centro Norte,25870,Castaños,Castaños,Coahuila de Zaragoza
+298,1,7,80,UMF 80 Torreón,08:00,20:00,Calle Rodríguez Sur,351,Torreón Centro,27000,Torreon,Torreon,Coahuila de Zaragoza
+299,1,7,81,UMF 81 Cd. Acuña,08:00,20:00,Calle Bravo,580,Apolo,26263,Ciudad Acuña,Acuña,Coahuila de Zaragoza
+300,1,7,82,UMF 82 Urdiñola,08:00,20:00,Calle Joaquín de Velazco,374,Urdiñola,25020,Saltillo,Saltillo,Coahuila de Zaragoza
+301,1,7,83,UMF 83 Matamoros,08:00,20:00,Avenida Independencia,S/N,Matamoros de la Laguna Centro,27440,Matamoros,Matamoros,Coahuila de Zaragoza
+302,1,7,84,UMF 84 Monclova,08:00,20:00,Calle Augusto Spes,S/N,Obrera Sur Tercer Sector,25790,Monclova,Monclova,Coahuila de Zaragoza
+303,1,7,85,UMF 85 Roma,08:00,20:00,Calle de la Fuente,S/N,Roma,25660,Sacramento,Sacramento,Coahuila de Zaragoza
+304,1,7,86,UMF 86 Monclova,08:00,20:00,Boulevard San José,S/N,Mirador,25740,Monclova,Monclova,Coahuila de Zaragoza
+305,1,7,87,UMF 87 INFONAVIT,08:00,20:00,Carretera Presa Amistad,2099,INFONAVIT Mexicanidad,26239,Ciudad Acuña,Acuña,Coahuila de Zaragoza
+306,1,7,88,UMF 88 Ramos Arizpe,08:00,20:00,Avenida de los Arroyos,S/N,Manantiales del Valle Sector I,25904,Ramos Arizpe,Ramos Arizpe,Coahuila de Zaragoza
+307,1,7,9,UMF 9 Villa Frontera,08:00,20:00,Calle Cuauhtémoc,S/N,Frontera Centro,25600,Frontera,Frontera,Coahuila de Zaragoza
+308,1,7,91,UMF 91 Saltillo,08:00,20:00,Boulevard Museo del Desierto,250,Saltillo 2000,25115,Saltillo,Saltillo,Coahuila de Zaragoza
+309,1,7,93,Unidad de Medicina Familiar 93 La Joya,00:00,23:59,Avenida Juarez,7707,La Joya,27086,Torreon,Torreon,Coahuila de Zaragoza
+310,3,7,89,Umf-umaa 89 Saltillo,08:00,20:00,Calle Damaso Rodríguez,750,Centro Metropolitano,25022,Saltillo,Saltillo,Coahuila de Zaragoza
+311,4,7,,UDDX CAMA Saltillo,08:00,20:00,Eje Vial 5,951,Centro Metropolitano,25022,Saltillo,Saltillo,Coahuila de Zaragoza
+312,10,7,,"Centro de Atencion para Repatriados (CAPRE) ""Allende""",08:00,20:00,Carretera Allende - Piedras Negras,S/N,Allende Centro,26530,Allende,Allende,Coahuila de Zaragoza
+313,10,7,,"Centro de Atencion para Repatriados (CAPRE) ""Nueva Rosita""",08:00,20:00,Carretera Mexico-piedras Negras Km 1257,S/N,Nueva Rosita,26830,Nueva Rosita,San Juan de Sabinas,Coahuila de Zaragoza
+314,11,7,13,HGS 13 Cd. Acuña,00:00,23:59,Boulevard Guerrero,S/N,Ciudad Acuña Centro,26200,Ciudad Acuña,Acuña,Coahuila de Zaragoza
+315,12,7,20,HGSMF 20 Fco. I. Madero,00:00,23:59,Boulevard Francisco I Madero,550,Francisco I. Madero Centro,27900,Francisco I. Madero,Francisco I. Madero,Coahuila de Zaragoza
+316,12,7,21,HGSMF 21 S. Pedro Colonias,00:00,23:59,Calle Hidalgo,S/N,Miguel Hidalgo,27860,San Pedro,San Pedro,Coahuila de Zaragoza
+317,12,7,27,HGSMF 27 Palau,00:00,23:59,Avenida Hidalgo,S/N,Palaú Mineral,26350,Palau,Muzquiz,Coahuila de Zaragoza
+318,12,7,6,HGSMF 6 Parras,00:00,23:59,Calle Francisco I. Madero,S/N,Parras de la Fuente Centro,27980,Parras de la Fuente,Parras,Coahuila de Zaragoza
+319,13,7,1,HGZ 1 Saltillo,00:00,23:59,Calzada Antonio Narro,S/N,Saltillo Centro,25000,Saltillo,Saltillo,Coahuila de Zaragoza
+320,13,7,11,HGZ 11 Piedras Negras,00:00,23:59,Carretera No. 57,S/N,Las Delicias,26070,Piedras Negras,Piedras Negras,Coahuila de Zaragoza
+321,13,7,92,HGZ 92 Coahuila,00:00,23:59,Calle Francisco Javier Mina,1590,Centro,26200,Ciudad Acuña,Acuña,Coahuila de Zaragoza
+322,14,7,16,HGZMF 16 Torreón,00:00,23:59,Boulevard Revolución,S/N,Torreón Jardín,27200,Torreon,Torreon,Coahuila de Zaragoza
+323,14,7,18,HGZMF 18 Torreón,00:00,23:59,Boulevard Revolución,250,Torreón Centro,27000,Torreon,Torreon,Coahuila de Zaragoza
+324,14,7,2,HGZMF 2 Saltillo,00:00,23:59,Boulevard Venustiano Carranza,S/N,Kiosco,25240,Saltillo,Saltillo,Coahuila de Zaragoza
+325,14,7,24,HGZMF 24 Nueva Rosita,00:00,23:59,Avenida Adolfo López Mateos,S/N,Nueva Rosita Centro,26800,Nueva Rosita,San Juan de Sabinas,Coahuila de Zaragoza
+326,14,7,7,HGZMF 7 Monclova,00:00,23:59,Boulevard Harold R. Pape,S/N,Guadalupe Ahmsa 1,25750,Monclova,Monclova,Coahuila de Zaragoza
+327,22,7,90,UMAA 90 Torreón (AUT),08:00,20:00,Avenida Presidente Carranza,7707,La Joya,27086,Torreon,Torreon,Coahuila de Zaragoza
+328,25,53,71,HES 71 Torreón,00:00,23:59,Boulevard Revolución,S/N,Torreón Jardín,27200,Torreon,Torreon,Coahuila de Zaragoza
+329,1,8,11,UMF 11 Colima,08:00,20:00,Avenida de los Maestros,149,Colima Centro,28000,Colima,Colima,Colima
+330,1,8,16,UMF 16 Colima,08:00,20:00,Andador Francisco J. Mújica,1001,INFONAVIT la Estancia,28040,Colima,Colima,Colima
+331,1,8,17,UMF 17 Manzanillo,08:00,20:00,Avenida Parotas Esq. Pino,1,Valle de las Garzas,28219,Manzanillo,Manzanillo,Colima
+332,1,8,18,UMF 18 Colima,08:00,20:00,Avenida Benito Juárez,118,Alta Villa,28987,Ciudad de Villa de Alvarez,Villa de Alvarez,Colima
+333,1,8,19,UMF 19 Colima,08:00,20:00,Avenida Javier Mina,301,Colima Centro,28000,Colima,Colima,Colima
+334,1,8,2,UMF 2 Manzanillo,08:00,20:00,Calle 9,S/N,Manzanillo Centro,28200,Manzanillo,Manzanillo,Colima
+335,1,8,3,UMF 3 Armería,08:00,20:00,Calle Basilio Vadillo,S/N,Armería Centro,28300,Ciudad de Armeria,Armeria,Colima
+336,1,8,5,UMF 5 Cuauhtémoc,08:00,20:00,Calle Basilio Vadillo,S/N,Cuauhtémoc,28500,Cuauhtemoc,Cuauhtemoc,Colima
+337,1,8,6,UMF 6 Quesería,08:00,20:00,Carretera Km. 24 Colima-tonila,S/N,Quesería,28510,Queseria,Cuauhtemoc,Colima
+338,1,8,9,UMF 9 Minatitlán,08:00,20:00,Carretera de Manzanillo a Colima Km 54,S/N,Minatitlán,28750,Minatitlan,Minatitlan,Colima
+339,12,8,4,HGSMF 4 Tecomán,00:00,23:59,Calle Colegio Militar,1,Tecomán Centro,28100,Tecoman,Tecoman,Colima
+340,13,8,1,HGZ 1 Colima,00:00,23:59,Avenida de los Maestros,149,Colima Centro,02800,Colima,Colima,Colima
+341,13,8,1,HGZ 1 Villa de Álvarez,00:00,23:59,Avenida Lapislázuli,250,El Haya,28983,El Haya,Villa de Alvarez,Colima
+342,13,8,10,HGZ 10 Manzanillo,00:00,23:59,Paseo de las Garzas,29,Nuevo Salagua,28869,Manzanillo,Manzanillo,Colima
+343,1,11,1,UMF 1 Durango,08:00,20:00,Calle Predio Canoas,502,Silvestre Dorador,34070,Victoria de Durango,Durango,Durango
+344,1,11,10,UMF 10 Gómez Palacio,08:00,20:00,Boulevard Miguel Aleman,S/N,Gómez Palacio Centro,37000,Gomez Palacio,Gomez Palacio,Durango
+345,1,11,11,UMF 11 Cd. Lerdo,08:00,20:00,Avenida Madero,660,Ciudad Lerdo Centro,35150,Lerdo,Lerdo,Durango
+346,1,11,14,UMF 14 Cuencame,08:00,20:00,Calle Severiano Ceniceros,219,Cuencame de Ceniceros Centro,35800,Tres Veces Heroica Cuencame de Ceniceros,Cuencame,Durango
+347,1,11,19,UMF 19 La Ciudad,08:00,20:00,Carretera Durango-mazatlan Km 432,S/N,La Ciudad,34940,La Ciudad,Pueblo Nuevo,Durango
+348,1,11,20,UMF 20 Ceballos,08:00,20:00,Calle Juárez e Hidalgo,S/N,Ceballos,34318,Ceballos,Mapimi,Durango
+349,1,11,29,UMF 29 Gómez Palacio,08:00,20:00,Calle Guanacevi,147,Parque Industrial Lagunero,35028,Gomez Palacio,Gomez Palacio,Durango
+350,1,11,30,UMF 30 Bermejillo,08:00,20:00,Calle Ferrocarril,S/N,Bermejillo,35230,Bermejillo,Mapimi,Durango
+351,1,11,31,UMF 31 Sta. Cruz Lujan,08:00,20:00,Carretera a Gregorio Garcia,S/N,Luján,35119,Santa Cruz Lujan,Gomez Palacio,Durango
+352,1,11,32,UMF 32 El Vergel,08:00,20:00,Carretera a Gómez Palacio Km 10.7,S/N,El Vergel,35120,El Vergel,Gomez Palacio,Durango
+353,1,11,33,UMF 33 Picardías,08:00,20:00,Calle Juárez,S/N,Picardías,35189,Picardias,Lerdo,Durango
+354,1,11,34,UMF 34 A. Mtz. Adame,08:00,20:00,Carretera Tlahualilo- Gregorio Garcia,S/N,Arturo Martínez Adame,35112,Arturo Martinez Adame,Gomez Palacio,Durango
+355,1,11,35,UMF 35 Pedriceña,08:00,20:00,Calle Matamoros,S/N,El Crucero (Crucero Pedriceña),34810,Pedriceña (Estacion Pedriceña),Cuencame,Durango
+356,1,11,4,UMF 4 Villa Unión,08:00,20:00,Calle Morelos,107,El Refugio,34800,Villa Union,Poanas,Durango
+357,1,11,40,UMF 40 Sn. Juan Río,08:00,20:00,Calle Allende,S/N,San Juan del Rio,34490,San Juan del Rio del Centauro del Norte,San Juan del Rio,Durango
+358,1,11,41,UMF 41 Santiago,08:00,20:00,Calle Ramiro Palafox,204,Lomas del Tepeyac,34600,Santiago Papasquiaro,Santiago Papasquiaro,Durango
+359,1,11,42,UMF 42 Tepehuanes,08:00,20:00,Carretera a Guanacevi,S/N,Del Valle,35600,Santa Catarina de Tepehuanes,Tepehuanes,Durango
+360,1,11,43,UMF 43 Gómez Palacio,08:00,20:00,Boulevard Sanchez Madariaga,S/N,El Dorado,35028,Gomez Palacio,Gomez Palacio,Durango
+361,1,11,44,UMF 44 Durango,08:00,20:00,Boulevard Felipe Pescador,940,Victoria de Durango Centro,34000,Victoria de Durango,Durango,Durango
+362,1,11,45,UMF 45 Mapimi,08:00,20:00,Calle Jesús de la Torre,7,Mapimi,35202,Mapimi,Mapimi,Durango
+363,1,11,48,UMF 48 Nazas,08:00,20:00,Calle Allende,S/N,Nazas,34278,Nazas,Nazas,Durango
+364,1,11,49,UMF 49 Durango,08:00,20:00,Carretera al Mezquital,119,Real del Mezquital,34199,Victoria de Durango,Durango,Durango
+365,1,11,5,UMF 5 Guanacevi,08:00,20:00,Calle Ocampo,S/N,Guanacevi,35400,Guanacevi,Guanacevi,Durango
+366,1,11,50,UMF 50 Durango,08:00,20:00,Blvd de la Juventud 1401,1401,15 de Octubre,34285,Victoria de Durango,Durango,Durango
+367,1,11,50,UMF 50 Durango,00:00,23:00,Blvd de la Juventud 1401,1401,15 de Octubre,34285,Victoria de Durango,Durango,Durango
+368,1,11,52,UMF 52 Nombre de Dios,08:00,20:00,Calle Leandro Fernandez,208,Nombre de Dios Centro,34840,Nombre de Dios,Nombre de Dios,Durango
+369,1,11,7,UMF 7 Nuevo Ideal,08:00,20:00,Avenida Isabel la Catolica,S/N,Nuevo Ideal (Patos) Centro,34420,Nuevo Ideal,Nuevo Ideal,Durango
+370,2,11,13,UMFH 13 Tlahuallilo,08:00,20:00,Calle Dalias,S/N,Tlahualilo de Zaragoza Centro,35290,Tlahualilo de Zaragoza,Tlahualilo,Durango
+371,2,11,24,UMFH 24 Pueblo Nuevo,08:00,20:00,Avenida Morelos,S/N,Dinamita,35100,Dinamita,Gomez Palacio,Durango
+372,2,11,3,UMFH 3 Sn. Miguel Cruces,08:00,20:00,Carretera Antiguo Camino al Aeropuerto,S/N,San Miguel de Cruces,34670,San Miguel de Cruces,San Dimas,Durango
+373,2,11,6,UMFH 6 Canatlán,08:00,20:00,Avenida Soledad Alvarez,S/N,Canatlán de las Manzanas Centro,34450,Canatlan,Canatlan,Durango
+374,3,11,53,Umf-umaa 53 Gómez Palacio,08:00,20:00,Boulevard Miguel Aleman,S/N,Gómez Palacio Centro,37000,Gomez Palacio,Gomez Palacio,Durango
+375,12,11,2,Hgszmf 2 El Salto,00:00,23:59,Calle Cerro del Fortin,S/N,Militar,34946,El Salto,Pueblo Nuevo,Durango
+376,13,11,1,HGZ 1 Durango,00:00,23:59,Avenida Normal,200,Silvestre Dorador,34070,Victoria de Durango,Durango,Durango
+377,13,11,46,HGZ 46 Gómez Palacio,00:00,23:59,Boulevard J.a. Castro,S/N,Gómez Palacio Centro,35000,Gomez Palacio,Gomez Palacio,Durango
+378,13,11,51,HGZ 51 Chapala,00:00,23:59,Calle María Esther Galarza,222,Fidel Velásquez,35025,Gomez Palacio,Gomez Palacio,Durango
+379,1,12,181,UMF 181 Chalco II,08:00,20:00,Avenida Tezozomoc,S/N,Alfredo Baranda,56610,Xico,Valle de Chalco Solidaridad,Estado de México
+380,1,12,182,UMF 182 El Sol,08:00,20:00,Avenida Aureliano Ramos,S/N,El Sol,57200,Ciudad Nezahualcoyotl,Nezahualcoyotl,Estado de México
+381,1,12,183,UMF 183 Rey Neza,08:00,20:00,Circuito Rey Neza,S/N,Benito Juárez,57000,Ciudad Nezahualcoyotl,Nezahualcoyotl,Estado de México
+382,1,12,184,UMF 184 INFONAVIT Sur,08:00,20:00,Calle Juan Escutia,S/N,INFONAVIT Sur Niños Héroes,54763,Cuautitlan Izcalli,Cuautitlan Izcalli,Estado de México
+383,1,12,185,UMF 185 Lomas de Cartagena,08:00,20:00,Calle 3,S/N,Lomas de Cartagena,54958,Tultitlan de Mariano Escobedo,Tultitlan,Estado de México
+384,1,12,186,UMF 186 Iztacala,08:00,20:00,Avenida Somex,S/N,Los Reyes Iztacala 1era. Sección,54090,Tlalnepantla,Tlalnepantla de Baz,Estado de México
+385,1,13,187,UMF 187 La Higuera,08:00,20:00,Calle Francisco Barrera,S/N,Ampliación Cristóbal Higuera,52940,Ciudad Lopez Mateos,Atizapan de Zaragoza,Estado de México
+386,1,12,188,UMF 188 Tepalcapa,08:00,20:00,Avenida Molino de las Flores,S/N,Santa María Guadalupe las Torres,54743,Cuautitlan Izcalli,Cuautitlan Izcalli,Estado de México
+387,1,12,189,UMF 189 Chimalhuacán,08:00,20:00,Avenida Cehuan y Yoyotli,S/N,Talladores,56366,Chimalhuacan,Chimalhuacan,Estado de México
+388,1,13,190,UMF 190 Huixquilucan,08:00,20:00,Carretera Naucalpan - Huixquilucan Kilometro 14.5,S/N,Huixquilucan de Degollado Centro,52760,Huixquilucan de Degollado,Huixquilucan,Estado de México
+389,1,12,191,UMF 191 Ecatepec,08:00,20:00,Calle Amapolas,101,La Mora,55030,Ecatepec de Morelos,Ecatepec de Morelos,Estado de México
+390,1,12,193,UMF 193 Chalco,08:00,20:00,Calle San Juan,S/N,Casco de San Juan,56600,Chalco de Diaz Covarrubias,Chalco,Estado de México
+391,1,12,195,UMF 195 Chalco,08:00,20:00,Avenida Aquiles Serdan,S/N,Emiliano Zapata,56608,Chalco de Diaz Covarrubias,Chalco,Estado de México
+392,1,13,220,UMF 220 Toluca,08:00,20:00,Paseo Tollocan Norte,S/N,Vértice,50150,Toluca de Lerdo,Toluca,Estado de México
+393,1,13,222,UMF 222 Toluca,08:00,20:00,Avenida Josefa Ortiz de Domínguez,S/N,Centro,50000,Toluca de Lerdo,Toluca,Estado de México
+394,1,13,223,UMF 223 Lerma,08:00,20:00,Avenida Miguel Hidalgo,S/N,La Mota,52004,Lerma de Villada,Lerma,Estado de México
+395,1,13,224,UMF 224 Zinacatepec,08:00,20:00,Avenida 16 de Septiembre,336,Vista Nevado I,51354,San Miguel Zinacantepec,Zinacantepec,Estado de México
+396,1,13,225,UMF 225 Toluca,08:00,20:00,Calle José María Pino Suárez,S/N,5 de Mayo,50090,Toluca de Lerdo,Toluca,Estado de México
+397,1,13,226,UMF 226 Ixtlahuaca,08:00,20:00,Avenida Gustavo Baz,S/N,Ixtlahuaca de Rayón Centro,50740,Ixtlahuaca de Rayon,Ixtlahuaca,Estado de México
+398,1,13,228,UMF 228 Santiago,08:00,20:00,Avenida Hermenegildo Galeana,S/N,Santiago Tianguistenco,52600,Santiago Tianguistenco de Galeana,Tianguistenco,Estado de México
+399,1,13,229,UMF 229 Tenancingo,08:00,20:00,Avenida Pase de los Insurgentes,S/N,San Diego,52410,Tenancingo de Degollado,Tenancingo,Estado de México
+400,1,13,230,UMF 230 Toluca,08:00,20:00,Calle Manuel Sandoval Vallarta,221,Vértice,50150,Toluca de Lerdo,Toluca,Estado de México
+401,1,13,232,UMF 232 Villa Gro,08:00,20:00,Calle Ignacio Rayon Ote,S/N,Villa Guerrero,51760,Villa Guerrero,Villa Guerrero,Estado de México
+402,1,13,233,UMF 233 Valle Bravo,08:00,20:00,Calle Ignacio Zaragoza,111,Valle de Bravo,51200,Valle de Bravo,Valle de Bravo,Estado de México
+403,1,13,234,UMF 234 Colorínes,08:00,20:00,Eje Vial Norte 1,130,Colorines,51230,Colorines,Valle de Bravo,Estado de México
+404,1,13,235,UMF 235 Atlacomulco,08:00,20:00,Avenida Adolfo López Mateos,S/N,Isidro Fabela,50454,Atlacomulco de Fabela,Atlacomulco,Estado de México
+405,1,13,236,UMF 236 El Oro,08:00,20:00,Corredor Angela Peralta,3,El Oro Hidalgo,50600,El Oro de Hidalgo,El Oro,Estado de México
+406,1,13,237,UMF 237 Malinalco,08:00,20:00,Avenida Hidalgo,S/N,Malinalco,52440,Malinalco,Malinalco,Estado de México
+407,1,13,238,UMF 238 Sultepec,08:00,20:00,Avenida Nacional,S/N,Sultepec de Pedro Ascencio de Alquisiras,51600,Sultepec de Pedro Ascencio de Alquisiras,Sultepec,Estado de México
+408,1,13,239,UMF 239 Tejupilco,08:00,20:00,Avenida Benito Juárez,S/N,Tejupilco de Hidalgo Centro,51400,Tejupilco de Hidalgo,Tejupilco,Estado de México
+409,1,13,240,UMF 240 Temascaltepec,08:00,20:00,Carretera Cd Altamirano - Toluca,S/N,Temascaltepec de González,51300,Temascaltepec de Gonzalez,Temascaltepec,Estado de México
+410,1,13,241,UMF 241 Temoaya,08:00,20:00,Avenida Panteon,218,Temoaya,50850,Temoaya,Temoaya,Estado de México
+411,1,13,242,UMF 242 Tenango,08:00,20:00,Carretera Toluca Ixtapan de la Sal,S/N,Tenango de Arista,52300,Tenango de Arista,Tenango del Valle,Estado de México
+412,1,13,243,UMF 243 V. Victoria,08:00,20:00,Avenida Lazáro Cárdenas,S/N,Jesús María,50960,Villa Victoria,Villa Victoria,Estado de México
+413,1,13,244,UMF 244 Toluca,08:00,20:00,Avenida Juan Gutemberg 127,127,Reforma y Fnm (San Juan Bautista),50070,Toluca de Lerdo,Toluca,Estado de México
+414,1,13,245,UMF 245 Aculco,08:00,20:00,Avenida Epifanio Sanchez,6,Aculco de Espinoza,50360,Aculco de Espinoza,Aculco,Estado de México
+415,1,13,246,UMF 246 Jocotitlán,08:00,20:00,Avenida Pedro Laguna,301,Jocotitlán,50700,Ciudad de Jocotitlan,Jocotitlan,Estado de México
+416,1,13,247,UMF 247 Zictepec,08:00,20:00,Calle Zaragoza,S/N,San Pedro Zictepec,52330,San Pedro Zictepec,Tenango del Valle,Estado de México
+417,1,13,248,UMF 248 Sn Mateo Atenco,08:00,20:00,Calle Libertad,S/N,Guadalupe,52107,San Mateo Atenco,San Mateo Atenco,Estado de México
+418,1,13,249,UMF 249 Santiago Tlaxomulco,08:00,20:00,Calzada Fraternidad,106,Junta Local de Caminos,50285,Santiago Tlaxomulco,Toluca,Estado de México
+419,1,13,250,UMF 250 La Magdalena,08:00,20:00,Avenida Nicolas San Juan,114,La Magdalena,50010,Toluca de Lerdo,Toluca,Estado de México
+420,1,12,51,UMF 51 Sta. Mónica,08:00,20:00,Avenida Santa Monica,S/N,Jardines de Santa Mónica,54050,Tlalnepantla,Tlalnepantla de Baz,Estado de México
+421,1,12,52,UMF 52 Cuautitlán Izcalli,08:00,20:00,Avenida Nevado de Toluca,4,INFONAVIT Norte 1era. Sección,54720,Cuautitlan Izcalli,Cuautitlan Izcalli,Estado de México
+422,1,12,54,UMF 54 Apaxco,08:00,20:00,Avenida Juárez,23,Apaxco de Ocampo,55660,Apaxco de Ocampo,Apaxco,Estado de México
+423,1,12,55,UMF 55 Zumpango,08:00,20:00,Calle Gante,S/N,Santa María,55600,Zumpango de Ocampo,Zumpango,Estado de México
+424,1,12,56,UMF 56 Jilotepec,08:00,20:00,Avenida Mariano Escobedo,S/N,Jilotepec de Molina Enríquez,54240,Jilotepec de Molina Enriquez,Jilotepec,Estado de México
+425,1,12,58,UMF 58 Las Margaritas,08:00,20:00,Boulevard Manuel Ávila Camacho,S/N,Las Margaritas,54050,Tlalnepantla,Tlalnepantla de Baz,Estado de México
+426,1,12,59,UMF 59 Lechería,08:00,20:00,Carretera Federal México Querétaro Km 32.5,S/N,Lechería,54940,Tultitlan de Mariano Escobedo,Tultitlan,Estado de México
+427,1,13,61,UMF 61 Naucalpan,08:00,20:00,Avenida 16 de Septiembre,39,San Bartolo Naucalpan (Naucalpan Centro),53000,Naucalpan de Juarez,Naucalpan de Juarez,Estado de México
+428,1,12,62,UMF 62 Cuautitlán,08:00,20:00,Avenida 16 de Septiembre,39,Cuautitlán Centro,54800,Cuautitlan,Cuautitlan,Estado de México
+429,1,13,63,UMF 63 San Ildefonso,08:00,20:00,Avenida Principal,S/N,San Ildefonso,54470,Ciudad Nicolas Romero,Nicolas Romero,Estado de México
+430,1,12,64,UMF 64 Tequesquinahuac,08:00,20:00,Avenida Bomberos,S/N,IMSS Tequexquináhuac,54030,Tlalnepantla,Tlalnepantla de Baz,Estado de México
+431,1,13,65,UMF 65 Río Hondo,08:00,20:00,Calzada Huixquilucan,1,Buenavista,53800,Naucalpan de Juarez,Naucalpan de Juarez,Estado de México
+432,1,13,66,UMF 66 Progreso,08:00,20:00,Avenida Independencia,S/N,Progreso Industrial,54460,Ciudad Nicolas Romero,Nicolas Romero,Estado de México
+433,1,12,67,UMF 67 Santa Clara,08:00,20:00,Calle Alfareros,637,Santa Clara Coatiltla,55540,Ecatepec de Morelos,Ecatepec de Morelos,Estado de México
+434,1,12,68,UMF 68 Tulpetlac,08:00,20:00,Avenida José María Morelos Km 19.5,S/N,Santa María Tulpetlac,55400,Ecatepec de Morelos,Ecatepec de Morelos,Estado de México
+435,1,12,69,UMF 69 Texcoco,08:00,20:00,Avenida 2 de Marzo,406,Texcoco de Mora Centro,56100,Texcoco de Mora,Texcoco,Estado de México
+436,1,12,70,UMF 70 Ayotla,08:00,20:00,Carretera Federal México-puebla Km 27.5,S/N,José de la Mora,56540,Ixtapaluca,Ixtapaluca,Estado de México
+437,1,12,73,UMF 73 Amecameca,08:00,20:00,Calle Cuauhtémoc,S/N,Del Rosario,56904,Amecameca de Juarez,Amecameca,Estado de México
+438,1,12,74,UMF 74 San Rafael,08:00,20:00,Avenida San Rafael,S/N,San Rafael Tlalmanalco,56740,San Rafael,Tlalmanalco,Estado de México
+439,1,12,75,UMF 75 Netzahualcoyotl,08:00,20:00,Avenida Adolfo López Mateos,S/N,Agua Azul,57500,Ciudad Nezahualcoyotl,Nezahualcoyotl,Estado de México
+440,1,12,77,UMF 77 San Agustín,08:00,20:00,Avenida San Agustín,S/N,Nuevo Paseo de San Agustín,55130,Ecatepec de Morelos,Ecatepec de Morelos,Estado de México
+441,1,12,78,UMF 78 Netzahualcoyotl,08:00,20:00,Avenida Carmelo Pérez,5514,Ampliación General José Vicente Villada Oriente,57718,Ciudad Nezahualcoyotl,Nezahualcoyotl,Estado de México
+442,1,12,79,UMF 79 Valle de Ceylan,08:00,20:00,Avenida Cuernavaca,S/N,Valle Ceylán,54150,Tlalnepantla,Tlalnepantla de Baz,Estado de México
+443,1,13,80,UMF 80 Satélite,08:00,20:00,Calle Armadora Nash,38,Vista Hermosa,52480,Naucalpan de Juarez,Naucalpan de Juarez,Estado de México
+444,1,12,81,UMF 81 Juchitepec,08:00,20:00,Calle Garita,S/N,Cuautzozongo,56860,Juchitepec de Mariano Rivapalacio,Juchitepec,Estado de México
+445,1,12,82,UMF 82 Atenco,08:00,20:00,Calle el Contador,S/N,San Salvador Atenco,56300,San Salvador Atenco,Atenco,Estado de México
+446,1,12,83,UMF 83 Chicoloapan,08:00,20:00,Calle Plan de Ayala,S/N,Emiliano Zapata,56390,Chicoloapan de Juarez,Chicoloapan,Estado de México
+447,1,12,84,UMF 84 Chimalhuacán,08:00,20:00,Privada 5 de Mayo,4,Santa María Nativitas,56335,Chimalhuacan,Chimalhuacan,Estado de México
+448,1,12,85,UMF 85 Tezoyuca,08:00,20:00,Avenida Independencia,S/N,Tezoyuca,56000,Tezoyuca,Tezoyuca,Estado de México
+449,1,12,86,UMF 86 Ixtapaluca,08:00,20:00,Calle Progreso,S/N,Ixtapaluca Centro,56530,Ixtapaluca,Ixtapaluca,Estado de México
+450,1,12,87,UMF 87 Ozumba,08:00,20:00,Calle Alfredo del Mazo,S/N,Ozumba de Alzate,56800,Ozumba de Alzate,Ozumba,Estado de México
+451,1,13,88,UMF 88 Sta. Anita,08:00,20:00,Callejón Tabla Grande,S/N,Espíritu Santo,54570,Santa Ana Jilotzingo,Jilotzingo,Estado de México
+452,1,12,89,UMF 89 Otumba,08:00,20:00,Calle Eugenio Montaño,S/N,Otumba de Gómez Farías,55900,Otumba de Gomez Farias,Otumba,Estado de México
+453,1,12,91,UMF 91 Villa de las Flores,08:00,20:00,Avenida José López Portillo,S/N,Zacuautitla,55700,San Francisco Coacalco,Coacalco de Berriozabal,Estado de México
+454,1,12,92,UMF 92 Cd. Azteca,08:00,20:00,Avenida Carlos Hank Gonzalez,S/N,Laderas del Peñón,55135,Ecatepec de Morelos,Ecatepec de Morelos,Estado de México
+455,1,12,93,UMF 93 Cerro Gordo,08:00,20:00,Avenida José María Morelos,S/N,Jardines de Casa Nueva,55430,Ecatepec de Morelos,Ecatepec de Morelos,Estado de México
+456,1,12,95,UMF 95 Pantaco,08:00,20:00,Avenida Mario Colin,S/N,La Comunidad,54070,Tlalnepantla,Tlalnepantla de Baz,Estado de México
+457,1,12,96,UMF 96 Tepozanes,08:00,20:00,Avenida Benito Juárez,S/N,Nueva Santa Martha,57920,Ciudad Nezahualcoyotl,Nezahualcoyotl,Estado de México
+458,1,13,97,UMF 97 San Bartolo,08:00,20:00,Avenida Jardin,S/N,San Bartolo Naucalpan (Naucalpan Centro),53000,Naucalpan de Juarez,Naucalpan de Juarez,Estado de México
+459,1,12,180,Umf-umaa 180 Chalco I,08:00,20:00,Avenida Solidaridad,S/N,Providencia,56616,Xico,Valle de Chalco Solidaridad,Estado de México
+460,2,13,227,UMFH 227 Ixtapan Sal,08:00,20:00,Avenida Arturo San Roman,S/N,Ixtapan de la Sal,51900,Ixtapan de la Sal,Ixtapan de la Sal,Estado de México
+461,3,12,198,Umf-umaa 198 San Rafael,08:00,20:00,Avenida Juana Maria Pavón,S/N,San Rafael Coacalco,55719,San Francisco Coacalco,Coacalco de Berriozabal,Estado de México
+462,3,13,231,Umf-umaa 231 Metepec,08:00,20:00,Avenida Hacienda la Quemada,23,Andrés Molina Enrique,52149,San Salvador Tizatlalli,Metepec,Estado de México
+463,4,12,,UDDX CAMA Coacalco,08:00,20:00,Avenida José López Portillo,204,Zacuautitla,55700,San Francisco Coacalco,Coacalco de Berriozabal,Estado de México
+464,13,13,194,HGZ 194 El Molinito,00:00,23:59,Avenida Dr. Gustavo Baz Sur,28,San Bartolo Naucalpan (Naucalpan Centro),53000,Naucalpan de Juarez,Naucalpan de Juarez,Estado de México
+465,13,12,197,HGZ 197 Texcoco,00:00,23:59,Calle Benito Bustamante,S/N,Niños Héroes,56160,Texcoco de Mora,Texcoco,Estado de México
+466,13,13,252,HGZ 252 Atlacomulco,00:00,23:59,Camino Flor de María,154,San Martín,50454,Atlacomulco de Fabela,Atlacomulco,Estado de México
+467,13,12,53,HGZ 53 Los Reyes Paz,00:00,23:59,Carretera Mexico-puebla Km 17.5,S/N,Los Reyes Acaquilpan,56400,Los Reyes Acaquilpan,La Paz,Estado de México
+468,13,12,57,HGZ 57 La Quebrada,00:00,23:59,Avenida Circunvalación,S/N,La Quebrada,54769,Cuautitlan Izcalli,Cuautitlan Izcalli,Estado de México
+469,13,12,58,HGZ 58 Las Margaritas,00:00,23:59,Boulevard Manuel Ávila Camacho,S/N,Las Margaritas,54050,Tlalnepantla,Tlalnepantla de Baz,Estado de México
+470,13,12,68,HGZ 68 Tulpetlac,00:00,23:59,Avenida Morelos Km 19.5,S/N,Santa María Tulpetlac,55400,Ecatepec de Morelos,Ecatepec de Morelos,Estado de México
+471,13,12,71,HGZ 71 Chalco,00:00,23:59,Avenida Cuauhtémoc,26,Chalco de Díaz Covarrubias Centro,56600,Chalco de Diaz Covarrubias,Chalco,Estado de México
+472,13,12,98,HGZ 98 Coacalco,00:00,23:59,Boulevard Coacalco,81,Villa de las Flores 1A Sección,55710,San Francisco Coacalco,Coacalco de Berriozabal,Estado de México
+473,14,12,76,HGZMF 76 Xalostoc,00:00,23:59,Avenida José María Morelos Km 12.5,S/N,San Pedro Xalostoc,55310,Ecatepec de Morelos,Ecatepec de Morelos,Estado de México
+474,15,12,196,HGR 196 Fidel Velázquez,00:00,23:59,Avenida Carlos Hank Gonzalez,S/N,Nuevo Paseos de San Agustín 3A Sección,55130,Ecatepec de Morelos,Ecatepec de Morelos,Estado de México
+475,15,12,200,HGR 200 Tecamac,00:00,23:59,Carretera Federal Mexico-pachuca Km 42,S/N,San Jerónimo Xonacahuacan,55745,Tecamac de Felipe Villanueva,Tecamac,Estado de México
+476,15,13,220,HGR 220 Toluca,00:00,23:59,Paseo Tollocan,620,Vértice,50150,Toluca de Lerdo,Toluca,Estado de México
+477,15,13,251,HGR 251 Metepec,00:00,23:59,Avenida Codagem,501,Mayorazgo,52140,Colonia Llano Grande (El Salitre),Metepec,Estado de México
+478,15,12,72,HGR 72 Gustavo Baz,00:00,23:59,Avenida Gustavo Baz,S/N,Centro Industrial Tlalnepantla,54030,Tlalnepantla,Tlalnepantla de Baz,Estado de México
+479,17,13,221,HGO 221 Toluca,00:00,23:59,Avenida Josefa Ortiz de Domínguez,304,Centro,50000,Toluca de Lerdo,Toluca,Estado de México
+480,18,12,60,HGOMF 60 Tlanepantla,00:00,23:59,Avenida José María Morelos,56,San Javier,54030,Tlalnepantla,Tlalnepantla de Baz,Estado de México
+481,22,12,199,UMAA 199 Tlalnepantla (AUT),08:00,20:00,Carretera Federal Mexico-queretaro Km 26.5,S/N,Providencia,54010,Tlalnepantla,Tlalnepantla de Baz,Estado de México
+482,24,12,,UMT COVID Tlalnepantla,00:00,12:00,Carretera México- Querétaro,S/N,La Providencia,54010,Tlalnepantla,Tlalnepantla de Baz,Estado de México
+483,32,45,,HTO Lomas Verdes,00:00,23:59,Avenida Lomas Verdes,52,Santa Cruz Acatlán,53150,Naucalpan de Juarez,Naucalpan de Juarez,Estado de México
+484,1,14,14,UMF 14 Silao,08:00,20:00,Calle 5 de Mayo,93,Silao Centro,36100,Silao de la Victoria,Silao de la Victoria,Guanajuato
+485,1,14,16,UMF 16 S. Cruz Juventino,08:00,20:00,Calle Vicente Guerrero,S/N,Santa Cruz de Juventino Centro,38240,Juventino Rosas,Santa Cruz de Juventino Rosas,Guanajuato
+486,1,14,17,UMF 17 Soria,08:00,20:00,Calle Rivera del Río,S/N,Soria,38210,Empalme Escobedo,Comonfort,Guanajuato
+487,1,14,18,UMF 18 Apaseo el Alto,08:00,20:00,Avenida José del Valle,S/N,Manuel Ávila Camacho,38507,Apaseo el Alto,Apaseo el Alto,Guanajuato
+488,1,14,19,UMF 19 V. Santiago,08:00,20:00,Avenida Libertad,S/N,"Emiliano Zapata, Valle de Santiago",38406,Valle de Santiago,Valle de Santiago,Guanajuato
+489,1,14,22,UMF 22 Abasolo,08:00,20:00,Calle María Barber,S/N,Lomas de Santa María,36974,Abasolo,Abasolo,Guanajuato
+490,1,14,23,UMF 23 Apaseo Grande,08:00,20:00,Avenida Castillo de Chapultepec,102,El Pedregal,38168,Apaseo el Grande,Apaseo el Grande,Guanajuato
+491,1,14,24,UMF 24 Manuel Doblado,08:00,20:00,Libramiento a Cuerámaro Km. 1,S/N,Ciudad Manuel Doblado Centro,36470,Ciudad Manuel Doblado,Manuel Doblado,Guanajuato
+492,1,14,25,UMF 25 Jaral de Berrios,08:00,20:00,Carretera Federal a San Felipe-san Luis Potosí (Allende),S/N,San Antonio,37600,Jaral de Berrios (Estacion Jaral),San Felipe,Guanajuato
+493,1,14,26,UMF 26 Ocampo,08:00,20:00,Avenida Allende,S/N,Ciudad Ocampo,37630,Ocampo,Ocampo,Guanajuato
+494,1,14,27,UMF 27 Purísima,08:00,20:00,Avenida Hidalgo,27,Purísima de Bustos Centro,36400,Purisima de Bustos,Purisima del Rincon,Guanajuato
+495,1,14,28,UMF 28 Romita,08:00,20:00,Avenida 16 de Septiembre,S/N,Romita Centro,36200,Romita,Romita,Guanajuato
+496,1,14,30,UMF 30 S. Felipe,08:00,20:00,Calle Allende,S/N,San Felipe Centro,37600,San Felipe,San Felipe,Guanajuato
+497,1,14,32,UMF 32 Cueramaro,08:00,20:00,Calle Francisco Javier Mina,S/N,Cuerámaro Centro,36960,Cueramaro,Cueramaro,Guanajuato
+498,1,14,34,UMF 34 Jaral Progreso,08:00,20:00,Avenida de la Juventud,S/N,Jaral de Progreso Centro,38470,Jaral del Progreso,Jaral del Progreso,Guanajuato
+499,1,14,35,UMF 35 Pueblo Nuevo,08:00,20:00,Calle Allende,S/N,Pueblo Nuevo,36890,Pueblo Nuevo,Pueblo Nuevo,Guanajuato
+500,1,14,36,UMF 36 Yuriria,08:00,20:00,Avenida 5 de Mayo,S/N,Yuriria Centro,38940,Yuriria,Yuriria,Guanajuato
+501,1,14,38,UMF 38 S. José Iturbide,08:00,20:00,Carretera Federal a San Luis de la Paz Km. 1,S/N,San José Iturbide Centro,37980,San Jose de Iturbide,San Jose de Iturbide,Guanajuato
+502,1,14,40,UMF 40 Villagran,08:00,20:00,Avenida México 68,S/N,Deportiva,38260,Villagran,Villagran,Guanajuato
+503,1,14,41,UMF 41 Tarimoro,08:00,20:00,Calle Juárez,76,Tarimoro,38700,Tarimoro,Tarimoro,Guanajuato
+504,1,14,44,UMF 44 Irapuato,08:00,20:00,Avenida del Trabajo,1431,Independencia,36559,Irapuato,Irapuato,Guanajuato
+505,1,14,45,UMF 45 Irapuato,08:00,20:00,Calle Presa de la Angostura (Oviachic),S/N,Comisión Federal de Electricidad,36631,Irapuato,Irapuato,Guanajuato
+506,1,14,46,UMF 46 Guanajuato,08:00,20:00,Callejón Hoyos Colorados,S/N,Guanajuato Centro,36000,Guanajuato,Guanajuato,Guanajuato
+507,1,14,47,UMF 47 León,08:00,20:00,Calle Fray Toribio de Benavente,307,Las Trojes,37227,Leon de los Aldama,Leon,Guanajuato
+508,1,14,49,UMF 49 Celaya,08:00,20:00,Avenida Mutualismo,S/N,IMSS,38060,Celaya,Celaya,Guanajuato
+509,1,14,5,UMF 5 Comonfort,08:00,20:00,Carretera Federal Celaya - San Miguel de Allende,S/N,Comonfort Centro,38200,Comonfort,Comonfort,Guanajuato
+510,1,14,50,UMF 50 Guanajuato,08:00,20:00,Carretera Panorámica Mineral de Cata,S/N,Mineral de Cata,36010,Guanajuato,Guanajuato,Guanajuato
+511,1,14,51,UMF 51 León,08:00,20:00,Paseo de los Insurgentes,S/N,Los Paraísos,37328,Leon de los Aldama,Leon,Guanajuato
+512,1,14,53,UMF 53 León,08:00,20:00,Boulevard Torres Landa,5804,Jardines de Jérez II,37530,Leon de los Aldama,Leon,Guanajuato
+513,1,14,56,UMF 56 Las Mandarinas,08:00,20:00,Boulevard Cereza,1005,Las Mandarinas,37380,Leon de los Aldama,Leon,Guanajuato
+514,1,14,57,UMF 57 Irapuato,08:00,20:00,Boulevard los Reyes Ente Pipila,S/N,Los Reyes,36570,Irapuato,Irapuato,Guanajuato
+515,1,14,59,UMF 59 Celaya,08:00,20:00,Avenida Valle del Huasco,429,Los Olivos II Sección,38030,Celaya,Celaya,Guanajuato
+516,1,14,60,UMF No 60 Los Naranjos,08:00,20:00,Calle Nezahualcóyotl,224,Hacienda los Naranjos,37238,Leon de los Aldama,Leon,Guanajuato
+517,1,14,29,Unidad de Medicina Familiar No. 29 San Diego de la Unión,08:00,20:00,Calle Independencia,49,San Diego de la Unión,37850,San Diego de la Union,San Diego de la Union,Guanajuato
+518,2,14,11,UMFH 11 S. Miguel Allende,08:00,20:00,Calzada de la Aurora,S/N,Aurora,37715,San Miguel de Allende,San Miguel de Allende,Guanajuato
+519,2,14,12,UMFH 12 Dolores Hidalgo,08:00,20:00,Avenida Norte,S/N,Ciudad Dolores Hidalgo,37800,Dolores Hidalgo Cuna de la Independencia Nacional,Dolores Hidalgo Cuna de la Independencia Nacional,Guanajuato
+520,2,14,6,UMFH 6 Cortazar,08:00,20:00,Calle Niño Artillero,S/N,Cortázar Centro,38300,Cortazar,Cortazar,Guanajuato
+521,2,14,8,UMFH 8 Salvatierra,08:00,20:00,Calle Benito Juárez,S/N,Salvatierra Centro,38900,Salvatierra,Salvatierra,Guanajuato
+522,2,14,9,UMFH 9 Penjamo,08:00,20:00,Avenida Degollado,S/N,Pénjamo Centro,36900,Penjamo,Penjamo,Guanajuato
+523,11,14,10,HGS 10 Guanajuato,00:00,23:59,Calle Jardín del Cantador,17,Guanajuato Centro,36000,Guanajuato,Guanajuato,Guanajuato
+524,11,14,54,HGS 54 Silao,00:00,23:59,Carretera Federal Silao-guanajuato Km. 1.5 (5 de Mayo),S/N,Hacienda Silao,36132,Silao de la Victoria,Silao de la Victoria,Guanajuato
+525,12,14,13,HGSMF 13 Acambaro,00:00,23:59,Avenida 10 de Mayo,107,Acámbaro Centro,38600,Acambaro,Acambaro,Guanajuato
+526,12,14,15,HGSMF 15 Moroleón,00:00,23:59,Avenida América,S/N,Moroleón Centro,38800,Moroleon,Moroleon,Guanajuato
+527,12,14,20,HGSMF 20 S. Luis Paz,00:00,23:59,Boulevard Sierra Gorda,304,Siglo XXI,37900,San Luis de la Paz,San Luis de la Paz,Guanajuato
+528,12,14,7,HGSMF 7 Sn. Fco. del Rincón,00:00,23:59,Carretera Federal a León Km. 1,S/N,San Francisco del Rincón Centro,36300,San Francisco del Rincon,San Francisco del Rincon,Guanajuato
+529,13,14,4,HGZ 4 Celaya,00:00,23:59,Avenida Mutualismo,S/N,IMSS,38060,Celaya,Celaya,Guanajuato
+530,13,14,10,Hospital General de Zona N. 10,08:00,21:00,Calle Mezquite Mocho,2,Yerba Buena,36259,Guanajuato,Guanajuato,Guanajuato
+531,14,14,2,HGZMF 2 Irapuato,00:00,23:59,Avenida de la Reforma,307,Gámez,36650,Irapuato,Irapuato,Guanajuato
+532,14,14,21,HGZMF 21 León,00:00,23:59,Calle Coral Entre Juárez,101,San Rafael,37380,Leon de los Aldama,Leon,Guanajuato
+533,14,14,3,HGZMF 3 Salamanca,00:00,23:59,Calle Ruben Dario,S/N,San Pedro,36760,Salamanca,Salamanca,Guanajuato
+534,15,14,58,HGR 58 León,00:00,23:59,Boulevard Padre Jorge Vertiz Campero,1949,San Miguel de Rentería,37278,Leon de los Aldama,Leon,Guanajuato
+535,22,14,55,UMAA 55 León (AUT),08:00,20:00,Calle Harold Gabriel Appelt,204,León I,37235,Leon de los Aldama,Leon,Guanajuato
+536,25,56,1,HES 1 CMN del Bajío,00:00,23:59,Boulevard Adolfo López Mateos,S/N,Los Paraísos,37328,Leon de los Aldama,Leon,Guanajuato
+537,28,57,48,HGP 48 CMN del Bajío,00:00,23:59,Paseo de los Insurgentes,S/N,Los Paraísos,37320,Leon de los Aldama,Leon,Guanajuato
+538,1,15,12,UMF 12 S. Marcos,08:00,20:00,Carretera Acapulco-pinotepa,S/N,San Marcos,39960,San Marcos,San Marcos,Guerrero
+539,1,15,15,UMF 15 Petatlan,08:00,20:00,Avenida Independencia,S/N,Gustavo Díaz Ordaz,40830,Petatlan,Petatlan,Guerrero
+540,1,15,17,UMF 17 La Unión,08:00,20:00,Calle Reforma,S/N,Texas,40804,La Union,La Union de Isidoro Montes de Oca,Guerrero
+541,1,15,2,UMF 2 La Garita,08:00,20:00,Boulevard Adolfo Ruiz Cortinez,S/N,Alta Progreso,39410,Acapulco de Juarez,Acapulco de Juarez,Guerrero
+542,1,15,20,UMF 20 Coyuca,08:00,20:00,Calle Zaragoza,6,Coyuca de Catalán Centro,40700,Coyuca de Catalan,Coyuca de Catalan,Guerrero
+543,1,15,21,UMF 21 Cutzamala,08:00,20:00,Carretera Cd. Altamirano-toluca,S/N,Cutzamala de Pinzón Centro,40630,Cutzamala de Pinzon,Cutzamala de Pinzon,Guerrero
+544,1,15,23,UMF 23 Chilapa,08:00,20:00,Calle Orquidea,S/N,Chilapa de Álvarez Centro,41100,Chilapa de Alvarez,Chilapa de Alvarez,Guerrero
+545,1,15,25,UMF 25 Ometepec,08:00,20:00,Calle Miguel Hidalgo,S/N,Acatempan,41700,Ometepec,Ometepec,Guerrero
+546,1,15,26,UMF 26 Acapulco,08:00,20:00,Boulevard Vicente Guerrero,S/N,Emiliano Zapata,39700,Acapulco de Juarez,Acapulco de Juarez,Guerrero
+547,1,15,27,UMF 27 Petacalco,08:00,20:00,Calle Principal a la Playa,S/N,Petacalco,40811,Petacalco,La Union de Isidoro Montes de Oca,Guerrero
+548,1,15,28,UMF 28 El Coloso,08:00,20:00,Avenida Gran Via el Coloso,18 y 19,El Coloso INFONAVIT,39810,Acapulco de Juarez,Acapulco de Juarez,Guerrero
+549,1,15,31,UMF 31 Mezcala,08:00,20:00,Carretera México-la Mina,MZA 2,El Pochoyo,40196,Mezcala,Eduardo Neri,Guerrero
+550,1,15,7,UMF 7 Tierra Colorada,08:00,20:00,Calle Costa Chica,S/N,Centro,39940,Tierra Colorada,Juan R. Escudero,Guerrero
+551,1,15,9,UMF 9 Acapulco,08:00,20:00,Avenida Cuauhtémoc,95,Acapulco de Juárez Centro,39300,Acapulco de Juarez,Acapulco de Juarez,Guerrero
+552,3,15,29,Umf-umaa 29 Diamante,08:00,20:00,Carretera la Poza,1,Altos del Márquez,39905,Acapulco de Juarez,Acapulco de Juarez,Guerrero
+553,12,15,19,HGSMF 19 Cd. Altamirano,00:00,23:59,Avenida Lázaro Cárdenas,1200,Ciudad Altamirano Centro,40660,Ciudad Altamirano,Pungarabato,Guerrero
+554,12,15,3,HGSMF 3 Chilpancingo,00:00,23:59,Avenida Miguel Alemán,70,Chilpancingo de los Bravos Centro,39610,Chilpancingo de los Bravo,Chilpancingo de los Bravo,Guerrero
+555,12,15,5,HGSMF 5 Taxco,00:00,23:59,Avenida de los Plateros,330,Taxco de Alarcón Centro,40200,Taxco de Alarcon,Taxco de Alarcon,Guerrero
+556,14,15,4,HGZMF 4 Iguala,00:00,23:59,Carretera Federal a Taxco,Km 196,Iguala de la Independencia Centro,40000,Iguala de la Independencia,Iguala de la Independencia,Guerrero
+557,14,15,8,HGZMF 8 Zihuatanejo,00:00,23:59,Avenida Olinala,1,El Hujal,40880,Zihuatanejo,Zihuatanejo de Azueta,Guerrero
+558,15,15,1,HGR 1 Vicente Guerrero,00:00,23:59,Avenida Adolfo Ruiz Cortines,S/N,Alta Progreso,39610,Acapulco de Juarez,Acapulco de Juarez,Guerrero
+559,1,16,15,UMF 15 Apan,08:00,20:00,Avenida Aldama Poniente,S/N,Centro,43900,Apan,Apan,Hidalgo
+560,1,16,16,UMF 16 Actopan,08:00,20:00,Circuito Solidaridad,115-A,Efrén Rebolledo,42510,Actopan,Actopan,Hidalgo
+561,1,16,18,UMF 18 Tizayuca,08:00,20:00,Avenida América,3,Héroes de Tizayuca,43816,Los Heroes Tizayuca,Tizayuca,Hidalgo
+562,1,16,25,UMF 25 Mineral Monte,08:00,20:00,Calle Barrio San Francisco,S/N,San Francisco,42136,Mineral del Monte,Mineral del Monte,Hidalgo
+563,1,16,26,UMF 26 Mixquiahuala,08:00,20:00,Boulevard Agrarismo,92,7A Demarcación,42700,Mixquiahuala de Juarez,Mixquiahuala de Juarez,Hidalgo
+564,1,16,27,UMF 27 Tlaxcoapan,08:00,20:00,Avenida Hidalgo,S/N,Educación,42952,Tlaxcoapan,Tlaxcoapan,Hidalgo
+565,1,16,29,UMF 29 Huichapan,08:00,20:00,Avenida Pedro María Anaya,S/N,La Campana,42405,Huichapan,Huichapan,Hidalgo
+566,1,16,31,UMF 31 Zimapan,08:00,20:00,Calle Jesús Ortega,21,Cerrito Romero,42335,Zimapan,Zimapan,Hidalgo
+567,1,16,32,UMF 32 Pachuca,08:00,20:00,Boulevard Luis Donaldo Colosio,201,Arboledas Santa Elena,42086,Pachuca de Soto,Pachuca de Soto,Hidalgo
+568,1,16,34,UMF 34 Tulancingo,08:00,20:00,Boulevard Pleascenton,S/N,Real de Minas,43612,Tulancingo,Tulancingo de Bravo,Hidalgo
+569,1,16,35,UMF 35 La Colonia,08:00,20:00,Calle Cuitlahuac,401,La Colonia,42185,La Colonia,Mineral de la Reforma,Hidalgo
+570,1,16,4,UMF 4 Santiagotulant,08:00,20:00,Calle Miguel Hidalgo,104,Santiago Tulaltepc Centro,43760,Santiago Tulantepec,Santiago Tulantepec de Lugo Guerrero,Hidalgo
+571,1,16,9,UMF 9 Cruz Azul,00:00,23:59,Boulevard el Coperativismo,114,Ciudad Cooperativa Cruz Azul,42847,San Miguel Vindho,Tula de Allende,Hidalgo
+572,1,16,37,UMF No. 37 Doxey,00:00,23:59,Avenida Benito Juarez,121,Doxey,42965,Doxey,Tlaxcoapan,Hidalgo
+573,2,16,3,UMFH 3 Cuautepec,08:00,20:00,Avenida Francisco I Madero,S/N,Cuautepec de Hinojosa Centro,43740,Cuautepec,Cuautepec de Hinojosa,Hidalgo
+574,2,16,7,UMFH 7 Atotonilco,08:00,20:00,Calle Republica del Salvador,S/N,Bóvedas,42980,Atotonilco de Tula,Atotonilco de Tula,Hidalgo
+575,11,16,33,HGS 33 Tizayuca,00:00,23:59,Calle Rubi,3,Geovillas,43806,Tizayuca,Tizayuca,Hidalgo
+576,13,16,2,HGZ 2 Tulancingo,00:00,23:59,Prolongación Guerrero,S/N,Tulancingo Centro,43600,Tulancingo,Tulancingo de Bravo,Hidalgo
+577,13,16,36,HGZ 36 Pachuca,00:00,23:59,Boulevard Felipe Angeles,1102,Venta Prieta,42083,Pachuca de Soto,Pachuca de Soto,Hidalgo
+578,13,16,5,"Hospital General de Zona N° 5, Tula de Allende",00:00,23:59,Avenida Benito Juarez,121,Doxey,42960,Doxey,Tlaxcoapan,Hidalgo
+579,14,16,1,HGZMF 1 Pachuca,00:00,23:59,Avenida Francisco I Madero,407,Nueva Francisco I Madero,42070,Pachuca de Soto,Pachuca de Soto,Hidalgo
+580,14,16,5,HGZMF 5 Tula de Hidalgo,00:00,23:59,Avenida Melchor Ocampo,106,Centro,42800,Tula de Allende,Tula de Allende,Hidalgo
+581,14,16,6,HGZMF 6 Tepeji del Río,00:00,23:59,Avenida Melchor Ocampo,32,Noxtongo,42855,Tepeji del Rio de Ocampo,Tepeji del Rio de Ocampo,Hidalgo
+582,14,16,8,HGZMF 8 Cd. Sahagún,00:00,23:59,Avenida Circunvalacion,S/N,Tadeo de Niza,43996,Fray Bernardino de Sahagun (Ciudad Sahagun),Tepeapulco,Hidalgo
+583,1,17,1,UMF 1 Guadalajara,08:00,20:00,Calzada del Campesino,100,Guadalajara Centro,44100,Guadalajara,Guadalajara,Jalisco
+584,1,17,100,UMF 100 Jamay,08:00,20:00,Calle Negrete,129,Jamay Centro,47900,Jamay,Jamay,Jalisco
+585,1,17,106,UMF 106 San Martín,08:00,20:00,Calle Emeterio Jiménez,9,San Martin de Bolaños,46350,San Martin de Bolaños,San Martin de Bolaños,Jalisco
+586,1,17,11,UMF 11 Amatitan,08:00,20:00,Calle Nebulosa,10,Puerta del Sol,45380,Amatitan,Amatitan,Jalisco
+587,1,17,114,UMF 114 Gómez Farías,08:00,20:00,Calle Francisco Javier Mina,28,San Sebastián del Sur,49120,San Sebastian del Sur,Gomez Farias,Jalisco
+588,1,17,12,UMF 12 El Arenal,08:00,20:00,Calle Hidalgo,77,El Arenal,45350,El Arenal,El Arenal,Jalisco
+589,1,17,128,UMF 128 Acatic,08:00,20:00,Calle Benito Juárez,239,Acatic,45470,Acatic,Acatic,Jalisco
+590,1,17,130,UMF 130 Ojuelos,08:00,20:00,Calle Guadalupe Victoria,38,Ojuelos de Jalisco,47540,Ojuelos de Jalisco,Ojuelos de Jalisco,Jalisco
+591,1,17,132,UMF 132 San Julián,08:00,20:00,Calle Zaragoza Poniente,106,San Julián Centro,47170,San Julian,San Julian,Jalisco
+592,1,17,133,UMF 133 Unión,08:00,20:00,Calle Iturbide,9,Unión de San Antonio Centro,47570,Union de San Antonio,Union de San Antonio,Jalisco
+593,1,17,137,UMF 137 Antonio,08:00,20:00,Calle Hidalgo,73,Antonio Escobedo,46560,Union de San Antonio,Union de San Antonio,Jalisco
+594,1,17,155,UMF 155 Tizapan Alto,08:00,20:00,Calle Colon,94,Tizapan el Alto,49400,Tizapan el Alto,Tizapan el Alto,Jalisco
+595,1,17,159,UMF 159 Jesús María,08:00,20:00,Avenida González Gallo,220,Jesús María,47950,Tepatitlan de Morelos,Tepatitlan de Morelos,Jalisco
+596,1,17,160,UMF 160 Capilla Gpe,08:00,20:00,Calle Morelos,321,Capilla de Guadalupe,47700,Capilla de Guadalupe,Tepatitlan de Morelos,Jalisco
+597,1,17,162,UMF 162 Melaque,08:00,20:00,Calle Hidalgo,44,San Patricio o Melaque,48980,San Patricio (Melaque),Cihuatlan,Jalisco
+598,1,17,165,UMF 165 Degollado,08:00,20:00,Prolongación Reforma,160,Degollado,47980,Degollado,Degollado,Jalisco
+599,1,17,167,UMF 167 H. Provincia,08:00,20:00,Calle San Lorenzo,360,Agustín Yáñez (La Florida),44790,Guadalajara,Guadalajara,Jalisco
+600,1,17,168,UMF 168 Tepatitlán,08:00,20:00,Calle Hidalgo Esq Aztecas,360,Libramiento Sur,47655,Tepatitlan de Morelos,Tepatitlan de Morelos,Jalisco
+601,1,17,169,UMF 169 Ocotlán,08:00,20:00,Calle Zaragoza,602,Rivera de Zula,47890,Ocotlan,Ocotlan,Jalisco
+602,1,17,170,UMF 170 del Mar,08:00,20:00,Calle Oceano Pacifico Pte,350,El Palmar de Aramara,48314,Puerto Vallarta,Puerto Vallarta,Jalisco
+603,1,17,171,UMF 171 Zapopan,08:00,20:00,Avenida Lopez Mateos Sur,3436,La Calma,45070,Zapopan,Zapopan,Jalisco
+604,1,17,177,UMF 177 Lagos de Moreno,08:00,20:00,Calle Hernando de Martell,65,Lagos de Moreno Centro,47400,Lagos de Moreno,Lagos de Moreno,Jalisco
+605,1,17,178,UMF 178 Guadalupe,08:00,20:00,Avenida Guadalupe,6215,Guadalupe,45047,Zapopan,Zapopan,Jalisco
+606,1,17,179,UMF 179 Las Parotas,08:00,20:00,Calle Sagitario,206,Bosque del Progreso,48290,Puerto Vallarta,Puerto Vallarta,Jalisco
+607,1,17,181,UMF 181 Los Sabinos,08:00,20:00,Avenida Valle de los Sabinos,1,La Capilla,45870,Ixtlahuacan de los Membrillos,Ixtlahuacan de los Membrillos,Jalisco
+608,1,17,182,UMF 182 Tesistán,07:00,20:00,Calle del Capulín,S/N,Tesistán,45200,Tesistan (San Francisco Tesistan),Zapopan,Jalisco
+609,1,17,184,UMF 184 Cerro de la Reina,08:00,20:00,Avenida Juárez,663,Coyula,45410,Coyula,Tonala,Jalisco
+610,1,17,2,UMF 2 Guadalajara,08:00,20:00,Calle Jesús Gárcia,1480,Santa Teresita,44600,Guadalajara,Guadalajara,Jalisco
+611,1,17,25,UMF 25 La Sauceda,08:00,20:00,Calle Francisco Villa,67,Lázaro Cárdenas,48504,La Sauceda,Cocula,Jalisco
+612,1,17,29,UMF 29 Estipac,08:00,20:00,Avenida Hidalgo,344,Villa Corona Centro,45730,Estipac,Villa Corona,Jalisco
+613,1,17,3,UMF 3 Guadalajara,08:00,20:00,Calle Belizario Domínguez,815,Independencia Oriente,44340,Guadalajara,Guadalajara,Jalisco
+614,1,17,30,UMF 30 Bella Vista,08:00,20:00,Calle José Isabel Villanueva,38,Bellavista,45720,Bellavista,Acatlan de Juarez,Jalisco
+615,1,17,33,UMF 33 S. Marcos,08:00,20:00,Calle Morelos,1,San Marcos,46540,San Marcos,Tonila,Jalisco
+616,1,17,34,UMF 34 Guadalajara,08:00,20:00,Avenida López de Legaspi,1722,18 de Marzo,44960,Guadalajara,Guadalajara,Jalisco
+617,1,17,35,UMF 35 Vista Hermosa,08:00,20:00,Calle Fco I Madero,25,Vista Hermosa,49657,Vista Hermosa (Santa Cruz del Cortijo),Tamazula de Gordiano,Jalisco
+618,1,17,36,UMF 36 La Garita,08:00,20:00,Avenida Libertad,35,La Garita,49967,La Garita,Tamazula de Gordiano,Jalisco
+619,1,17,37,UMF 37 Ing. Melchor,08:00,20:00,Carretera Melchor Ocampo,S/N,El Grullo Centro,48740,Autlan de Navarro,Autlan de Navarro,Jalisco
+620,1,17,38,UMF 38 Buena Vista,08:00,20:00,Calle Libertad,69,Buenavista,46775,Buenavista,San Martin Hidalgo,Jalisco
+621,1,17,39,UMF 39 Tlaquepaque,08:00,20:00,Calzada Dr. Roberto Michel,3340,Álamo Industrial,45593,Tlaquepaque,San Pedro Tlaquepaque,Jalisco
+622,1,17,4,UMF 4 Atemajac,08:00,20:00,Avenida Fidel Velázquez,1531,Fidel Velázquez,44216,Guadalajara,Guadalajara,Jalisco
+623,1,17,41,UMF 41 S. Juan Lagos,08:00,20:00,Calle Moreno Valle,160,San Juan de los Lagos Centro,47000,San Juan de los Lagos,San Juan de los Lagos,Jalisco
+624,1,17,43,UMF 43 Tomatlán,08:00,20:00,Avenida del Campesino,95,Tomatlán,48450,Tomatlan,Tomatlan,Jalisco
+625,1,17,44,UMF 44 Arandas,08:00,20:00,Calle Alvaro Obregón,405,Arandas Centro,47180,Arandas,Arandas,Jalisco
+626,1,17,47,UMF 47 Zapotlanejo,08:00,20:00,Avenida Juárez,330,Zapotlanejo,45430,Zapotlanejo,Zapotlanejo,Jalisco
+627,1,17,48,UMF 48 Guadalajara,08:00,20:00,Avenida Circunvalacion,2208,Circunvalación Oblatos,44716,Guadalajara,Guadalajara,Jalisco
+628,1,17,49,UMF 49 Guadalajara,08:00,20:00,Calle Cuitlahuac,769,Obrera,44420,Guadalajara,Guadalajara,Jalisco
+629,1,17,50,UMF 50 Atotonilquillo,08:00,20:00,Calle Miguel Hidalgo,432,Atotonilquillo,45930,Atotonilquillo,Chapala,Jalisco
+630,1,17,51,UMF 51 Guadalajara,08:00,20:00,Calle Magisterio,1425,Observatorio,44266,Guadalajara,Guadalajara,Jalisco
+631,1,17,53,UMF 53 Zapopan,08:00,20:00,Avenida Juan Pablo II (Antes los Laureles),150,Zapopan Centro,45100,Zapopan,Zapopan,Jalisco
+632,1,17,54,UMF 54 Tlaquepaque,08:00,20:00,Calle Vicente Guerrero,875,La Asunción,45527,Tlaquepaque,San Pedro Tlaquepaque,Jalisco
+633,1,17,55,UMF 55 Guadalajara,08:00,20:00,Calle Purísima,3131,Chapalita,44520,Guadalajara,Guadalajara,Jalisco
+634,1,17,56,UMF 56 Acatlán,08:00,20:00,Calle Ramon Corona,57,Acatlán de Juárez,45700,Acatlan de Juarez,Acatlan de Juarez,Jalisco
+635,1,17,57,UMF 57 Ixtlahuacan,08:00,20:00,Calle Francisco Sarabia,52,Ixtlahuacán del Rio,45260,Ixtlahuacan del Rio,Ixtlahuacan del Rio,Jalisco
+636,1,17,58,UMF 58 Jocotepec,08:00,20:00,Calle Donato Guerra,97,Cruz Verde,45803,Jocotepec,Jocotepec,Jalisco
+637,1,17,59,UMF 59 Tlajomulco,08:00,20:00,Calle Lerdo de Tejada,80,Rancho los Ocampo,45640,Tlajomulco de Zuñiga,Tlajomulco de Zuñiga,Jalisco
+638,1,17,60,UMF 60 Colotlán,08:00,20:00,Calle I. Zaragoza,15,Colotlán Centro,46200,Colotlan,Colotlan,Jalisco
+639,1,17,61,UMF 61 Masamitla,08:00,20:00,Avenida 16 de Septiembre,69,Mazamitla,49500,Mazamitla,Mazamitla,Jalisco
+640,1,17,62,UMF 62 Sayula,08:00,20:00,Calzada del Ejercito,308,Polanco,49303,Sayula,Sayula,Jalisco
+641,1,17,63,UMF 63 San Gabriel,08:00,20:00,Paseo de los Encinos,S/N,San Gabriel,49700,San Gabriel,San Gabriel,Jalisco
+642,1,17,64,UMF 64 Tapalapa,08:00,20:00,Calle Federico Gálvez,19,Tapalpa,49340,Tapalpa,Tapalpa,Jalisco
+643,1,17,65,UMF 65 Techaluta,08:00,20:00,Calle Emiliano Zapata,37,Techaluta,49230,Techaluta de Montenegro,Techaluta de Montenegro,Jalisco
+644,1,17,66,UMF 66 Ayotlán,08:00,20:00,Calle José de Jesús Jiménez,3,Ayotlán,47930,Ayotlan,Ayotlan,Jalisco
+645,1,17,67,UMF 67 Tototlán,08:00,20:00,Calle Miguel Hidalgo,190,Tototlan Centro,47730,Tototlan,Tototlan,Jalisco
+646,1,17,68,UMF 68 Bolaños,08:00,20:00,Calle Menores,S/N,Bolaños,46130,Bolaños,Bolaños,Jalisco
+647,1,17,69,UMF 69 Etzatlán,08:00,20:00,Calle Puebla,69,Etzatlan Centro,46500,Etzatlan,Etzatlan,Jalisco
+648,1,17,70,UMF 70 Careyes,08:00,20:00,"Calle Pintores, Km 52 Carretera Melaque Pto Vallarta",12,Plan de Ayala,48850,Pueblo Careyes,La Huerta,Jalisco
+649,1,17,71,UMF 71 Ayutla,08:00,20:00,Prolongación 5 de Mayo,201,Ayutla,48050,Ayutla,Ayutla,Jalisco
+650,1,17,72,UMF 72 Cocula,08:00,20:00,Calle Elias Nandino Vallarta,83,Cocula Centro,48500,Cocula,Cocula,Jalisco
+651,1,17,73,UMF 73 Martín Hidalgo,08:00,20:00,Calle Moctezuma,20,San Martín Hidalgo,46770,San Martin Hidalgo,San Martin Hidalgo,Jalisco
+652,1,17,74,UMF 74 Talpa Allende,08:00,20:00,Calle Independencia,118 A,Talpa de Allende Centro,48200,Talpa de Allende,Talpa de Allende,Jalisco
+653,1,17,75,UMF 75 Tecolotlán,08:00,20:00,Avenida Juárez,496,Tecolotlan,48540,Tecolotlan,Tecolotlan,Jalisco
+654,1,17,76,UMF 76 Teocuitatlán,08:00,20:00,Calle Vicente Guerrero,100,Teocuitatlán de Corona,49250,Teocuitatlan de Corona,Teocuitatlan de Corona,Jalisco
+655,1,17,77,UMF 77 Zacoalco,08:00,20:00,Calle Abasolo,20,El Calvario,45754,Zacoalco de Torres,Zacoalco de Torres,Jalisco
+656,1,17,78,UMF 78 Guadalajara,08:00,20:00,Avenida San Jacinto,588,San Rafael,44180,Guadalajara,Guadalajara,Jalisco
+657,1,17,79,UMF 79 Guadalajara,08:00,20:00,Calle de Veracruz,1251,Artesanos,44200,Guadalajara,Guadalajara,Jalisco
+658,1,17,8,UMF 8 Experiencia,08:00,20:00,Calle Imperio Norte (Sur),134,La Experiencia,45198,Zapopan,Zapopan,Jalisco
+659,1,17,80,UMF 80 Cihuatlán,08:00,20:00,Calle Primero de Mayo,10,Cihuatlán Centro,48970,Cihuatlan,Cihuatlan,Jalisco
+660,1,17,81,UMF 81 Grullo,08:00,20:00,Calle Marcelino Hernández,700,Santa Cecilia,48744,El Grullo,El Grullo,Jalisco
+661,1,17,82,UMF 82 Unión de Tula,08:00,20:00,Avenida Mexico Norte,323,Unión de San Antonio,47570,Union de San Antonio,Union de San Antonio,Jalisco
+662,1,17,83,UMF 83 La Huerta,08:00,20:00,Calle Hermanos Flores Magón,32,La Huerta,48850,La Huerta,La Huerta,Jalisco
+663,1,17,84,UMF 84 Encarnación de Díaz,08:00,20:00,Calle Allende,S/N,La Villita,47270,Encarnacion de Diaz,Encarnacion de Diaz,Jalisco
+664,1,17,85,UMF 85 Jalostitlán,08:00,20:00,Calle Río Soto la Marina,42,Lago del Sol,47124,Jalostotitlan,Jalostotitlan,Jalisco
+665,1,17,86,UMF 86 S. Miguel Alto,08:00,20:00,Calle Dr. José Trinidad Martínez,287,Aguacaliente,47147,San Miguel el Alto,San Miguel el Alto,Jalisco
+666,1,17,87,UMF 87 Teocaltiche,08:00,20:00,Calle Loma Bonita,12,Colinas de la Cruz,47202,Teocaltiche,Teocaltiche,Jalisco
+667,1,17,88,UMF 88 Guadalajara,08:00,20:00,Avenida Jaime Torres Bodet,3070,El Sauz INFONAVIT,44987,Guadalajara,Guadalajara,Jalisco
+668,1,17,91,UMF 91 El Fresno,08:00,20:00,Calle Cerezo,1476,Del Fresno 1era. Sección,44900,Guadalajara,Guadalajara,Jalisco
+669,1,17,92,UMF 92 Miravalle,08:00,20:00,Avenida Gobernador Luis G. Curiel,S/N,Miravalle,44990,Guadalajara,Guadalajara,Jalisco
+670,1,17,93,UMF 93 Tonalá,08:00,20:00,Avenida Tonaltecas,131,Lomas de Tónala,45400,Tonala,Tonala,Jalisco
+671,1,17,94,UMF 94 Yahualica,08:00,20:00,Calle Allende,97,Yahualica de González Gallo Centro,47300,Yahualica de Gonzalez Gallo,Yahualica de Gonzalez Gallo,Jalisco
+672,1,17,95,UMF 95 Poncitlán,08:00,20:00,Calle Santa María,210,Poncitlán Centro,45950,Poncitlan,Poncitlan,Jalisco
+673,1,17,96,UMF 96 Mascota,08:00,20:00,Calle Francisco I. Madero,295,Mascota,46900,Mascota,Mascota,Jalisco
+674,1,17,97,UMF 97 Magdalena,08:00,20:00,Calle Ignacio Zaragoza,29,Magdalena Centro,46470,Magdalena,Magdalena,Jalisco
+675,1,17,98,UMF 98 Teuchitlán,08:00,20:00,Prolongación Rojeña,28,Teuchitlán,46760,Teuchitlan,Teuchitlan,Jalisco
+676,2,17,10,UMFH 10 Tequila,08:00,20:00,Avenida Sixto Gijon,223,Tequila Centro,46400,Tequila,Tequila,Jalisco
+677,2,17,13,UMFH 13 Pihuamo,08:00,20:00,Carretera Guadalajara-pihuamo Km 220,S/N,Pihuamo,49870,Pihuamo,Pihuamo,Jalisco
+678,2,17,16,UMFH 16 Tecalitlán,08:00,20:00,Calle Benito Juárez,258,Tecalitlán Centro,49900,Tecalitlan,Tecalitlan,Jalisco
+679,2,17,17,UMFH 17 Atentique,08:00,20:00,Calle Hidalgo,10,Atenquique,49820,Atenquique,Tuxpan,Jalisco
+680,2,17,18,UMFH 18 Zapotiltic,08:00,20:00,Calle Mariano Escobedo,134,Zapotiltic Centro,49600,Zapotiltic,Zapotiltic,Jalisco
+681,2,17,19,UMFH 19 Tuxpan,08:00,20:00,Avenida Francisco I Madero,422,Floresta,49810,Tuxpan,Tuxpan,Jalisco
+682,2,17,22,UMFH 22 Atotonilco,08:00,20:00,Calle Lic. Adolfo Ruiz Cortinez,42,San Felipe,47750,Atotonilco el Alto,Atotonilco el Alto,Jalisco
+683,2,17,23,UMFH 23 La Barca,08:00,20:00,Calle Lazáro Cárdenas,84,La Barca Centro,47910,La Barca,La Barca,Jalisco
+684,2,17,24,UMFH 24 Ameca,08:00,20:00,Calzada Gobernador Flavio Romero de Velasco,178,Ameca Centro,46600,Ameca,Ameca,Jalisco
+685,2,17,31,UMFH 31 Ahualulco,08:00,20:00,Calle José María Mercado,262,Ahualulco de Mercado Centro,46730,Ahualulco de Mercado,Ahualulco de Mercado,Jalisco
+686,2,17,40,UMFH 40 Chapala,08:00,20:00,Avenida Estación,95,Chapala Centro,45900,Chapala,Chapala,Jalisco
+687,2,17,5,UMFH 5 El Salto,08:00,20:00,Calle 70,788,El Salto Centro,45680,El Salto,El Salto,Jalisco
+688,3,17,52,Umf-umaa 52 Guadalajara,08:00,20:00,Boulevard Marcelino Garcia Barragan,1596,Olímpica,44430,Guadalajara,Guadalajara,Jalisco
+689,4,17,,UDDX CAMA Jalisco,08:00,20:00,Avenida Belisario Dominguez,3035,Jardines de Santa Isabel,44300,Guadalajara,Guadalajara,Jalisco
+690,7,17,,BS CMN Occidente,07:00,19:00,Calle Belisario Domínguez,1000,Independencia Oriente,44340,Guadalajara,Guadalajara,Jalisco
+691,8,17,1,CCSM 1 Oblatos,08:00,13:00,Avenida Laureles,55,Zapopan Centro,45100,Zapopan,Zapopan,Jalisco
+692,9,17,,Laboratorio Citología Exfoliativa,07:00,17:00,Calle Magisterio,1433,Observatorio,44266,Guadalajara,Guadalajara,Jalisco
+693,11,17,185,Hospital General de Subzona Arandas No.185 Jalisco,00:00,23:59,Calle Primera Poniente,30,Rinconada de los Vázquez,47185,Rinconada de los Vazquez [fraccionamiento],Arandas,Jalisco
+694,12,17,15,HGSMF 15 Tamazula,00:00,23:59,Avenida José María Martínez,1463,Tamazula de Gordiano Centro,49650,Tamazula de Gordiano,Tamazula de Gordiano,Jalisco
+695,12,17,27,HGSMF 27 Villa Corona,00:00,23:59,Calle Hidalgo,187,Villa Corona Centro,45730,Villa Corona,Villa Corona,Jalisco
+696,12,17,28,HGSMF 28 Casimiro Castillo,00:00,23:59,Calle Autlan,5,Casimiro Castillo Centro,48930,La Resolana,Casimiro Castillo,Jalisco
+697,13,17,14,HGZ 14 Guadalajara,00:00,23:59,Avenida Revolución,2735,Jardines de la Paz,44860,Guadalajara,Guadalajara,Jalisco
+698,13,17,21,HGZ 21 Tepatitlán,00:00,23:59,Circuito Su Santidad Juan Pablo II,100,Fraccionamiento los Sauces,47639,Tepatitlan de Morelos,Tepatitlan de Morelos,Jalisco
+699,13,17,42,HGZ 42 Pto. Vallarta,00:00,23:59,Boulevard Francisco Medina Ascencio,2066,Díaz Ordaz,48310,Puerto Vallarta,Puerto Vallarta,Jalisco
+700,13,17,89,HGZ 89 Guadalajara,00:00,23:59,Avenida Agustin Yañez,1930,Moderna,44190,Guadalajara,Guadalajara,Jalisco
+701,13,17,7,Hgz-umaa 7 Lagos de Moreno,00:00,23:59,Avenida el Tepeyac,768,Tepeyac 2da. Sección,47410,Lagos de Moreno,Lagos de Moreno,Jalisco
+702,14,17,20,HGZMF 20 Autlan Navarro,00:00,23:59,Calle Jaime Llamas,5,Puerta de la Costa,48900,Autlan de Navarro,Autlan de Navarro,Jalisco
+703,14,17,26,HGZMF 26 Tala,00:00,23:59,Calle Simon Bolivar,20,Tala Centro,45300,Tala,Tala,Jalisco
+704,14,17,6,HGZMF 6 Ocotlán,00:00,23:59,Calle Delgadillo Araujo,60,Florida,47820,Ocotlan,Ocotlan,Jalisco
+705,14,17,9,HGZMF 9 Cd. Guzmán,00:00,23:59,Avenida Cristobal Colon Esq Gante,750,Ciudad Guzmán Centro,49000,Ciudad Guzman,Zapotlan el Grande,Jalisco
+706,15,17,110,HGR 110 Oblatos,00:00,23:59,Calle Circunvalación Oblatos,2208,Circunvalación Oblatos,44716,Guadalajara,Guadalajara,Jalisco
+707,15,17,180,HGR 180 Tlajomulco,00:00,23:59,Carretera San. Sebastian-santa Fe,1000,Los Encinos,45653,Tlajomulco de Zuñiga,Tlajomulco de Zuñiga,Jalisco
+708,15,17,45,HGR 45 Guadalajara,00:00,23:59,Calle San Felipe,1014,Guadalajara Centro,44100,Guadalajara,Guadalajara,Jalisco
+709,15,17,46,HGR 46 Guadalajara,00:00,23:59,Avenida Lázaro Cárdenas,1060,8 de Julio,44910,Guadalajara,Guadalajara,Jalisco
+710,25,46,,HES CMN Occidente,00:00,23:59,Calle Belisario Domínguez,1000,Independencia Oriente,44340,Guadalajara,Guadalajara,Jalisco
+711,27,48,,HGO CMN Occidente,00:00,23:59,Calle Belisario Domínguez,771,Independencia Oriente,44340,Guadalajara,Guadalajara,Jalisco
+712,29,47,,HP CMN Occidente,00:00,23:59,Calle Belizario Domínguez,735,Independencia Oriente,44340,Guadalajara,Guadalajara,Jalisco
+713,1,18,10,UMF 10 Jungapeo,08:00,20:00,Calle Fuerte de Coporo,45,La Granja,61475,Jungapeo de Juarez,Jungapeo,Michoacán de Ocampo
+714,1,18,11,UMF 11 Nva. Italia,08:00,20:00,Avenida Lázaro Cárdenas,S/N,Independencia,61760,Nueva Italia de Ruiz,Mugica,Michoacán de Ocampo
+715,1,18,13,UMF 13 Cotija,08:00,20:00,Avenida Monseñor Guizar y Valencia,281,Centro,59940,Cotija de la Paz,Cotija,Michoacán de Ocampo
+716,1,18,21,UMF 21 Jacona,08:00,20:00,Calle 20 de Noviembre,S/N,Ejidal,59893,Jacona de Plancarte,Jacona,Michoacán de Ocampo
+717,1,18,23,UMF 23 Infiernillo,08:00,20:00,Avenida Adolfo López Mateos,S/N,José María Morelos,60940,Infiernillo (Morelos de Infiernillo),Arteaga,Michoacán de Ocampo
+718,1,18,27,UMF 27 La Mira,08:00,20:00,Calle Concepción,S/N,Campamento Minero,60980,La Mira,Lazaro Cardenas,Michoacán de Ocampo
+719,1,18,28,UMF 28 Sta. Clara,08:00,20:00,Carretera los Reyes Jaconá,30,Santa Clara,59963,Tocumbo,Tocumbo,Michoacán de Ocampo
+720,1,18,3,UMF 3 Quiroga,08:00,20:00,Avenida Lázaro Cárdenas,S/N,El Sámano,58420,Quiroga,Quiroga,Michoacán de Ocampo
+721,1,18,31,UMF 31 Guacamayas,08:00,20:00,Avenida Reforma,S/N,Aníbal Ponce,60994,Las Guacamayas,Lazaro Cardenas,Michoacán de Ocampo
+722,1,18,37,UMF 37 Mineral Angangeo,08:00,20:00,Avenida Insurgentes,S/N,Independencia,61415,Mineral de Angangueo,Angangueo,Michoacán de Ocampo
+723,1,18,40,UMF 40 Coalcomán,08:00,20:00,Calle Vicente Guerrero,23,Coalcomán de Vázquez Pallares,60840,Coalcoman de Vazquez Pallares,Coalcoman de Vazquez Pallares,Michoacán de Ocampo
+724,1,18,42,UMF 42 Cuitzeo,08:00,20:00,Carretera Morelia Salamanca,S/N,El Calvario,58840,Cuitzeo del Porvenir,Cuitzeo,Michoacán de Ocampo
+725,1,18,43,UMF 43 Churumuco,08:00,20:00,Avenida Veracruz,S/N,Churumuco de Morelos,61880,Churintzio,Churintzio,Michoacán de Ocampo
+726,1,18,46,UMF 46 La Huacana,08:00,20:00,Calle Revolución Sur,220,Centro,61850,La Huacana,La Huacana,Michoacán de Ocampo
+727,1,18,48,UMF 48 Huetamo,08:00,20:00,Periférico Coplarmar,79,Unidad Deportiva,61940,Huetamo de Nuñez,Huetamo,Michoacán de Ocampo
+728,1,18,50,UMF 50 Maravatio,08:00,20:00,Carretera Maravatio el Oro,S/N,San Miguel,61253,Maravatio de Ocampo,Maravatio,Michoacán de Ocampo
+729,1,18,52,UMF 52 Nvo. Urecho,08:00,20:00,Avenida Independencia,4,Nuevo Urecho,61750,Nuevo Urecho,Nuevo Urecho,Michoacán de Ocampo
+730,1,18,54,UMF 54 Purepero,08:00,20:00,Carretera Jesús García,81,Purepero de Echaiz,58760,Purepero de Echaiz,Purepero,Michoacán de Ocampo
+731,1,18,57,UMF 57 Tancitaro,08:00,20:00,Calle Galeana,2,Tancitaro,60460,Tancitaro,Tancitaro,Michoacán de Ocampo
+732,1,18,58,UMF 58 Tepalcatepec,08:00,20:00,Calle Felipe Carrillo Puerto,8,Del Chivo (Guadalupe),60540,Tepalcatepec,Tepalcatepec,Michoacán de Ocampo
+733,1,18,6,UMF 6 Jiquilpan,08:00,20:00,Calle 18 de Marzo,92,Jiquilpan de Juárez Centro,59510,Jiquilpan de Juarez,Jiquilpan,Michoacán de Ocampo
+734,1,18,61,UMF 61 Tuzantla,08:00,20:00,Avenida Lázaro Cárdenas,S/N,Tuzantla,61540,Tuzantla,Tuzantla,Michoacán de Ocampo
+735,1,18,65,UMF 65 Villa Madero,08:00,20:00,Calle Araucaria,40,INFONAVIT,58480,Villa Madero,Madero,Michoacán de Ocampo
+736,1,18,66,UMF 66 Villa Mar,08:00,20:00,Calle Filiberto Ruiz,16,Camino Real,59550,Villamar,Villamar,Michoacán de Ocampo
+737,1,18,68,UMF 68 Vista Hermosa,08:00,20:00,Avenida Matamoros,S/N,Vista Hermosa de Negrete,59200,Vista Hermosa de Negrete,Vista Hermosa,Michoacán de Ocampo
+738,1,18,70,UMF 70 Zinapécuaro,08:00,20:00,Carretera Salida Huajumbaro,S/N,Zinapécuaro de Figueroa Centro,58930,Zinapecuaro de Figueroa,Zinapecuaro,Michoacán de Ocampo
+739,1,18,71,UMF 71 Morelia,08:00,20:00,Calle Alejandro Volta,479,Camelinas INFONAVIT,58290,Morelia,Morelia,Michoacán de Ocampo
+740,1,18,72,UMF 72 Yurecuaro,08:00,20:00,Calle Pedro Moreno,S/N,10 de Mayo,60954,Yurecuaro,Yurecuaro,Michoacán de Ocampo
+741,1,18,73,UMF 73 Uruapan,08:00,20:00,Calle Bruselas Esquina Perú,S/N,Los Ángeles,60160,Uruapan,Uruapan,Michoacán de Ocampo
+742,1,18,74,UMF 74 Tacámbaro,08:00,20:00,Avenida Hacienda Huaracha,S/N,Exhacienda de Canicuaro,61650,Tacambaro de Codallos,Tacambaro,Michoacán de Ocampo
+743,1,18,76,UMF 76 Uruapan,08:00,20:00,Calle Tacámbaro,501,Valle Dorado,60135,Uruapan,Uruapan,Michoacán de Ocampo
+744,1,18,77,UMF 77 La Piedad,08:00,20:00,Boulevard Adolfo López Mateos,520,Banquete,59350,La Piedad de Cabadas,La Piedad,Michoacán de Ocampo
+745,1,18,78,UMF 78 Lázaro Cárdenas,08:00,20:00,Avenida Melchor Ocampo,S/N,Pie de Casa,60956,Ciudad Lazaro Cardenas,Lazaro Cardenas,Michoacán de Ocampo
+746,1,18,79,UMF 79 Tlalpujahua,08:00,20:00,Calzada del Carmen,2,Tlalpujahua de Rayón,61060,Tlalpujahua de Rayon,Tlalpujahua,Michoacán de Ocampo
+747,1,18,80,UMF 80 Morelia,08:00,20:00,Avenida Madero Poniente,1200,Morelia Centro,58000,Morelia,Morelia,Michoacán de Ocampo
+748,1,18,81,UMF 81 Uruapan,08:00,20:00,Calle Tacámbaro,501,Valle Dorado,60135,Uruapan,Uruapan,Michoacán de Ocampo
+749,1,18,82,UMF 82 Zamora,08:00,20:00,Carretera Federal Guadalajara Carapan,S/N,Romero de Torres,59721,Zamora de Hidalgo,Zamora,Michoacán de Ocampo
+750,1,18,84,UMF 84 Tacícuaro,08:00,20:00,Avenida Hacienda de Chapultepec,395,Hacienda Real de la Mina,58332,Tacicuaro,Morelia,Michoacán de Ocampo
+751,1,18,85,UMF 85 Tarimbaro,08:00,20:00,Avenida Mexico,S/N,Metrópolis,58880,Fraccionamiento Metropolis II,Tarimbaro,Michoacán de Ocampo
+752,2,18,18,UMFH 18 Zitácuaro,08:00,20:00,Calle Salazar Norte,143,Moctezuma,61505,Heroica Zitacuaro,Zitacuaro,Michoacán de Ocampo
+753,2,18,19,UMFH 19 Cd. Hidalgo,08:00,20:00,Avenida José María Morelos,18,Ciudad Hidalgo Centro,61100,Ciudad Hidalgo,Hidalgo,Michoacán de Ocampo
+754,2,18,20,UMFH 20 Pátzcuaro,08:00,20:00,Calzada las Américas,S/N,Pátzcuaro Centro,61600,Patzcuaro,Patzcuaro,Michoacán de Ocampo
+755,2,18,25,UMFH 25 Puruaran,08:00,20:00,Calle el Pedregal,S/N,La Huerta de Palomocho,61682,Turicato,Turicato,Michoacán de Ocampo
+756,2,18,26,UMFH 26 Taretán,08:00,20:00,Avenida Rafael Ruiz Bejar,143,Exhacienda,61710,Taretan,Taretan,Michoacán de Ocampo
+757,2,18,5,UMFH 5 Sahuayo,08:00,20:00,Calle Heriberto Jara,S/N,Lázaro Cárdenas,59050,Sahuayo de Morelos,Sahuayo,Michoacán de Ocampo
+758,2,18,64,UMFH 64 Puruandiro,08:00,20:00,Avenida Vicente Guerrero,23,Centro,58500,Puruandiro,Puruandiro,Michoacán de Ocampo
+759,3,18,75,Umf-umaa 75 Morelia,08:00,20:00,Avenida Jesús Sanción Flores,1901,Camelinas INFONAVIT,58290,Morelia,Morelia,Michoacán de Ocampo
+760,11,18,7,HGS 7 La Piedad,00:00,23:59,Calle Ciprés,63,Arboledas,59377,La Piedad de Cabadas,La Piedad,Michoacán de Ocampo
+761,12,18,17,HGSMF 17 Los Reyes,00:00,23:59,Prolongación 16 de Septiembre,S/N,Centro,60300,Los Reyes de Salgado,Los Reyes,Michoacán de Ocampo
+762,12,18,24,HGSMF 24 Pedernales,00:00,23:59,Avenida José María Morelos,501,Pedernales,61670,Pedernales,Tacambaro,Michoacán de Ocampo
+763,12,18,9,HGSMF 9 Apatzingán,00:00,23:59,Avenida 22 de Octubre,100,Miguel Hidalgo,60670,Apatzingan de la Constitucion,Apatzingan,Michoacán de Ocampo
+764,13,18,4,HGZ 4 Zamora,00:00,23:59,Paseo de los Almendros,S/N,La Luneta,59680,Zamora de Hidalgo,Zamora,Michoacán de Ocampo
+765,13,18,8,HGZ 8 Uruapan,00:00,23:59,Calzada Benito Juárez,S/N,Lindavista,60020,Uruapan,Uruapan,Michoacán de Ocampo
+766,13,18,83,HGZ 83 Morelia,00:00,23:59,Paseo de la República,1935,Camelinas INFONAVIT,58290,Morelia,Morelia,Michoacán de Ocampo
+767,13,18,86,Hospital General de Zona 86,00:00,23:59,Boulevard Industrial Circuito Interior,5400,Ampliacion San Rafael,60137,Uruapan,Uruapan,Michoacán de Ocampo
+768,14,18,12,HGZMF 12 Lázaro Cárdenas,00:00,23:59,Avenida Lázaro Cárdenas,154,Centro,60950,Ciudad Lazaro Cardenas,Lazaro Cardenas,Michoacán de Ocampo
+769,14,18,2,HGZMF 2 Zacapu,00:00,23:59,Calle Salvador Allende,100,Zacapu Centro,58600,Zacapu,Zacapu,Michoacán de Ocampo
+770,15,18,1,HGR 1 Charo,00:00,23:59,Avenida Bosques de los Olivos,101,La Goleta,61303,La Goleta,Charo,Michoacán de Ocampo
+771,24,18,,UMT COVID Zamora,00:01,23:59,Carretera Federal Guadalajara-carapan,S/N,Romero de Torres,59721,Zamora de Hidalgo,Zamora,Michoacán de Ocampo
+772,1,19,10,UMF 10 Chinameca,08:00,20:00,Avenida Lázaro Cárdenas,S/N,Chinameca,62723,Chinameca,Ayala,Morelos
+773,1,19,11,UMF 11 Tlaquiltenango,08:00,20:00,Avenida Morelos,3,Tlaquiltenango,62980,Tlaquiltenango,Tlaquiltenango,Morelos
+774,1,19,12,UMF 12 Yautepec,08:00,20:00,Calle Virginia Fábregas,S/N,Centro,62730,Yautepec de Zaragoza,Yautepec,Morelos
+775,1,19,13,UMF 13 Miacatlán,08:00,20:00,Callejón Palma y Calle Nueva,S/N,Miacatlán,62600,Miacatlan,Miacatlan,Morelos
+776,1,19,14,UMF 14 Oacalco,08:00,20:00,Avenida México,S/N,Oacalco,62737,Oacalco,Yautepec,Morelos
+777,1,19,15,UMF 15 Casasano,08:00,20:00,Calle Reforma,1,Casasano,62748,Casasano,Cuautla,Morelos
+778,1,19,16,UMF 16 Temixco,08:00,20:00,Privada Margaritas,S/N,Temixco Centro,62580,Temixco,Temixco,Morelos
+779,1,19,17,UMF 17 Tezoyuca,08:00,20:00,Avenida Emiliano Zapata,24,Tezoyuca,62767,Tezoyuca,Emiliano Zapata,Morelos
+780,1,19,18,UMF 18 E. Zapata,08:00,20:00,Calle No Reelección,46,Centro,62760,Emiliano Zapata,Emiliano Zapata,Morelos
+781,1,19,19,UMF 19 Tepoztlán,08:00,20:00,Calle Paraíso,24,San Miguel,62520,Tepoztlan,Tepoztlan,Morelos
+782,1,19,2,UMF 2 Xochitepec,08:00,20:00,Calle Argentina,S/N,Centro,62790,Alpuyeca,Xochitepec,Morelos
+783,1,19,20,UMF 20 Cuernavaca,08:00,20:00,Boulevard Benito Juárez,18,Cuernavaca Centro,62000,Cuernavaca,Cuernavaca,Morelos
+784,1,19,21,UMF 21 Jantetelco,08:00,20:00,Calle Allende,S/N,San Pedro Jantetelco,62970,Jantetelco,Jantetelco,Morelos
+785,1,19,22,UMF 22 Tepalcingo,08:00,20:00,Avenida Morelos,S/N,Guadalupe,62920,Tepalcingo,Tepalcingo,Morelos
+786,1,19,23,UMF 23 Civac,08:00,20:00,Calle 40,S/N,Civac,62578,Jiutepec,Jiutepec,Morelos
+787,1,19,24,UMF 24 Yecapixtla,08:00,20:00,Carretera Yecapixtla Agua Hedionda,S/N,Industrial Textil IMSS 100,62824,Yecapixtla,Yecapixtla,Morelos
+788,1,19,3,UMF 3 Jiutepec,08:00,20:00,Avenida Insurgentes,1,Centro Jiutepec,62550,Jiutepec,Jiutepec,Morelos
+789,1,19,4,UMF 4 Jojutla,08:00,20:00,Avenida Josefa Ortiz de Domínguez,307,Jojutla de Juárez Centro,62900,Jojutla,Jojutla,Morelos
+790,1,19,6,UMF 6 Puente Ixtla,08:00,20:00,Calle Gilberto Figueroa,702,Puente de Ixtla Centro,62660,Puente de Ixtla,Puente de Ixtla,Morelos
+791,1,19,8,UMF 8 Villa Ayala,08:00,20:00,Calle Benito Juárez,S/N,Ciudad Ayala,62700,Ciudad Ayala,Ayala,Morelos
+792,1,19,9,UMF 9 Tlaltizapán,08:00,20:00,Avenida 5 de Febrero,72,Tlaltizapán de Pacheco,62770,Tlaltizapan,Tlaltizapan de Zapata,Morelos
+793,14,19,5,HGZMF 5 Zacatepec,00:00,23:59,Avenida Lázaro Cárdenas,S/N,Centro,62780,Zacatepec de Hidalgo,Zacatepec,Morelos
+794,14,19,7,HGZMF 7 Cuautla,00:00,23:59,Calle Tulipanes,2,Centro,62740,Cuautla,Cuautla,Morelos
+795,16,19,1,HGRMF 1 Cuernavaca,00:00,23:59,Avenida Plan de Ayala,201,Ricardo Flores Magón,62450,Cuernavaca,Cuernavaca,Morelos
+796,1,20,11,UMF 11 Yago,08:00,20:00,Calle 5 de Mayo,S/N,Independencia,63312,Yago,Santiago Ixcuintla,Nayarit
+797,1,20,12,UMF 12 Aután,08:00,20:00,Calle Juan Escutia y Zaragoza,S/N,Aután,63750,Autan,San Blas,Nayarit
+798,1,20,13,UMF 13 San Blas,08:00,20:00,Calle H. Batallón San Blas,10,San Blas Centro,63743,San Blas,San Blas,Nayarit
+799,1,20,14,UMF 14 Compostela,08:00,20:00,Calle Abasolo y General Ruiz,S/N,Compostela Centro,63700,Compostela,Compostela,Nayarit
+800,1,20,16,UMF 16 La Peñita,08:00,20:00,Carretera Océano Pacifica,37,La Peñita de Jaltemba Centro,63720,La Peñita de Jaltemba,Compostela,Nayarit
+801,1,20,17,UMF 17 Ahuacatlán,08:00,20:00,Calle Benito Juárez,14,Ahuacatlán,63900,Ahuacatlan,Ahuacatlan,Nayarit
+802,1,20,18,UMF 18 Ixtlán Río,08:00,20:00,Calle Venustiano Carranza,S/N,Amando Nervo,63957,Ixtlan del Rio,Ixtlan del Rio,Nayarit
+803,1,20,19,UMF 19 Mezcales,08:00,20:00,Calle Josefa Ortiz de Domínguez,1,Mezcales,63735,Mezcales,Bahia de Banderas,Nayarit
+804,1,20,2,UMF 2 Fco. Madero,08:00,20:00,Avenida México,S/N,Francisco I. Madero Centro,63500,Francisco I. Madero (Puga),Tepic,Nayarit
+805,1,20,20,UMF 20 Tepic,08:00,20:00,Avenida México,S/N,El Mirado INFONAVIT,63038,Tepic,Tepic,Nayarit
+806,1,20,21,UMF 21 Pimientillo,08:00,20:00,Calle 24 de Diciembre,S/N,Centro,63640,Pimientillo,Rosamorada,Nayarit
+807,1,20,22,UMF 22 San Juan Abajo,08:00,20:00,Calle Constitución,S/N,San Juan de Abajo,63733,San Juan de Abajo,Bahia de Banderas,Nayarit
+808,1,20,24,UMF 24 Tepic,08:00,20:00,Paseo de Viena,15,Ciudad del Valle,63157,Tepic,Tepic,Nayarit
+809,1,20,25,UMF 25 Tepic,08:00,20:00,Calle Gustavo Baz,34,Fray Junípero Serra,63169,Tepic,Tepic,Nayarit
+810,1,20,26,UMF 26 Xalisco,08:00,20:00,Calle Rey Nayar,8,Landareñas,63784,Xalisco,Xalisco,Nayarit
+811,1,20,27,UMF 27 San José del Valle,08:00,20:00,Calle Uno,171,Jardines de San José,63738,San Jose del Valle,Bahia de Banderas,Nayarit
+812,1,20,3,UMF 3 Cora,08:00,20:00,Carretera Cora Villa Hidalgo Km 8,S/N,El Cora,63773,El Papalote,Santiago Ixcuintla,Nayarit
+813,1,20,4,UMF 4 Villa Hidalgo,08:00,20:00,Calle Morelos,49,Villa Hidalgo Centro,63550,Villa Hidalgo,Santiago Ixcuintla,Nayarit
+814,1,20,5,UMF 5 Tepic,08:00,20:00,Calle Trabajo,518,Heriberto Casas,63082,Tepic,Tepic,Nayarit
+815,1,20,7,UMF 7 Tecuala,08:00,20:00,Calle Zaragoza,S/N,Tecuala Centro,63450,Tecuala,Tecuala,Nayarit
+816,1,20,9,UMF 9 Ruiz,08:00,20:00,Avenida Guadalajara,8,Centro Ruíz,63620,Ruiz,Ruiz,Nayarit
+817,12,20,15,HGSMF 15 Las Varas,00:00,23:59,Calle Hidalgo,S/N,Atenas,63715,Las Varas,Compostela,Nayarit
+818,12,20,6,HGSMF 6 Acaponeta,00:00,23:59,Calle Juan Espinoza Bávara,86,INFONAVIT,63434,Acaponeta,Acaponeta,Nayarit
+819,12,20,8,HGSMF 8 Tuxpan,00:00,23:59,Calle Independencia Ote,S/N,El Beis,63202,Tuxpan,Tuxpan,Nayarit
+820,13,20,1,HGZ 1 Tepic,00:00,23:59,Avenida Insurgentes Pte,727,Villas de San Ángel,63120,Tepic,Tepic,Nayarit
+821,13,20,33,HGZ 33 Bahía de Banderas,00:00,23:59,Prolongación Golfo de México,319,San Clemente de Lima,63735,San Vicente,Bahia de Banderas,Nayarit
+822,14,20,10,HGZMF 10 S. Ixcuintla,00:00,23:59,Boulevard Nicolar Echeverría,S/N,Santiago Ixcuintla Centro,63300,Santiago Ixcuintla,Santiago Ixcuintla,Nayarit
+823,22,20,28,UMAA 28 Tepic (AUT),08:00,20:00,Boulevard Luis Donaldo Colosio,1030,Gobierno del Cambio I,63170,Tepic,Tepic,Nayarit
+824,1,21,15,UMF 15 Monterrey,08:00,20:00,Calle Isaac Garza,200,Centro,64000,Monterrey,Monterrey,Nuevo León
+825,1,21,18,UMF 18 Hualahuises,08:00,20:00,Calle Chapultepec,101,Centro Hualahuises,67890,Hualahuises,Hualahuises,Nuevo León
+826,1,21,19,UMF 19 Apodaca,08:00,20:00,Calle Morelos,420,Apodaca Centro,66600,Ciudad Apodaca,Apodaca,Nuevo León
+827,1,21,20,UMF 20 V. Juárez,08:00,20:00,Avenida Arturo Bonifacio de la Garza,S/N,Benito Juárez Centro,67250,Ciudad Benito Juarez,Juarez,Nuevo León
+828,1,21,24,UMF 24 Villa García,08:00,20:00,Calle Lerdo de Tejada,112,Centro Villa de García (Casco),66000,Garcia,Garcia,Nuevo León
+829,1,21,26,UMF 26 Monterrey,08:00,20:00,Avenida Abraham Lincoln,S/N,Valle Verde 1er Sector,64360,Monterrey,Monterrey,Nuevo León
+830,1,21,27,UMF 27 V. Guadalupe,08:00,20:00,Calle Cardenal y Gorrion,S/N,Ciudad Guadalupe Centro,67100,Guadalupe,Guadalupe,Nuevo León
+831,1,21,28,UMF 28 Monterrey,08:00,20:00,Avenida Penitenciaria,S/N,Bernardo Reyes,64280,Monterrey,Monterrey,Nuevo León
+832,1,21,29,UMF 29 V. Guadalupe,08:00,20:00,Avenida Pablo Livas,5501,Residencial Guadalupe,67190,Guadalupe,Guadalupe,Nuevo León
+833,1,21,3,UMF 3 Monterrey,08:00,20:00,Avenida Félix Uresti Gómez y Colón,S/N,Monterrey Centro,64000,Monterrey,Monterrey,Nuevo León
+834,1,21,30,UMF 30 Pino,08:00,20:00,Avenida Margarita Maza de Juárez,S/N,Chulavista,67188,Guadalupe,Guadalupe,Nuevo León
+835,1,21,31,UMF 31 S. Nicolas Garza,08:00,20:00,Calle Benito Juárez,S/N,Iturbide,66420,San Nicolas de los Garza,San Nicolas de los Garza,Nuevo León
+836,1,21,32,UMF 32 V. Guadalupe,08:00,20:00,Calle Arteaga y Jiménez,S/N,Paraíso,67140,Guadalupe,Guadalupe,Nuevo León
+837,1,21,35,UMF 35 Monterrey,08:00,20:00,Avenida Solidaridad y Magnolia,S/N,Residencial Aztaln,64250,Monterrey,Monterrey,Nuevo León
+838,1,21,36,UMF 36 Monterrey,08:00,20:00,Avenida Lázaro Cárdenas,6751,15 de Septiembre,64760,Monterrey,Monterrey,Nuevo León
+839,1,21,37,UMF 37 Monterrey,08:00,20:00,Calle Reforma,2913,Mitras Centro,64460,Monterrey,Monterrey,Nuevo León
+840,1,21,38,UMF 38 Monterrey,08:00,20:00,Avenida Juan Ignacio Ramón y Guerrero,S/N,Monterrey Centro,64000,Monterrey,Monterrey,Nuevo León
+841,1,21,39,UMF 39 Monterrey,08:00,20:00,Calle Estornino,5360,Valle Verde 2o. Sector,64117,Monterrey,Monterrey,Nuevo León
+842,1,21,41,UMF 41 Dr. González,08:00,20:00,Calle Matamoros,109,Dr. González,66750,Doctor Gonzalez,Doctor Gonzalez,Nuevo León
+843,1,21,42,UMF 42 El Carmen,08:00,20:00,Calle Venustiano Carranza,401,El Carmen Centro,66550,Carmen,El Carmen,Nuevo León
+844,1,21,43,UMF 43 Escobedo,00:00,23:59,Calle Guanajuato,200,Celestino Gasca,66055,Ciudad General Escobedo,General Escobedo,Nuevo León
+845,1,21,44,UMF 44 Ciénega Flores,08:00,20:00,Calle Independencia,680,Ciénega de Flores Centro,65550,Cienega de Flores,Cienega de Flores,Nuevo León
+846,1,21,45,UMF 45 Hidalgo,08:00,20:00,Calle Morelos,S/N,Morelos,65600,Hidalgo,Hidalgo,Nuevo León
+847,1,21,46,UMF 46 Villa Aldama,08:00,20:00,Calle Guerrero,S/N,Villaldama,65350,Ciudad de Villaldama,Villaldama,Nuevo León
+848,1,21,47,UMF 47 Lampazos,08:00,20:00,Calle Zuazua,904,Lampazos de Naranjo,65070,Lampazos de Naranjo,Lampazos de Naranjo,Nuevo León
+849,1,21,48,UMF 48 Cd. Anáhuac,08:00,20:00,Carretera Monterreycolombia Km 1.5,S/N,Anáhuac y Rodríguez Centro,65030,Anahuac,Anahuac,Nuevo León
+850,1,21,49,UMF 49 Agualeguas,08:00,20:00,Carretera Nogalar Km 1,S/N,Jardín Agualeguas,65800,Agualeguas,Agualeguas,Nuevo León
+851,1,21,5,UMF 5 Monterrey,08:00,20:00,Avenida Ignacio Morones Prieto,2292,Loma Larga,64710,Monterrey,Monterrey,Nuevo León
+852,1,21,50,UMF 50 Cerralvo,08:00,20:00,Calle General Calles,S/N,Ciudad Cerrarlvo,65900,Ciudad Cerralvo,Cerralvo,Nuevo León
+853,1,21,51,UMF 51 China,08:00,20:00,Calle Zaragoza,1414,Revolución,67050,China,China,Nuevo León
+854,1,21,52,UMF 52 San Rafael,08:00,20:00,Carretera 57 Km 180,S/N,San Rafael,67865,San Rafael,Galeana,Nuevo León
+855,1,21,53,UMF 53 Galeana,08:00,20:00,Carretera Galeana Linares Km 1,S/N,Galeana,67850,Galeana,Galeana,Nuevo León
+856,1,21,54,UMF 54 Aramberri,08:00,20:00,Carretera a Lampacitos Km 1,S/N,Aramberi Centro,67940,Aramberri,Aramberri,Nuevo León
+857,1,21,55,UMF 55 Dr. Arroyo,08:00,20:00,Carretera Linares,S/N,Doctor Arroyo Centro,67900,Doctor Arroyo,Doctor Arroyo,Nuevo León
+858,1,21,56,UMF 56 La Ascención,08:00,20:00,Calle Bernardo Reyes,S/N,La Ascensión,67950,La Ascencion,Aramberri,Nuevo León
+859,1,21,58,UMF 58 S. Pedro Garza,08:00,20:00,Boulevard Díaz Ordaz,336,Zona Industrial,66217,San Pedro Garza Garcia,San Pedro Garza Garcia,Nuevo León
+860,1,21,64,UMF 64 Sta. Catarina,08:00,20:00,Avenida Manuel Ordoñez,S/N,Cumbres de Santa Catariina,66358,Ciudad Santa Catarina,Santa Catarina,Nuevo León
+861,1,21,66,UMF 66 Pueblo Nuevo,08:00,20:00,Avenida Rio Pilon,1000,Pueblo Nuevo V,66646,Ciudad Apodaca,Apodaca,Nuevo León
+862,1,21,68,UMF 68 Rincón de la Sierra,08:00,20:00,Avenida Maestro Israel Cavazos,350,Rincón de la Sierra,67194,Guadalupe,Guadalupe,Nuevo León
+863,1,21,69,UMF 69 Lincoln,08:00,20:00,Avenida Abraham Lincoln,S/N,Valle Verde 1er Sector,64360,Monterrey,Monterrey,Nuevo León
+864,1,21,70,UMF 70 Zuazua,08:00,20:00,Avenida la Reforma,S/N,Real de Palmas,65760,Fraccionamiento Real Palmas,General Zuazua,Nuevo León
+865,1,21,71,UMF 71 Metroplex,08:00,20:00,Calle N-31,201,Metroplex II,66612,Ciudad Apodaca,Apodaca,Nuevo León
+866,1,21,72,UMF 72 Buena Vista,08:00,20:00,Avenida Vista Regia,582,Buena Vista,66583,Buena Vista,El Carmen,Nuevo León
+867,1,21,8,UMF 8 El Cercado,08:00,20:00,Carretera Nacional,S/N,El Cercado Centro,67320,Santiago,Santiago,Nuevo León
+868,1,21,9,UMF 9 Salinas Victoria,08:00,20:00,Calle Zaragoza,7,Valle de Salinas,65500,Salinas Victoria,Salinas Victoria,Nuevo León
+869,1,21,73,Unidad de Medicina Familiar No 73,08:00,20:00,Avenida Diego Diaz de Berlanga,194,Balcones de Santo Domingo,66446,San Nicolas de los Garza,San Nicolas de los Garza,Nuevo León
+870,1,21,74,Unidad de Medicina Familiar No. 74,08:00,20:00,Avenida Laas Torres,388,Los Cometas,67280,Arboledas de San Roque,Juarez,Nuevo León
+871,2,21,13,UMFH 13 Gral. Teran,08:00,20:00,Calle Reforma,S/N,General Terán,67400,Ciudad General Teran,General Teran,Nuevo León
+872,2,21,14,UMFH 14 Cadereyta,08:00,20:00,Calle Juárez,S/N,Cadereyta Jiménez Centro,67480,Cadereyta Jimenez,Cadereyta Jimenez,Nuevo León
+873,2,21,16,UMFH 16 Allende,08:00,20:00,Calle Morelos y Escobedo,S/N,Sección Centro,67350,Ciudad de Allende,Allende,Nuevo León
+874,3,21,7,Umf-umaa 7 San Pedro Garza,08:00,20:00,Boulevard Díaz Ordaz,S/N,Zona Industrial,66217,San Pedro Garza Garcia,San Pedro Garza Garcia,Nuevo León
+875,5,21,,UCMA,07:00,21:30,Avenida Morelos,133,Centro,64000,Monterrey,Monterrey,Nuevo León
+876,6,21,1,UMFR 1 Monterrey,08:00,20:00,Avenida Constitución,S/N,Obrera,64010,Monterrey,Monterrey,Nuevo León
+877,10,21,,"Centro de Atención y Apoyo Repatriados el Carmen, N.l. Polideportivo ""El Carmen""",08:00,20:00,Avenida 20 de Noviembre,S/N,Emiliano Zapata,66583,Alianza Real,El Carmen,Nuevo León
+878,12,21,10,HGSMF 10 Sabinas HGO,00:00,23:59,Calle Escobedo y Aldama,415,Sabinas Hidalgo Centro,65200,Ciudad Sabinas Hidalgo,Sabinas Hidalgo,Nuevo León
+879,12,21,11,HGSMF 11 Montemorelos,00:00,23:59,Calle José Ma. Paras y Ballesteros,S/N,Montemorelos Centro,67500,Montemorelos,Montemorelos,Nuevo León
+880,12,21,12,HGSMF 12 Linares,00:00,23:59,Calle Emilio Carranza,S/N,Linares Centro,67700,Linares,Linares,Nuevo León
+881,13,21,17,HGZ 17 Monterrey,00:00,23:59,Calle Fortunato Lozano y Roble,2627,Benito Juárez,64420,Monterrey,Monterrey,Nuevo León
+882,13,21,4,HGZ 4 Villa Guadalupe,00:00,23:59,Calle Matamoros,S/N,Ciudad Guadalupe Centro,67100,Guadalupe,Guadalupe,Nuevo León
+883,13,21,67,HGZ 67 Apodaca,00:00,23:59,Carretera Miguel Aleman,S/N,Apodaca Centro,66600,Ciudad Apodaca,Apodaca,Nuevo León
+884,14,21,2,HGZMF 2 Monterrey,00:00,23:59,Avenida Constitucion,S/N,Obrera,64010,Monterrey,Monterrey,Nuevo León
+885,14,21,6,HGZMF 6 S. Nicolas Garza,00:00,23:59,Avenida Juárez,S/N,Iturbide,66420,San Nicolas de los Garza,San Nicolas de los Garza,Nuevo León
+886,15,21,33,Hospital General Regional 33,00:00,23:59,Avenida Félix Uresti Gómez,S/N,Obrera,64010,Monterrey,Monterrey,Nuevo León
+887,22,21,65,UMAA 65 Sto Domingo (AUT),08:00,20:00,Avenida Diego Díaz de Berlanga,194,Balcones de Santo Domingo,66446,San Nicolas de los Garza,San Nicolas de los Garza,Nuevo León
+888,25,49,25,HES 25 Monterrey,00:00,23:59,Eje Vial Metropolitano 36,S/N,Valle de las Mitras,64300,Monterrey,Monterrey,Nuevo León
+889,27,52,23,HGO 23 Monterrey,00:00,23:59,Avenida Constitución Esq Felix u Gómez,S/N,Obrera,64010,Monterrey,Monterrey,Nuevo León
+890,30,50,34,HC 34 Monterrey,00:00,23:59,Avenida Abraham Lincoln,S/N,Valle Verde 2do Sector,64360,Monterrey,Monterrey,Nuevo León
+891,33,51,21,HTO 21 Monterrey,00:00,23:59,Avenida Pino Suarez,S/N,Monterrey Centro,64000,Monterrey,Monterrey,Nuevo León
+892,36,21,22,HPSIQ 22 Monterrey,00:00,23:59,Calle Rayones,965,Nogales Topo Chico,64260,Monterrey,Monterrey,Nuevo León
+893,1,22,1,UMF 1 Oaxaca,08:00,20:00,Calle Jacobo Dalevuelta,S/N,Oaxaca Centro,68000,Oaxaca de Juarez,Oaxaca de Juarez,Oaxaca
+894,1,22,12,UMF 12 Sto. Domingo,08:00,20:00,Calle Dr. Ismael Toledo,S/N,Deportiva,70120,Santo Domingo Ingenio,Santo Domingo Ingenio,Oaxaca
+895,1,22,13,UMF 13 Cuicatlán,08:00,20:00,Calle Hidalgo,S/N,Cuicatlan Centro,68606,San Juan Bautista Cuicatlan,San Juan Bautista Cuicatlan,Oaxaca
+896,1,22,17,UMF 17 Magdalena,08:00,20:00,Calle Porfirio Díaz No. 14,14,Magdalena Apasco,68226,Magdalena Apazco,Magdalena Apazco,Oaxaca
+897,1,22,20,UMF 20 Acatlán,08:00,20:00,Calle Javier Mina,S/N,Acatlán,91420,Acatlan de Perez Figueroa,Acatlan de Perez Figueroa,Oaxaca
+898,1,22,21,UMF 21 Vicente Oax,08:00,20:00,Avenida 15 de Julio,S/N,Av 15 de Julio Acatlán de Pérez Figueroa,95600,Vicente Camalote,Acatlan de Perez Figueroa,Oaxaca
+899,1,22,23,UMF 23 Cd. Ixtpepec,08:00,20:00,Calle Venustiano Carranza,S/N,Moderna,70110,Ciudad Ixtepec,Ciudad Ixtepec,Oaxaca
+900,1,22,26,UMF 26 Pinotepa,08:00,20:00,Calle 4A Oriente,703,El Panteón,71602,Santiago Pinotepa Nacional,Santiago Pinotepa Nacional,Oaxaca
+901,1,22,27,UMF 27 Estación el Refugio,08:00,20:00,Calle Ferrocarril,S/N,El Refugio,96143,Estacion Refugio,Cosolapa,Oaxaca
+902,1,22,27,UMF 27 Ocotlán,08:00,20:00,Calle Corregidora,210,Ocotlán de Morelos Centro,71510,Ocotlan de Morelos,Ocotlan de Morelos,Oaxaca
+903,1,22,29,UMF 29 Barrio la Soledad,08:00,20:00,Boulevard Cruz Azul,S/N,La Soledad,70110,El Barrio de la Soledad,El Barrio de la Soledad,Oaxaca
+904,1,22,30,UMF 30 San Pedro Tapanatepec,08:00,20:00,Avenida 16 de Septiembre,47,Las Flores,70180,San Pedro Tapanatepec,San Pedro Tapanatepec,Oaxaca
+905,1,22,31,UMF 31 Temazcal,08:00,20:00,Calle 3,S/N,Temascal,68430,Temascal,San Miguel Soyaltepec,Oaxaca
+906,1,22,31,UMF 31 Zimatlán de Álvarez,08:00,20:00,Calle 16 de Septiembre,505,San Antonio,71200,Zimatlan de Alvarez,Zimatlan de Alvarez,Oaxaca
+907,1,22,32,UMF 32 Puerto Escondido,08:00,20:00,Privada 2a. Poniente,711,Centro,71980,Puerto Escondido,San Pedro Mixtepec,Oaxaca
+908,1,22,33,UMF 33 Pedro Pochutla,08:00,20:00,Boulevard Prof. Alberto Gallardo Blanco,44,Chapingo,70900,San Pedro Pochutla,San Pedro Pochutla,Oaxaca
+909,1,22,38,UMF 38 Ff.cc,08:00,20:00,Calzada Madero,509,Oaxaca Centro,68000,Oaxaca de Juarez,Oaxaca de Juarez,Oaxaca
+910,1,22,40,UMF 40 Ixtlan de Juárez,08:00,20:00,Avenida Fidencio Hernández Campos,S/N,La Asunción,68725,Ixtlan de Juarez,Ixtlan de Juarez,Oaxaca
+911,1,22,5,UMF 5 Sto. Domingo,08:00,20:00,Calle Ignacio Zaragoza,S/N,Laborio,70760,Santo Domingo Tehuantepec,Santo Domingo Tehuantepec,Oaxaca
+912,1,22,56,UMF 56 San Pablo Huitzo,08:00,20:00,Avenida Huatzolotitlan,516,Segunda Sección,68220,San Pablo Huitzo,San Pablo Huitzo,Oaxaca
+913,1,22,57,UMF 57 San Pablo Villa de Etla,08:00,20:00,Calle Pino Suárez,33,Villa de Etla,68200,Villa de Etla,Villa de Etla,Oaxaca
+914,1,22,58,UMF 58 Teotitlán,08:00,20:00,Carretera Teotitlantehuacan Km. 45.5,S/N,Emiliano Zapata,68540,Teotitlan de Flores Magon,Teotitlan de Flores Magon,Oaxaca
+915,1,22,59,UMF 59 Loma Bonita,08:00,20:00,Calle 16 de Septiembre,43,Loma Bonita Centro,68400,Loma Bonita,Loma Bonita,Oaxaca
+916,1,22,6,UMF 6 Juchitan,08:00,20:00,Calle Efraín R. Gómez,S/N,Juchitán Centro,70000,Heroica Ciudad de Juchitan de Zaragoza,Heroica Ciudad de Juchitan de Zaragoza,Oaxaca
+917,1,22,64,UMF 64 Tuxtepec,08:00,20:00,Boulevard Benito Juárez,195,El Castillo,68340,San Juan Bautista Tuxtepec,San Juan Bautista Tuxtepec,Oaxaca
+918,1,22,65,UMF 65 Sta Lucía del,08:00,20:00,Calle Alamos,1200,Las Flores,71240,Santa Lucia del Camino,Santa Lucia del Camino,Oaxaca
+919,2,22,21,Umrm 21 Tamazulapan,08:00,20:00,Calle Hidalgo,48,San Francisco,69510,Villa de Tamazulapam del Progreso,Villa de Tamazulapam del Progreso,Oaxaca
+920,12,22,19,HGSMF 19 Cosolapa,00:00,23:59,Calle Emiliano Zapata,58,Centro,68415,Cosolapa,Cosolapa,Oaxaca
+921,12,22,41,HGSMF 41 Huatulco,00:00,23:59,Boulevard Chahue,Mz.05 Lote 49,R. las Palmas,70980,Bahia de Santa Cruz Huatulco,Santa Maria Huatulco,Oaxaca
+922,13,22,3,HGZ 3 Tuxtepec,00:00,23:59,"Boulevard Benito Juárez, Antes Carretera Valle Nacional Entre Calle Reforma y Prolg. Av. Independencia",141,El Castillo,68340,San Juan Bautista Tuxtepec,San Juan Bautista Tuxtepec,Oaxaca
+923,13,22,1,Hgz-umaa 1 Oaxaca,00:00,23:59,Calzada Heroes de Chapultepec,621,Oaxaca Centro,68000,Oaxaca de Juarez,Oaxaca de Juarez,Oaxaca
+924,14,22,2,HGZMF 2 Salina Cruz,00:00,23:59,Calle Nicolas Bravo,1,Hidalgo Oriente,70610,Salina Cruz,Salina Cruz,Oaxaca
+925,1,23,1,UMF 1 Puebla,08:00,20:00,Avenida 11 Sur,1305,Barrio de Santiago,72410,Heroica Puebla de Zaragoza,Puebla,Puebla
+926,1,23,12,UMF 12 S. Pedro Cholula,08:00,20:00,Calle 4 Norte,1001,Cholula de Rivadabia Centro,72760,Cholula de Rivadavia,San Pedro Cholula,Puebla
+927,1,23,13,UMF 13 Puebla,08:00,20:00,Prolongación 11 Sur,5525,San José Mayorazgo,72450,Heroica Puebla de Zaragoza,Puebla,Puebla
+928,1,23,14,UMF 14 Pueblo Nuevo,08:00,20:00,Calle Vicente Guerrero,S/N,Ignacio Romero Vagas,72120,Heroica Puebla de Zaragoza,Puebla,Puebla
+929,1,23,17,UMF 17 Xicotepec,08:00,20:00,Calle Aldana,S/N,Ganadera,73080,Xicotepec de Juarez,Xicotepec,Puebla
+930,1,23,18,UMF 18 Nuevo Necaxa,08:00,20:00,Avenida Primero de Mayo,238,Nuevo Necaxa,73200,Nuevo Necaxa,Juan Galindo,Puebla
+931,1,23,19,UMF 19 Huauchinango,08:00,20:00,Calle Corregidora,2,Huauchinango Centro,73160,Huauchinango,Huauchinango,Puebla
+932,1,23,2,UMF 2 Puebla,08:00,20:00,Calle 9 Oriente,420,Centro,72000,Heroica Puebla de Zaragoza,Puebla,Puebla
+933,1,23,21,UMF 21 Puebla,08:00,20:00,Avenida 14 Sur,3106,Anzures,72530,Heroica Puebla de Zaragoza,Puebla,Puebla
+934,1,23,22,UMF 22 Teziutlán,08:00,20:00,Calle del Ferrocarril,S/N,El Fresnillo,73887,Teziutlan,Teziutlan,Puebla
+935,1,23,25,UMF 25 Aire Llibre,08:00,20:00,Avenida de los Pinos,15,Aire Libre,73960,Aire Libre (La Mina),Teziutlan,Puebla
+936,1,23,27,UMF 27 V. Ajalpan,08:00,20:00,Avenida Cuahutemoc,932,Ajalpan,75910,Ciudad de Ajalpan,Ajalpan,Puebla
+937,1,23,3,UMF 3 San Felipe,08:00,20:00,Calle 5 de Febrero Oriente,206,San Felpe Hueyotlipan,72030,Heroica Puebla de Zaragoza,Puebla,Puebla
+938,1,23,30,UMF 30 Tehuacán,08:00,20:00,Avenida Independencia Poniente,200,Centro Ciudad,75700,Tehuacan,Tehuacan,Puebla
+939,1,23,32,UMF 32 Lagunillas,08:00,20:00,Calle Independencia,1,Escape de Lagunillas,74587,Lagunillas de Rayon (Alchichica),Chietla,Puebla
+940,1,23,34,UMF 34 Atlixco,08:00,20:00,Avenida Manuel Ávila Camacho,1102,Atlixco Centro,74200,Atlixco,Atlixco,Puebla
+941,1,23,37,UMF 37 Los Libres,08:00,20:00,Avenida Ávila Camacho,1299,Libres Centro,73780,Ciudad de Libres,Libres,Puebla
+942,1,23,38,UMF 38 Palmar Bravo,08:00,20:00,Avenida Nicolas Bravo,1,Palmar de Bravo,75500,Palmar de Bravo,Palmar de Bravo,Puebla
+943,1,23,39,UMF 39 Zacatlán,08:00,20:00,Calle Canutillas,S/N,El Fresno,73310,Zacatlan,Zacatlan,Puebla
+944,1,23,4,UMF 4 Constancia,08:00,20:00,Boulevard Esteban de Antuñano,6,Luz Obrera,72110,Heroica Puebla de Zaragoza,Puebla,Puebla
+945,1,23,40,UMF 40 Oriental,08:00,20:00,Calle 23 Poniente,S/N,Oriental,75020,Oriental,Oriental,Puebla
+946,1,23,41,UMF 41 Huejotzingo,08:00,20:00,Boulevard Carlos B. Zetina,S/N,Segundo,74160,Huejotzingo,Huejotzingo,Puebla
+947,1,23,42,UMF 42 Tepeaca,08:00,20:00,Calle 2 Norte,S/N,San José,75200,Tepeaca,Tepeaca,Puebla
+948,1,23,43,UMF 43 Cd. Cerdán,08:00,20:00,Calle 2 Norte,S/N,De Guadalupe,75520,Ciudad Serdan,Chalchicomula de Sesma,Puebla
+949,1,23,44,UMF 44 Tlacotepec,08:00,20:00,Avenida Sinaloa,26,Tlacotepec de Benito Juárez,75680,Tlacotepec de Benito Juarez,Tlacotepec de Benito Juarez,Puebla
+950,1,23,46,UMF 46 Tlatlauquitepec,08:00,20:00,Avenida Revolución,5,Tlatlauquitepec,73900,Ciudad de Tlatlauquitepec,Tlatlauquitepec,Puebla
+951,1,23,47,UMF 47 S. Miguel Xoxtla,08:00,20:00,Calle Guillermo Prieto,S/N,San Miguel Xoxtla,72620,San Miguel Xoxtla,San Miguel Xoxtla,Puebla
+952,1,23,49,UMF 49 Tetela Ocampo,08:00,20:00,Calle Rio Papaloteno,S/N,Zoyatitla,73646,Ciudad de Tetela de Ocampo,Tetela de Ocampo,Puebla
+953,1,23,50,UMF 50 Acatlán Osorio,08:00,20:00,Calle Joaquín Osorio,S/N,La Palma,74949,Acatlan de Osorio,Acatlan,Puebla
+954,1,23,55,UMF 55 Puebla,08:00,20:00,Avenida de las Torres,S/N,INFONAVIT Amalucan,72310,Heroica Puebla de Zaragoza,Puebla,Puebla
+955,1,23,56,UMF 56 Mazatepec,08:00,20:00,Avenida Campamento C. F. e,1,Mazatepec,73905,Mazatepec,Tlatlauquitepec,Puebla
+956,1,23,57,UMF 57 La Margarita,08:00,20:00,Avenida Fidel Velázquez,S/N,INFONAVIT la Margarita,72560,Heroica Puebla de Zaragoza,Puebla,Puebla
+957,1,23,58,UMF 58 San José Chiapa,08:00,20:00,Boulevard Audi Sur,17,San José Chiapa,75012,San Jose Chiapa,San Jose Chiapa,Puebla
+958,1,23,6,UMF 6 Puebla,08:00,20:00,Avenida 15 de Mayo,S/N,Valle Dorado,72070,Heroica Puebla de Zaragoza,Puebla,Puebla
+959,1,23,7,UMF 7 Sn Bartolo,08:00,20:00,Circuito San Bartolo B Poniente,S/N,INFONAVIT San Bartolo,72470,Heroica Puebla de Zaragoza,Puebla,Puebla
+960,1,23,8,UMF 8 El Mayorazgo,08:00,20:00,Avenida del Trabajo,57,Mayorazgo,72460,Heroica Puebla de Zaragoza,Puebla,Puebla
+961,1,23,9,UMF 9 Santa María,08:00,20:00,Calle 31 Poniente,1418,Santa María Coapan,75857,Tehuacan,Tehuacan,Puebla
+962,2,23,11,UMFH 11 S. Martín Texme,08:00,20:00,Camino Tlanalapan,10,Ojo de Agua,74042,San Martin Texmelucan de Labastida,San Martin Texmelucan,Puebla
+963,2,23,16,UMFH 16 Tecamachalco,08:00,20:00,Calle 2 Sur,906,Tecamachalco Centro,75480,Tecamachalco,Tecamachalco,Puebla
+964,2,23,24,UMFH 24 Izucar Matamor,08:00,20:00,Carretera México-oaxaca,S/N,Izúcar de Matamoros Centro,74400,Izucar de Matamoros,Izucar de Matamoros,Puebla
+965,2,23,26,UMFH 26 Atencingo,08:00,20:00,Carretera Izucar de Matamoros Atencingo,Km 18.5,Atenzingo,74585,Atencingo,Chietla,Puebla
+966,2,23,28,UMFH 28 Calipan,08:00,20:00,Carretera Tehuacanteotitlán,Km 32.5,Calipan,75985,Calipan,Coxcatlan,Puebla
+967,2,23,29,UMFH 29 S.josé Tilapa,08:00,20:00,Carretera Tehuacanteotitlán,Km 55,San José Tilapa,75981,San Jose Tilapa,Coxcatlan,Puebla
+968,2,23,31,UMFH 31 Chietla,08:00,20:00,Calle Victoria e Independencia,S/N,Chietla,74580,Chietla,Chietla,Puebla
+969,2,23,33,UMFH 33 Villa Rafael,08:00,20:00,Avenida 5 Poniente,1,Rafael Lara Grajales,75000,Ciudad de Rafael Lara Grajales,Rafael Lara Grajales,Puebla
+970,11,23,10,HGS 10 Nuevo Necaxa,00:00,23:59,Avenida Primero de Mayo,S/N,Nuevo Necaxa,73200,Nuevo Necaxa,Juan Galindo,Puebla
+971,13,23,15,HGZ 15 Tehuacán,00:00,23:59,Avenida de las Americas,1800,San Nicolás Tetitzintla,75710,Tehuacan,Tehuacan,Puebla
+972,13,23,20,HGZ 20 La Margarita,00:00,23:59,Avenida Fidel Velázquez,4201,INFONAVIT la Margarita,72560,Heroica Puebla de Zaragoza,Puebla,Puebla
+973,13,23,23,HGZ 23 Teziutlán,00:00,23:59,Avenida Juárez,14,Teziutlán Centro,73800,Teziutlan,Teziutlan,Puebla
+974,13,23,35,HGZ 35 Cuautlancingo,00:00,23:59,Calle el Carmen,4A,San Juan Cuautlancingo,72700,Sanctorum,Cuautlancingo,Puebla
+975,13,23,5,HGZ 5 Metepec,00:00,23:59,Carretera Atlixcometepec,Km 4.5,Metepec,74360,Atlixco,Atlixco,Puebla
+976,15,23,36,Hospital General Regional No. 36,07:00,21:00,Avenida 10 Poniente,2721,Villas San Alejandro,72090,Heroica Puebla de Zaragoza,Puebla,Puebla
+977,25,54,,HES CMN Puebla,00:00,23:59,Calle 2 Norte,2004,Centro,72000,Heroica Puebla de Zaragoza,Puebla,Puebla
+978,32,55,,HTO CMN Puebla,00:00,23:59,Diagonal Defensores de la Republica,S/N,Amor,72140,Heroica Puebla de Zaragoza,Puebla,Puebla
+979,1,24,10,UMF 10 S. Gregorio,08:00,20:00,Calle Guadalupe Posada,116,Eucaliptos,76116,Santiago de Queretaro,Queretaro,Querétaro
+980,1,24,11,UMF 11 S. R. Jaúregui,08:00,20:00,Calle Melchor Ocampo,S/N,Santa Rosa Jáuregui,76220,Santa Rosa Jauregui,Queretaro,Querétaro
+981,1,24,12,UMF 12 Cadereyta,08:00,20:00,Calle Ezequiel Montes,S/N,Centro,76500,Cadereyta de Montes,Cadereyta de Montes,Querétaro
+982,1,24,13,UMF 13 Querétaro,08:00,20:00,Calle 5 de Febrero,102,Centro,76000,Santiago de Queretaro,Queretaro,Querétaro
+983,1,24,14,UMF 14 El Pueblito,08:00,20:00,Avenida Miguel Hidalgo,27,El Pueblito Centro,76900,El Pueblito,Corregidora,Querétaro
+984,1,24,15,UMF 15 Querétaro,08:00,20:00,Calle Playa Condesa,502,Desarrollo San Pablo,76125,Santiago de Queretaro,Queretaro,Querétaro
+985,1,24,16,UMF 16 Querétaro,08:00,20:00,Avenida Constituyentes,118,Centro,76047,Santiago de Queretaro,Queretaro,Querétaro
+986,1,24,17,UMF 17 Corregidora,00:00,23:59,Carretera Estatal 411,Km 0700,Santa Bárbara 1RA Sección,76906,El Pueblito,Corregidora,Querétaro
+987,1,24,2,UMF 2 San Cayetano,08:00,20:00,Calle Hercules,25,Hércules,76069,Santiago de Queretaro,Queretaro,Querétaro
+988,1,24,5,UMF 5 P. Escobedo,08:00,20:00,Calle 16 de Septiembre,S/N,Pedro Escobedo Centro,76700,Pedro Escobedo,Pedro Escobedo,Querétaro
+989,1,24,56,UMF 56 Amealco,08:00,20:00,Calle Revolución,38,Amealco,76850,Amealco de Bonfil,Amealco de Bonfil,Querétaro
+990,1,24,57,UMF 57 Colón,08:00,20:00,Calle Aquiles Serdan,30,Centro,76270,Colon,Colon,Querétaro
+991,1,24,58,UMF 58 E. Montes,08:00,20:00,Calle Vicente Suarez,145,La Laguna,76550,Ezequiel Montes,Ezequiel Montes,Querétaro
+992,1,24,59,UMF 59 Huimilpan,08:00,20:00,Calle Aldama,211,Huimilpan Centro,76950,Huimilpan,Huimilpan,Querétaro
+993,1,24,6,UMF 6 S. Juan del Río,08:00,20:00,Calle Hidalgo,106,Centro,76800,San Juan del Rio,San Juan del Rio,Querétaro
+994,1,24,63,UMF 63 S. Joaquín,08:00,20:00,Avenida Insurgentes,63,San Joaquín,76550,San Joaquin,San Joaquin,Querétaro
+995,1,24,64,UMF 64 Toliman,08:00,20:00,Calle San Pedro los Eucaliptos,S/N,Barrio de Casas Vieja,76615,Toliman,Toliman,Querétaro
+996,1,24,66,UMF 66 Maconi,08:00,20:00,Calle sin Nombre,S/N,Cadereyta,76502,Maconi,Cadereyta de Montes,Querétaro
+997,1,24,7,UMF 7 S. Juan del Río,08:00,20:00,Calle Lomas de San Juan,165,Lomas de San Juan,76806,San Juan del Rio,San Juan del Rio,Querétaro
+998,1,24,8,UMF 8 El Marqués,08:00,20:00,Calle Sierra de las Cruces Oriente,210,El Márquez,76244,Hacienda la Cruz [fraccionamiento],El Marques,Querétaro
+999,1,24,9,UMF 9 del Tintero,08:00,20:00,Avenida Guadalupe Victoria,100,El Tintero,76138,Santiago de Queretaro,Queretaro,Querétaro
+1000,2,24,4,UMFH 4 Tequisquiapan,08:00,20:00,Calle Niños Heroes,S/N,Tequisquiapan Centro,76750,Tequisquiapan,Tequisquiapan,Querétaro
+1001,13,24,3,HGZ 3 S. Juan del Río,00:00,23:59,Paseo Central,Km 0600,Los Arrayanes,76807,San Juan del Rio,San Juan del Rio,Querétaro
+1002,15,24,1,HGR 1 Querétaro,00:00,23:59,Calle 5 de Febrero,S/N,Centro,76000,Santiago de Queretaro,Queretaro,Querétaro
+1003,15,24,2,HGR 2 El Marqués,00:00,23:59,Circuito Universidades 2DA Etapa Km 1,S/N,La Pradera,76269,La Pradera,El Marques,Querétaro
+1004,22,24,1,UMAA 1 Querétaro (AUT),08:00,20:00,Avenida 4,500,Lomas de Casa Blanca,76080,Santiago de Queretaro,Queretaro,Querétaro
+1005,1,25,11,UMF 11 Playa Carmen,08:00,20:00,Calle 4 Norte,S/N,Playa del Carmen Centro,77710,Playa del Carmen,Playa del Carmen,Quintana Roo
+1006,1,25,13,UMF 13 Cancún Norte,08:00,20:00,Avenida Puerto Juárez,Mz. 7 Lote 1,Supermanzana 89,77527,Cancun,Benito Juarez,Quintana Roo
+1007,1,25,14,UMF 14 Cancún Sur,08:00,20:00,Calle 113,S/N,Supermanzana 94,77517,Cancun,Benito Juarez,Quintana Roo
+1008,1,25,15,UMF 15 Cancún,08:00,20:00,Avenida Tulum y Coba,S/N,Supermanzana 43,77500,Cancun,Benito Juarez,Quintana Roo
+1009,1,25,16,UMF 16 Cancún,08:00,20:00,Avenida Nichupte,51,San José Bonampack,77533,Cancun,Benito Juarez,Quintana Roo
+1010,1,25,19,UMF 19 Los Héroes de la Salud,08:00,20:00,Avenida Felipe Carrillo Puerto,S/N,Los Héroes,77518,Cancun,Benito Juarez,Quintana Roo
+1011,1,25,4,UMF 4 Isla Mujeres,08:00,20:00,Calle Carlos Lazo,44,Isla Mujeres Centro,77400,Isla Mujeres,Isla Mujeres,Quintana Roo
+1012,1,25,5,UMF 5 Pucte Río Hondo,08:00,20:00,Carretera Km 4.5 Ing San Rafael,S/N,Javier Rojo Gómez,77980,Javier Rojo Gomez,Othon P. Blanco,Quintana Roo
+1013,1,25,6,UMF 6 F. Carrillo Puerto,08:00,20:00,Calle 61,S/N,Felipe Carrillo Puerto Centro,77200,Felipe Carrillo Puerto,Felipe Carrillo Puerto,Quintana Roo
+1014,12,25,2,HGSMF 2 Cozumel,00:00,23:59,Avenida Andres Quintana Roo,600,Independencia,77664,Cozumel,Cozumel,Quintana Roo
+1015,13,25,18,HGZ 18 Playa del Carmen,00:00,23:59,Avenida Pepentich,LOTE 01,Ejidal,77712,Playa del Carmen,Playa del Carmen,Quintana Roo
+1016,13,25,3,HGZ 3 Cancún,00:00,23:59,Avenida Coba,S/N,Supermanzana 22 Centro,77500,Cancun,Benito Juarez,Quintana Roo
+1017,14,25,1,HGZMF 1 Chetumal,00:00,23:59,Avenida Napoles,45,Italia,77035,Chetumal,Othon P. Blanco,Quintana Roo
+1018,15,25,17,HGR 17 Cancún,00:00,23:59,Avenida Politécnico Nacional,Mz. 1 Lote 1,Región 506,77533,Cancun,Benito Juarez,Quintana Roo
+1019,19,25,7,HGP 7 Puerto Juárez,00:00,23:59,Avenida José López Portillo,S/N,Región 92,77516,Cancun,Benito Juarez,Quintana Roo
+1020,1,26,10,UMF 10 Matehuala,08:00,20:00,Calle Betancourt Esq Ignacio Ramirez,7,Matehuala Centro,78700,Matehuala,Matehuala,San Luis Potosí
+1021,1,26,13,UMF 13 El Tamuin,08:00,20:00,Avenida General Pedro Antonio de los Santos,Km 29,Tamuin Centro,79200,Tamuin,Tamuin,San Luis Potosí
+1022,1,26,16,UMF 16 S. Hidalgo,08:00,20:00,Calle Prof Jesús María Isais,S/N,Salinas de Hidalgo Centro,78620,Salinas de Hidalgo,Salinas,San Luis Potosí
+1023,1,26,19,UMF 19 S. María Rio,08:00,20:00,Calle Mariano Matamoros,230,Gustavo Díaz Ordaz,79560,Santa Maria del Rio,Santa Maria del Rio,San Luis Potosí
+1024,1,26,20,UMF 20 V. Reyes,08:00,20:00,Calle Villerias,S/N,Villas de Reyes Centro,79500,Villa de Reyes,Villa de Reyes,San Luis Potosí
+1025,1,26,21,UMF 21 V. Zaragoza,08:00,20:00,Avenida San Antonio,S/N,Zaragoza Centro,79540,Villa de Zaragoza,Zaragoza,San Luis Potosí
+1026,1,26,22,UMF 22 Guadalcazar,08:00,20:00,Carretera San Luis Guadalcazar,S/N,Cantarranas,78870,Guadalcazar,Guadalcazar,San Luis Potosí
+1027,1,26,23,UMF 23 Cerritos,08:00,20:00,Calle Venustiano Carranza,331,Guadalupe,79445,Cerritos,Cerritos,San Luis Potosí
+1028,1,26,24,UMF 24 Ebano,08:00,20:00,Calle 15 de Septiembre,S/N,Manuel Ávila Camacho,79182,Ebano,Ebano,San Luis Potosí
+1029,1,26,26,UMF 26 Cárdenas,08:00,20:00,Calle Pipila,14,Brownsville,79382,Cardenas,Cardenas,San Luis Potosí
+1030,1,26,29,UMF 29 Aquismon,08:00,20:00,Calle López Mateos,S/N,Centro,79760,Aquismon,Aquismon,San Luis Potosí
+1031,1,26,3,UMF 3 Cd. Valles,08:00,20:00,Boulevard Antiguo Morelosciudad Valles,S/N,Moctezuma,79040,Ciudad Valles,Ciudad Valles,San Luis Potosí
+1032,1,26,30,UMF 30 Tanlajas,08:00,20:00,Calle Niño Perdido,S/N,Centro,79020,Tanlajas,Tanlajas,San Luis Potosí
+1033,1,26,31,UMF 31 Cd. Santos,08:00,20:00,Calle Solidaridad Social,S/N,Centro,79990,Tancanhuitz,Tancanhuitz,San Luis Potosí
+1034,1,26,34,UMF 34 Tampamolon,08:00,20:00,Calle Porfirio Díaz,S/N,Tampamolon Corona,79850,Tampamolon Corona,Tampamolon Corona,San Luis Potosí
+1035,1,26,35,UMF 35 V. Alfredo M,08:00,20:00,Avenida de los Deportes,S/N,Loma Bonita,79930,Axtla de Terrazas,Axtla de Terrazas,San Luis Potosí
+1036,1,26,37,UMF 37 Tamazunchale,08:00,20:00,Carretera México Laredo,S/N,Tamazunchale Centro,79960,Tamazunchale,Tamazunchale,San Luis Potosí
+1037,1,26,40,UMF 40 Venado,08:00,20:00,Carretera San Luis Charcas,Km 23,Venado,78920,Venado,Venado,San Luis Potosí
+1038,1,26,42,UMF 42 Moctezuma,08:00,20:00,Cerrada de la Republica,S/N,Moctezuma,78900,Moctezuma,Moctezuma,San Luis Potosí
+1039,1,26,43,UMF 43 Cedral,08:00,20:00,Calle Juárez,33,Cedral Centro,78520,Cedral,Cedral,San Luis Potosí
+1040,1,26,45,UMF 45 San Luis Potosi,08:00,20:00,Avenida Dr. Salvador Nava,S/N,Capricornio,78399,San Luis Potosi,San Luis Potosi,San Luis Potosí
+1041,1,26,46,UMF 46 Venegas,08:00,20:00,Calle Zaragoza,S/N,Vanegas,78500,Vanegas,Vanegas,San Luis Potosí
+1042,1,26,47,UMF 47 San Luis Potosi,08:00,20:00,Calle Valentin Amador,S/N,Montecillo,78310,San Luis Potosi,San Luis Potosi,San Luis Potosí
+1043,1,26,48,UMF 48 La Hincada,08:00,20:00,Circuito Miguel A. Zamudio,S/N,Ejido la Hincada,79230,Ciudad Valles,Ciudad Valles,San Luis Potosí
+1044,1,26,49,UMF 49 San Luis Potosi,08:00,20:00,Camino Antiguo Camino a Españita Esquina Comanjilla,205,San Leonel,78387,San Luis Potosi,San Luis Potosi,San Luis Potosí
+1045,1,26,5,UMF 5 Soledad Graciano,08:00,20:00,Calle Vicente Guerrero,S/N,Soledad de Graciano Sánchez Centro,78430,Soledad de Graciano Sanchez,Soledad de Graciano Sanchez,San Luis Potosí
+1046,1,26,7,UMF 7 Morales,08:00,20:00,Calle Patria,160,Morales,78180,San Luis Potosi,San Luis Potosi,San Luis Potosí
+1047,1,26,8,UMF 8 Cd. Maíz,08:00,20:00,Calle Ignacio Zaragoza,61,Centro,79300,Cerro de San Pedro,Cerro de San Pedro,San Luis Potosí
+1048,1,26,51,Unidad de Medicina Familiar No. 51 María Cecilia,08:00,20:00,Avenida Popocatepetl,550,María Cecilia 3A Sección,78117,San Luis Potosi,San Luis Potosi,San Luis Potosí
+1049,2,26,11,UMFH 11 Rascon,08:00,20:00,Calle Miguel Hidalgo,S/N,Rascón,79240,Rascon,Ciudad Valles,San Luis Potosí
+1050,2,26,12,UMFH 12 Tamasopo,08:00,20:00,Carretera Agua Buena,Km 2,Tamasopo Centro,79710,Tamasopo,Tamasopo,San Luis Potosí
+1051,12,26,4,HGSMF 4 El Naranjo,00:00,23:59,Carretera Ciudad Mante el Huizache,Km 109,El Pedregal,79304,El Naranjo,El Naranjo,San Luis Potosí
+1052,12,26,9,HGSMF 9 Rio Verde,00:00,23:59,Calle Fray Juan Bautista de Mollinedo,423,Rio Verde Centro,79610,Rioverde,Rioverde,San Luis Potosí
+1053,13,26,50,HGZ 50 Tangamanga,00:00,23:59,Avenida Tanngamanga,205,Ricardo B Anaya,78390,San Luis Potosi,San Luis Potosi,San Luis Potosí
+1054,13,26,6,HGZ 6 Cd. Valles,00:00,23:59,Boulevard Antiguo Morelosciudad Valles,S/N,Moctezuma,79040,Ciudad Valles,Ciudad Valles,San Luis Potosí
+1055,14,26,1,HGZMF 1 San Luis Potosí,00:00,23:59,Calle Nicolas Zapata,203,Arboledas de Tequisquiapan,78235,San Luis Potosi,San Luis Potosi,San Luis Potosí
+1056,14,26,2,HGZMF 2 San Luis Potosí,00:00,23:59,Calle Benigno Arriaga,S/N,Tequisquiapan,78250,San Luis Potosi,San Luis Potosi,San Luis Potosí
+1057,24,26,,UMT COVID San Luis Potosi,00:00,23:59,Avenida Industrial,S/N,Capricornio,78399,San Luis Potosi,San Luis Potosi,San Luis Potosí
+1058,1,27,10,UMF 10 Villa Ángel,08:00,20:00,Calle Venustiano Carranza,S/N,La Palma,80349,General Angel Flores (La Palma),Navolato,Sinaloa
+1059,1,27,14,UMF 14 Santa Rosa,08:00,20:00,Calle Campo 35,S/N,Santa Rosa,81410,El Fuerte,El Fuerte,Sinaloa
+1060,1,27,17,UMF 17 Choix,08:00,20:00,Avenida Álvaro Obregón,S/N,Choix,81700,Choix,Choix,Sinaloa
+1061,1,27,19,UMF 19 Cabezón,08:00,20:00,Calle 7,S/N,El Cabezón,81118,El Cerro Cabezon,Juan Jose Rios,Sinaloa
+1062,1,27,20,UMF 20 Pericos,08:00,20:00,Calle Rafael Buelna,S/N,Pericos,80950,Pericos,Mocorito,Sinaloa
+1063,1,27,21,UMF 21 La Cruz,08:00,20:00,Calle Francisco I Madero,12,La Cruz,82700,Escuinapa de Hidalgo,Escuinapa,Sinaloa
+1064,1,27,24,UMF 24 Bachoco,08:00,20:00,Carretera 5 Hermanos,S/N,Bachoco,80321,Bachoco,Navolato,Sinaloa
+1065,1,27,25,UMF 25 Tamazula,08:00,20:00,Avenida Constitución,S/N,Tamazula,81170,Tamazula,Guasave,Sinaloa
+1066,1,27,26,UMF 26 La Entrada,08:00,20:00,Avenida Francisco Villa,S/N,La Entrada,81101,Guasave,Guasave,Sinaloa
+1067,1,27,27,UMF 27 San Ignacio,08:00,20:00,Calle Sacrificio,S/N,San Ignacio,82913,San Ignacio,San Ignacio,Sinaloa
+1068,1,27,34,UMF 34 E. Marmol,08:00,20:00,Carretera Internacional,S/N,Mármol,82384,Marmol de Salcido (Marmol),Mazatlan,Sinaloa
+1069,1,27,35,UMF 35 Culiacán,08:00,20:00,Calle Río Zuaque,S/N,Miguel Alemán,80200,Culiacan Rosales,Culiacan,Sinaloa
+1070,1,27,36,UMF 36 Culiacán,08:00,20:00,Boulevard Enrique Cabrera,3106,Humaya,80020,Culiacan Rosales,Culiacan,Sinaloa
+1071,1,27,37,UMF 37 Los Mochis,08:00,20:00,Boulevard Lopez Mateos,S/N,Las Fuentes,81256,Los Mochis,Ahome,Sinaloa
+1072,1,27,38,UMF 38 La Concordia,08:00,20:00,Calle Zaragoza,S/N,Concordia,82600,Heroica Ciudad Concordia,Concordia,Sinaloa
+1073,1,27,39,UMF 39 Chávez Talaman,08:00,20:00,Avenida Poniente 13,S/N,Chávez Talamantes,81322,Guillermo Chavez Talamantes,Ahome,Sinaloa
+1074,1,27,40,UMF 40 Jahuara,08:00,20:00,Privada Norte,S/N,Jahuara,81870,Adolfo Lopez Mateos (Jahuara Segundo),El Fuerte,Sinaloa
+1075,1,27,41,UMF 41 Bamoa,08:00,20:00,Carretera Estación Bamoa,S/N,Bamoa,81141,Bamoa,Guasave,Sinaloa
+1076,1,27,43,UMF 43 San Blas,08:00,20:00,Calle Durango,S/N,San Blas,81800,San Blas,El Fuerte,Sinaloa
+1077,1,27,45,UMF 45 Mazatlan,08:00,20:00,Avenida del Mar,500,Malecón,82000,Mazatlan,Mazatlan,Sinaloa
+1078,1,27,46,UMF 46 Culiacán,08:00,20:00,Calle Constituyentes,S/N,Cañadas,80178,Culiacan Rosales,Culiacan,Sinaloa
+1079,1,27,5,UMF 5 Topolobampo,08:00,20:00,Avenida Benito Juárez,S/N,Topolobampo,81370,Topolobampo,Ahome,Sinaloa
+1080,1,27,50,UMF 50 Cosala,08:00,20:00,Calle Casa Escuela,S/N,Cósala,80700,Cosala,Cosala,Sinaloa
+1081,1,27,51,UMF 51 La Angostura,08:00,20:00,Calle Francisco I Madero,94,Angostura,81600,Angostura,Angostura,Sinaloa
+1082,1,27,52,UMF 52 Culiacán,08:00,20:00,Calzada Heróico Colegio Militar,2806,Emiliano Zapata,80260,Culiacan Rosales,Culiacan,Sinaloa
+1083,1,27,53,UMF 53 Inf. Barran,08:00,20:00,Avenida de los Empaques,S/N,Barrancos,80176,Culiacan Rosales,Culiacan,Sinaloa
+1084,1,27,54,UMF 54 Mocorito,08:00,20:00,Carretera Mocorito,S/N,Mocorito,80800,Mocorito,Mocorito,Sinaloa
+1085,1,27,56,UMF 56 Prados,08:00,20:00,Avenida Prados del Sol,S/N,Prados del Sol,82124,Mazatlan,Mazatlan,Sinaloa
+1086,2,27,11,UMFH 11 Villa Juárez,08:00,20:00,Carretera la 20,S/N,Villa Juárez,80379,Licenciado Benito Juarez (Campo Gobierno),Navolato,Sinaloa
+1087,2,27,13,UMFH 13 San Miguel,08:00,20:00,Calle 5 de Mayo,S/N,San Miguel Zapotitlán,81340,San Miguel Zapotitlan,Ahome,Sinaloa
+1088,2,27,15,UMFH 15 Juan José Ríos,08:00,20:00,Avenida Batequis,S/N,Juan José Ríos,81111,Juan Jose Rios,Juan Jose Rios,Sinaloa
+1089,2,27,18,UMFH 18 El Colorado,08:00,20:00,Avenida Independencia,S/N,El Colorado,81351,El Colorado,Ahome,Sinaloa
+1090,2,27,22,UMFH 22 El Dorado,08:00,20:00,Calle Ignacio Allende,S/N,El Dorado,80450,Eldorado,Eldorado,Sinaloa
+1091,2,27,23,UMFH 23 La Reforma,08:00,20:00,Calle Ramón F Iturbe,S/N,La Reforma,81680,La Reforma,Angostura,Sinaloa
+1092,2,27,29,UMFH 29 Escuinapa,08:00,20:00,Carretera Internacional,S/N,Escuinapa,82400,Escuinapa de Hidalgo,Escuinapa,Sinaloa
+1093,2,27,31,UMFH 31 El Rosario,08:00,20:00,Calle 23 de Noviembre,4,El Rosario,82800,El Rosario,Rosario,Sinaloa
+1094,2,27,33,UMFH 33 El Carrizo,08:00,20:00,Calle Norte 5,S/N,El Carrizo,82747,Gustavo Diaz Ordaz (El Carrizo),Ahome,Sinaloa
+1095,2,27,6,UMFH 6 Ahome,08:00,20:00,Calle Consitucióon,S/N,Ahome,81300,Ahome,Ahome,Sinaloa
+1096,2,27,7,UMFH 7 Higuera,08:00,20:00,Calle Ignacio Zaragoza,S/N,Higueras de Zaragoza,81330,Higuera de Zaragoza,Ahome,Sinaloa
+1097,2,27,8,UMFH 8 Mochicahui,08:00,20:00,Avenida Hidalgo,S/N,Mochicahui,81890,Mochicahui,El Fuerte,Sinaloa
+1098,2,27,9,UMFH 9 Ruíz Cortínez,08:00,20:00,Calle Diego de Uralde,412,Ruiz Cortínez,81121,Adolfo Ruiz Cortines,Guasave,Sinaloa
+1099,3,27,55,Umf-umaa 55 Culiacán,08:00,20:00,Boulevard la Navidad,S/N,Terranova,80143,Culiacan Rosales,Culiacan,Sinaloa
+1100,12,27,30,HGSMF 30 Guamuchil,00:00,23:59,Boulevard Antonio Rosales,S/N,Guamúchil,81460,Guamuchil,Salvador Alvarado,Sinaloa
+1101,12,27,4,HGSMF 4 Navolato,00:00,23:59,Calzada Almada,S/N,Navolato,80370,Navolato,Navolato,Sinaloa
+1102,13,27,49,HGZ 49 Los Mochis,00:00,23:59,Boulevard Lopez Mateos,S/N,Las Fuentes,81256,Los Mochis,Ahome,Sinaloa
+1103,14,27,28,HGZMF 28 Costa Rica,00:00,23:59,Calle Onceava,S/N,Costa Rica,80430,Costa Rica,Culiacan,Sinaloa
+1104,14,27,3,HGZMF 3 Mazatlán,00:00,23:59,Avenida Ejército Mexicano,S/N,Adolfo López Mateos,82149,Mazatlan,Mazatlan,Sinaloa
+1105,14,27,32,HGZMF 32 Guasave,00:00,23:59,Boulevard 16 de Septiembre,S/N,Guasave,81000,Guasave,Guasave,Sinaloa
+1106,15,27,1,HGR 1 Culiacán,00:00,23:59,Boulevard Francisco Zarzo,S/N,Miguel Alemán,80200,Culiacan Rosales,Culiacan,Sinaloa
+1107,19,27,2,HGP 2 Los Mochis,00:00,23:59,Boulevard Marcial Ordoñez,S/N,Bienestar,81200,Los Mochis,Ahome,Sinaloa
+1108,1,28,1,UMF 1 Obregón,08:00,20:00,Prolongación Vicente Guerrero,S/N,Multifamiliares IMSS,85120,Ciudad Obregon,Cajeme,Sonora
+1109,1,28,13,UMF 13 Palma,08:00,20:00,Carretera Estacion Ortiz,S/N,Las Palmas,85506,La Palma,Empalme,Sonora
+1110,1,28,14,UMF 14 Bacobampo,08:00,20:00,Calle Lázaro Cárdenas,S/N,Bacobampo,85287,Bacobampo,Etchojoa,Sonora
+1111,1,28,15,UMF 15 Etchojoa,08:00,20:00,Avenida Hidalgo,S/N,El Panteón,85280,Etchojoa,Etchojoa,Sonora
+1112,1,28,16,UMF 16 San Pedro,08:00,20:00,Calle Celaya,S/N,San Pedro Viejo,85285,San Pedro Viejo,Etchojoa,Sonora
+1113,1,28,17,UMF 17 Villa Juárez,08:00,20:00,Calle Plutarco Elias Calles,S/N,Villa Juárez,85290,Etchojoa,Etchojoa,Sonora
+1114,1,28,18,UMF 18 C. Militar,08:00,20:00,Calle 600,S/N,Zona Naval Militar,85488,Heroica Guaymas,Guaymas,Sonora
+1115,1,28,19,UMF 19 Agua Prieta,08:00,20:00,Avenida 27,1100,Pueblo Nuevo,84269,Agua Prieta,Agua Prieta,Sonora
+1116,1,28,2,UMF 2 Hermosillo,08:00,20:00,Calle Alberto Gutiérrez,S/N,Balderrama,83180,Hermosillo,Hermosillo,Sonora
+1117,1,28,20,UMF 20 Jupare,08:00,20:00,Calzada Zapata,S/N,Jupare,85245,Jupare,Huatabampo,Sonora
+1118,1,28,21,UMF 21 Magdalena,08:00,20:00,Privada el Rodeo,S/N,El Mirasol,84160,Magdalena de Kino,Magdalena,Sonora
+1119,1,28,22,UMF 22 Pitiquito,08:00,20:00,Calle Zaragoza e Hidalgo,33,Pitiquito,83960,Pitiquito,Pitiquito,Sonora
+1120,1,28,24,UMF 24 Santa Ana,08:00,20:00,Calle Reforma,302,Santa Ana Centro,84600,Santa Ana,Santa Ana,Sonora
+1121,1,28,25,UMF 25 Ures,08:00,20:00,Calle Enrique Quijada,S/N,Ures,84900,Heroica Ciudad de Ures,Ures,Sonora
+1122,1,28,26,UMF 26 Yavaros,08:00,20:00,Calle Principal del Puerto,S/N,Yavaritos,85251,Yavaros (Isla las Viejas),Huatabampo,Sonora
+1123,1,28,27,UMF 27 Potam,08:00,20:00,Calle sin Nombre,S/N,Potam,85513,Potam,Guaymas,Sonora
+1124,1,28,28,UMF 28 Bacum,08:00,20:00,Calle Jesús García,S/N,Bacum,85260,Bacum,Bacum,Sonora
+1125,1,28,29,UMF 29 E. Fco. J. Mina,08:00,20:00,Calle Felipe Rochín,S/N,Francisco Javier Mina,85270,Francisco Javier Mina (Campo 60),Bacum,Sonora
+1126,1,28,30,UMF 30 José Bacum,08:00,20:00,Calle Francisco I. Madero e Ignacio Allende,S/N,San José de Bacum Centro,85265,San Jose de Bacum,Bacum,Sonora
+1127,1,28,31,UMF 31 1o. de Mayo,08:00,20:00,Calle Pipila,S/N,Primero de Mayo (Campo 77),85275,Primero de Mayo (Campo 77),Bacum,Sonora
+1128,1,28,32,UMF 32 El Coyote,08:00,20:00,Carretera Desemboque,S/N,El Coyote,83717,El Coyote,Caborca,Sonora
+1129,1,28,33,UMF 33 Cocorit,08:00,20:00,Calle 16 de Septiembre,S/N,Cocorit,85219,Cocorit,Cajeme,Sonora
+1130,1,28,34,UMF 34 Cuauhtémoc,08:00,20:00,Calle Maximiliano R. López,S/N,Cuauhtémoc Cárdenas,85195,Cuauhtemoc (Campo Cinco),Cajeme,Sonora
+1131,1,28,35,UMF 35 Pueblo Yaqui,08:00,20:00,Calle Graciano Sánchez,S/N,Pueblo Yaqui,85200,Pueblo Yaqui,Cajeme,Sonora
+1132,1,28,36,UMF 36 Quetchehueca,08:00,20:00,Calle General Lázaro Cárdenas,S/N,Campo Cinco (Bloque 501),85203,Quetchehueca,Cajeme,Sonora
+1133,1,28,37,UMF 37 Hermosillo,08:00,20:00,Calle Pedro Moreno,14,Centenario,83260,Hermosillo,Hermosillo,Sonora
+1134,1,28,38,UMF 38 Altar,08:00,20:00,Carretera Internacional México-tijuana,S/N,Altar Centro,83750,Altar,Altar,Sonora
+1135,1,2,38,UMF 38 S. Luis Rio Colorado,08:00,20:00,Avenida Tuxpan,S/N,Solidaridad,83496,San Luis Rio Colorado,San Luis Rio Colorado,Sonora
+1136,1,28,39,UMF 39 Atotonilco,08:00,20:00,Boulevard Principal,S/N,Atotonilco,85277,Atotonilco,Bacum,Sonora
+1137,1,28,4,UMF 4 Guaymas,08:00,20:00,Boulevard Benito Juárez,S/N,Las Villas,85440,Heroica Guaymas,Guaymas,Sonora
+1138,1,28,40,UMF 40 F. Sarabia,08:00,20:00,Calle Francisco Sarabia,S/N,Francisco Sarabia,85256,Francisco Sarabia,Huatabampo,Sonora
+1139,1,28,41,UMF 41 P. Colorado,08:00,20:00,Calle Principal,S/N,Paredón Colorado,85298,Paredon Colorado (Paredon Viejo),Benito Juarez,Sonora
+1140,1,28,42,UMF 42 Alamos,08:00,20:00,Calle Rosales,79,Alamos Centro,85760,Alamos,Alamos,Sonora
+1141,1,28,43,UMF 43 Rosario,08:00,20:00,Calle Rosal,S/N,Rosario Tezopaco,85700,Rosario,Rosario,Sonora
+1142,1,28,44,UMF 44 Naco,08:00,20:00,Calle Constitución,S/N,Naco Centro,84180,Naco,Naco,Sonora
+1143,1,28,45,UMF 45 Bahía Lobos,08:00,20:00,Calle Principal,S/N,Bahía de Lobos,85519,Bahia de Lobos,San Ignacio Rio Muerto,Sonora
+1144,1,28,46,UMF 46 Sahuaripa,08:00,20:00,Calle Juárez,S/N,Centro,85600,Sahuaripa,Sahuaripa,Sonora
+1145,1,28,47,UMF 47 Aconchi,08:00,20:00,Calle Hector Manuel Bartolini,125,Aconchi,84920,Aconchi,Aconchi,Sonora
+1146,1,28,48,UMF 48 Moctezuma,08:00,20:00,Calle Pesqueira,113,Moctezuma,84560,Moctezuma,Moctezuma,Sonora
+1147,1,28,49,UMF 49 Cumpas,08:00,20:00,Calle 6 Av Obregón,S/N,Cumpas,84500,Cumpas,Cumpas,Sonora
+1148,1,28,50,UMF 50 Esqueda,08:00,20:00,Calle 1RA,S/N,Esqueda Centro,84330,Fronteras,Fronteras,Sonora
+1149,1,28,52,UMF 52 Sonoita,08:00,20:00,Calzada Pápagos,S/N,Sonoyta Centro,83570,Sonoyta,General Plutarco Elias Calles,Sonora
+1150,1,28,53,UMF 53 Marte R. Gómez,08:00,20:00,Calle Chapingo y Francisco I. Madero,S/N,Marte R Gómez,85204,Marte R. Gomez (Tobarito),Cajeme,Sonora
+1151,1,28,55,UMF 55 Cananea,08:00,20:00,Calle Campos Mineros,23,Cananea Centro,84620,Heroica Ciudad de Cananea,Cananea,Sonora
+1152,1,28,56,UMF 56 E. Ortíz,08:00,20:00,Calle Estación Ortiz,S/N,Ortíz,85500,Heroica Guaymas,Guaymas,Sonora
+1153,1,28,57,UMF 57 Navojoa,08:00,20:00,Calle Pesqueira Prolongación Sur y Sor Juana Ines de la Cruz,S/N,Juárez,85870,Navojoa,Navojoa,Sonora
+1154,1,28,59,UMF 59 Navojoa,08:00,20:00,Boulevard Dr. Julio Martínez Bracamontes y Palo Fierro,S/N,Mocuzari,85850,Navojoa,Navojoa,Sonora
+1155,1,28,60,UMF 60 Navojoa,08:00,20:00,Calle Agustin Melgar,S/N,Sonora,85890,Navojoa,Navojoa,Sonora
+1156,1,28,61,UMF 61 Navojoa,08:00,20:00,Calle Morelos,S/N,Constitución,85820,Navojoa,Navojoa,Sonora
+1157,1,28,62,UMF 62 Navojoa,08:00,20:00,Calle Chihuahua,S/N,Beltrones,85860,Navojoa,Navojoa,Sonora
+1158,1,28,63,UMF 63 Hermosillo,08:00,20:00,Calle Ley Federal del Trabajo,S/N,Apolo,83100,Hermosillo,Hermosillo,Sonora
+1159,1,28,64,UMF 64 Nogales,08:00,20:00,Calle Eclipse,12,San Carlos I Etapa,84900,Heroica Nogales,Nogales,Sonora
+1160,1,28,65,UMF 65 Hermosillo,08:00,20:00,Calle Perimetral Nortre,1101,Álvaro Obregón,83170,Hermosillo,Hermosillo,Sonora
+1161,1,28,66,UMF 66 Cd Obregón,00:00,23:59,Boulevard Manuel de Jesús Clouthier del Rincón,1501,Fracc. Misión del Sol II,85097,Ciudad Obregon,Cajeme,Sonora
+1162,1,28,67,UMF 67 Obregón,08:00,20:00,Calle Tabasco,885,Ciudad Obregón Centro (Fundo Legal),85000,Ciudad Obregon,Cajeme,Sonora
+1163,1,28,8,UMF 8 Caborca,08:00,20:00,Calle Alvaro Obregón y,185 este,Caborca Centro,83600,Heroica Caborca,Caborca,Sonora
+1164,1,28,9,UMF 9 Puerto Peñasco,08:00,20:00,Calle 38A Esq las Conchas,S/N,Brisas del Golfo,83550,Puerto Peñasco,Puerto Peñasco,Sonora
+1165,1,28,5,Unidad de Medicina Familiar (UMF) 5,06:45,23:00,Avenida Alvaro Obregon,756,Nogales Centro,84000,Heroica Nogales,Nogales,Sonora
+1166,2,28,10,UMFH 10 Benjamín Hill,08:00,20:00,Calle San Fernando,S/N,Benjamin Hill,83900,Benjamin Hill,Benjamin Hill,Sonora
+1167,2,28,11,UMFH 11 Vicam,08:00,20:00,Calle Benito Juárez,22,Vicam,85510,Vicam (Switch),Guaymas,Sonora
+1168,2,28,51,UMFH 51 C. Libertad,08:00,20:00,Carretera Norte Final,36,Puerto Libertad,83970,Puerto Libertad,Pitiquito,Sonora
+1169,2,2,9,UMFH 9 Luis B. Sánchez,08:00,20:00,Avenida Benito Juárez García,S/N,Luis B. Sánchez,83500,Ingeniero Luis B. Sanchez,San Luis Rio Colorado,Sonora
+1170,3,28,68,Umf-umaa 68 Hermosillo,08:00,20:00,Boulevard Músaro,S/N,Renacimiento,83296,Hermosillo,Hermosillo,Sonora
+1171,11,2,12,HGS 12 S. Luis Rio Colorado,00:00,23:59,Avenida Chihuahua,S/N,Ruiz Cortines,83439,San Luis Rio Colorado,San Luis Rio Colorado,Sonora
+1172,11,28,9,HGS 9 Puerto Peñasco,00:00,23:59,Calle Juan de la Barrera,179,Puerto Peñasco Centro,83550,Puerto Peñasco,Puerto Peñasco,Sonora
+1173,12,28,12,HGSMF 12 Aguaprieta,00:00,23:59,Avenida 13,S/N,Centro,84200,Agua Prieta,Agua Prieta,Sonora
+1174,12,28,23,HGSMF 23 Nacozari,00:00,23:59,Calle del Seguro Social,S/N,Nacozari de García Centro,84340,Nacozari de Garcia,Nacozari de Garcia,Sonora
+1175,12,28,54,HGSMF 54 Empalme,00:00,23:59,Calle Ferrocarril,S/N,Moderna,85330,Empalme,Empalme,Sonora
+1176,12,28,6,HGSMF 6 Valle Hermosillo,00:00,23:59,Carretera Bahia Kino Km. 62,S/N,Bahía de Kino Centro,83340,Hermosillo,Hermosillo,Sonora
+1177,12,28,7,HGSMF 7 Huatabampo,00:00,23:59,Calle Benito Juárez García,S/N,Huatabampo Centro,85900,Huatabampo,Huatabampo,Sonora
+1178,13,28,14,HGZ 14 Hermosillo C/U Quemados,00:00,23:59,Calle Alberto Gutiérrez,S/N,Los Mirasoles,83170,Hermosillo,Hermosillo,Sonora
+1179,13,28,2,HGZ 2 Hermosillo,00:00,23:59,Calle Juárez,S/N,Modelo Norte,83190,Hermosillo,Hermosillo,Sonora
+1180,13,28,3,HGZ 3 Navojoa,00:00,23:59,Calle Pesqueira,S/N,Juárez,85870,Navojoa,Navojoa,Sonora
+1181,13,28,4,HGZ 4 Guaymas,00:00,23:59,Calle 10,S/N,Guaymas Centro,85400,Heroica Guaymas,Guaymas,Sonora
+1182,13,28,5,HGZ 5 Nogales,00:00,23:59,Avenida Universidad Tecnológica Poligono 1,110,Siglo XXI,84094,Los Nogales,Nogales,Sonora
+1183,13,28,8,HGZ 8 Caborca,00:00,23:59,Calle Alvaro Obregón,185,Caborca Centro,83600,Heroica Caborca,Caborca,Sonora
+1184,13,28,15,Hospital General de Zona N. 15,00:00,23:59,Boulevard Luis Encinas Johnson,185,San Benito,83190,Hermosillo,Hermosillo,Sonora
+1185,13,28,16,Hospital General de Zona No. 16,00:00,23:59,Calle Ricardo Flores Magon,201,Tierra Blanca,85820,Navojoa,Navojoa,Sonora
+1186,15,28,1,HGR 1 Cd. Obregón,00:00,23:59,Prolongación Vicente Guerrero,S/N,Multifamiliares IMSS,85120,Ciudad Obregon,Cajeme,Sonora
+1187,19,28,,HGP Hermosillo,00:00,23:59,Avenida Isidro Olvera,S/N,Morelos,83285,Hermosillo,Hermosillo,Sonora
+1188,23,28,,Centro de Atencion Inmediata de Casos Especiales,07:00,20:00,Boulevard Jose Maria Morelos,118,Constitucion,83150,Hermosillo,Hermosillo,Sonora
+1189,25,58,2,HES 2 CMN Noroeste Obregón,00:00,23:59,Calle del Seguro,S/N,Multifamiliares IMSS,85120,Ciudad Obregon,Cajeme,Sonora
+1190,1,29,10,UMF 10 Vicente Guerrero,08:00,20:00,Calle Cuatro y Cinco,S/N,Vicente Guerrero,86495,Poblado C-29 General Vicente Guerrero,Cardenas,Tabasco
+1191,1,29,11,UMF 11 Comalcalco,08:00,20:00,Carretera Puerto Ceiba,388,Comalcalcoparaíso,86300,Comalcalco,Comalcalco,Tabasco
+1192,1,29,12,UMF 12 Pedro Colorado,08:00,20:00,Calle Cuatro y Cinco,S/N,Pedro C. Colorado,86403,C-26 (General Pedro C. Colorado),Huimanguillo,Tabasco
+1193,1,29,13,UMF 13 Francisco Villa,08:00,20:00,Calle Cuatro y Cinco,S/N,Francisco Villa,86400,C-32 (Licenciado Francisco Trujillo Gurria),Huimanguillo,Tabasco
+1194,1,29,14,UMF 14 20 de Noviembre,08:00,20:00,Calle 4,S/N,20 de Noviembre,86499,Poblado C-33 20 de Noviembre,Cardenas,Tabasco
+1195,1,29,15,UMF 15 Cd. PEMEX,08:00,20:00,Calle Lázaro Cárdenas,119,Centro,86720,PEMEX (Ciudad PEMEX),Macuspana,Tabasco
+1196,1,29,18,UMF 18 Teapa,08:00,20:00,Boulevard Francisco Trujillo García,S/N,Teapa Centro,86800,Teapa,Teapa,Tabasco
+1197,1,29,20,UMF 20 Frontera,08:00,20:00,Calle José María Pino Suárez,S/N,Centro,86750,Frontera,Centla,Tabasco
+1198,1,29,21,UMF 21 Paraíso,08:00,20:00,Carretera Estatal,Km 1,Comalcalcoparaíso,86600,Paraiso,Paraiso,Tabasco
+1199,1,29,22,UMF 22 Cunduacan,08:00,20:00,Calle Manuel Sánchez Mármol,45,Centro,86690,Cunduacan,Cunduacan,Tabasco
+1200,1,29,23,UMF 23 Huimanguillo,08:00,20:00,Prolongación Miguel Hidalgo,S/N,Centro,86400,Huimanguillo,Huimanguillo,Tabasco
+1201,1,29,25,UMF 25 Sánchez Magallanes,08:00,20:00,Calle Benito Juárez García,249,Centro,86460,Coronel Andres Sanchez Magallanes,Cardenas,Tabasco
+1202,1,29,26,UMF 26 Jalpa Méndez,08:00,20:00,Calle Constitución,84,Centro,86200,Jalpa de Mendez,Jalpa de Mendez,Tabasco
+1203,1,29,27,UMF 27 Macuspana,08:00,20:00,Boulevard José Narciso Rovirosa,S/N,Centro,86706,Macuspana,Macuspana,Tabasco
+1204,1,29,3,UMF 3 Tacotalpa,08:00,20:00,Calle Sebastían Lerdo de Tejada,S/N,Centro,86870,Tacotalpa,Tacotalpa,Tabasco
+1205,1,29,30,UMF 30 Jonuta,08:00,20:00,Calle Agrarista,S/N,Centro,86780,Jonuta,Jonuta,Tabasco
+1206,1,29,32,UMF 32 La Venta,08:00,20:00,Calle Vicente Guerrero,S/N,Rovirosa,86410,La Venta,Huimanguillo,Tabasco
+1207,1,29,33,UMF 33 Emiliano Zapata,08:00,20:00,Prolongación Ganadero,S/N,Tierra y Libertad,86992,Emiliano Zapata,Emiliano Zapata,Tabasco
+1208,1,29,36,UMF 36 Balancan,08:00,20:00,Avenida Anillo Periférico,S/N,Las Flores,86930,Balancan,Balancan,Tabasco
+1209,1,29,38,UMF 38 Villahermosa,08:00,20:00,Calle Paraíso,S/N,Electricistas,86030,Villahermosa,Centro,Tabasco
+1210,1,29,39,UMF 39 Villahermosa,08:00,20:00,Prolongación Ignacio Zaragoza,102,Nueva Villahermosa,86070,Villahermosa,Centro,Tabasco
+1211,1,29,41,UMF 41 Benito Juárez,08:00,20:00,Calle sin Nombre,S/N,Benito Juárez,86475,Poblado C-21 Licenciado Benito Juarez Garcia,Cardenas,Tabasco
+1212,1,29,43,UMF 43 Villahermosa,08:00,20:00,Avenida General A. Cesar Sandino,102,Primero de Mayo,86190,Villahermosa,Centro,Tabasco
+1213,1,29,44,UMF 44 Villahermosa,08:00,20:00,Avenida 16 de Septiembre,S/N,Primero de Mayo,86190,Villahermosa,Centro,Tabasco
+1214,1,29,45,UMF 45 Cárdenas,08:00,20:00,Calle Leandro Adriano,201,Centro,86500,Cardenas,Cardenas,Tabasco
+1215,1,29,47,UMF 47 Villahermosa,08:00,20:00,Periférico Arco Poniente,S/N,Casa Blanca,86060,Villahermosa,Centro,Tabasco
+1216,1,29,48,UMF 48 Pomoca,00:00,23:59,Paseo del Jaguar,S/N,Pomoca,86247,Pomoca,Nacajuca,Tabasco
+1217,1,29,5,UMF 5 I. Sta.rosalía,08:00,20:00,Carretera Estatal,S/N,Santa Rosalía,86470,Santa Rosalia (Miguel Hidalgo 2da. Seccion),Cardenas,Tabasco
+1218,1,29,7,UMF 7 Plutarco Elías,08:00,20:00,Calle Cuatro y Cinco,S/N,Plutarco Elías Calles,86478,Arroyo Hondo Abejonal,Cardenas,Tabasco
+1219,1,29,8,UMF 8 Emiliano Zapata,08:00,20:00,Calle Cuatro y Cinco,S/N,Emiliano Zapata,86479,Poblado C-16 General Emiliano Zapata,Cardenas,Tabasco
+1220,1,29,9,UMF 9 Benito Juárez,08:00,20:00,Calle Cuatro y Cinco,S/N,Benito Juárez García,86491,Benito Juarez (Campo Magallanes),Cardenas,Tabasco
+1221,12,29,4,HGSMF 4 Tenosique,00:00,23:59,Calle Veinte,S/N,Centro,86900,Tenosique de Pino Suarez,Tenosique,Tabasco
+1222,13,29,2,HGZ 2 Cárdenas,00:00,23:59,Avenida Francisco Trujillo García,S/N,Pueblo Nuevo,86500,Cardenas,Cardenas,Tabasco
+1223,13,29,2A,HGZ 2A,00:00,23:59,Calle Francisco Trujillo Gurria,S/N,Pueblo Nuevo,86560,Cardenas,Cardenas,Tabasco
+1224,13,29,46,HGZ 46 Villahermosa,00:00,23:59,Avenida Universidad,S/N,Casa Blanca,86060,Villahermosa,Centro,Tabasco
+1225,1,30,10,UMF 10 Altamira,08:00,20:00,Calle Hidalgo e Iturbide,S/N,Altamira Centro,89600,Altamira,Altamira,Tamaulipas
+1226,1,30,12,UMF 12 E. Ramírez,08:00,20:00,Avenida Francisco Javier Mina,444,Ramírez Estación,87552,Ramirez,Matamoros,Tamaulipas
+1227,1,30,14,UMF 14 Nva. Apoloria,08:00,20:00,Calle Tamaulipas,S/N,Nueva Apolonia,89955,Nueva Apolonia,El Mante,Tamaulipas
+1228,1,30,16,UMF 16 Altamira,08:00,20:00,Calle Dos y Diecisiete,S/N,Monte Alto Sipobladur,89606,Altamira,Altamira,Tamaulipas
+1229,1,30,17,UMF 17 Río Bravo,08:00,20:00,Avenida Ave. Libertad,S/N,Rio Bravo 2,88910,Ciudad Rio Bravo,Rio Bravo,Tamaulipas
+1230,1,30,18,UMF 18 Valle Hermoso,08:00,20:00,Calle Juárez,100,Valle Hermoso Centro,87500,Valle Hermoso,Valle Hermoso,Tamaulipas
+1231,1,30,19,UMF 19 C. Miguel Aleman,08:00,20:00,Calle Octava,S/N,Ciudad Miguel Alemán Centro,88300,Ciudad Miguel Aleman,Miguel Aleman,Tamaulipas
+1232,1,30,2,UMF 2 Ciudad Limón,08:00,20:00,Carretera Mexicolaredo Km 10+300 Tramo Cd. Valles Victoria,573,El Limón (Poblado),89910,El Limon,El Mante,Tamaulipas
+1233,1,30,20,UMF 20 Ciudad Camargo,08:00,20:00,Calle Libertad,S/N,Ciudad Camargo Centro,88400,Ciudad Camargo,Camargo,Tamaulipas
+1234,1,30,21,UMF 21 Nueva Cd. Guerrero,08:00,20:00,Calle Hidalgo,1103,Nueva Ciudad Guerrero Centro,88370,Nueva Ciudad Guerrero,Guerrero,Tamaulipas
+1235,1,30,22,UMF 22 Ciudad Mier,08:00,20:00,Calle Marroquin,402,La Paleta,88400,Mier,Mier,Tamaulipas
+1236,1,30,23,UMF 23 Ciudad Gustavo Díaz Ordaz,08:00,20:00,Avenida Adolfo Lopez Mateos,202,Ciudad Gustavo Díaz Ordaz Centro,88400,Ciudad Gustavo Diaz Ordaz,Gustavo Diaz Ordaz,Tamaulipas
+1237,1,30,24,UMF 24 Mante,08:00,20:00,Calle Guayalejo,S/N,Ciudad Mante Centro,89800,Ciudad Mante,El Mante,Tamaulipas
+1238,1,30,25,UMF 25 E. González,08:00,20:00,Blvd. Adolfo Lopez Mateos,304,Villa González Centro,89710,Gonzalez,Gonzalez,Tamaulipas
+1239,1,30,26,UMF 26 Loma Alta,08:00,20:00,Carretera Mexicolaredo Km 731,S/N,Loma Alta de Gómez Farías,89790,Loma Alta (Loma Alta de Gomez Farias),Gomez Farias,Tamaulipas
+1240,1,30,27,UMF 27 Ocampo,08:00,20:00,Prolongación Pedro José Mendez,602,Ciudad Ocampo,87980,Ocampo,Ocampo,Tamaulipas
+1241,1,30,28,UMF 28 Villa Llera,08:00,20:00,Calle Juárez,S/N,Llera de Canales,87200,Llera de Canales,Llera,Tamaulipas
+1242,1,30,29,UMF 29 E. Manuel,08:00,20:00,Carretera Manuel Aldama Km 1,S/N,Manuel Estación Centro,89730,Gonzalez,Gonzalez,Tamaulipas
+1243,1,30,30,UMF 30 Villa Aldama,08:00,20:00,Calle Independencia,313,Aldama,89670,Aldama,Aldama,Tamaulipas
+1244,1,30,31,UMF 31 Guemez,08:00,20:00,Calle 7 Juárez,S/N,Villa de Guemez,87230,Güemez,Güemez,Tamaulipas
+1245,1,30,33,UMF 33 Ciudad Reynosa,08:00,20:00,Calle Jose Zertuche Ibarra,100,Del Valle,88620,Reynosa,Reynosa,Tamaulipas
+1246,1,30,34,UMF 34 Antiguo Morelos,08:00,20:00,Calle Vicente Guerrero,S/N,Antiguo Morelos,89960,Antiguo Morelos,Antiguo Morelos,Tamaulipas
+1247,1,30,35,UMF 35 Nuevo Morelos,08:00,20:00,Calle Magnate,50,Nuevo Morelos,89970,Nuevo Morelos,Nuevo Morelos,Tamaulipas
+1248,1,30,36,UMF 36 Matamoros,08:00,20:00,Calle Francisco Trejo,1229,Guillermo Guajardo,87447,Heroica Matamoros,Matamoros,Tamaulipas
+1249,1,30,38,UMF 38 Tampico,08:00,20:00,Calle Argentina y Canada,107,Lomas INFONAVIT Arenal,89368,Tampico,Tampico,Tamaulipas
+1250,1,30,4,UMF 4 I. Guayalejo,08:00,20:00,Carretera Xicotencatl Km 8,S/N,Xicoténcatl,89750,Xicotencatl,Xicotencatl,Tamaulipas
+1251,1,30,40,UMF 40 Jarachina,08:00,20:00,Avenida las Lomas,S/N,Lomas del Real de Jarachinas Norte,88730,Reynosa,Reynosa,Tamaulipas
+1252,1,30,41,UMF 41 Balcones de Alcalá,08:00,20:00,Calle Rio de la Silla,S/N,Balcones de Alcalá,88799,Reynosa,Reynosa,Tamaulipas
+1253,1,30,5,UMF 5 Xicotencatl,08:00,20:00,Calle Mariano Escobedo,310,Xicoténcatl Centro,89755,Xicotencatl,Xicotencatl,Tamaulipas
+1254,1,30,66,UMF 66 San Fernando,08:00,20:00,Calle Porfirio Díaz,12,San Fernando Centro,87600,San Fernando,San Fernando,Tamaulipas
+1255,1,30,67,UMF 67 Ciudad Victoria C/Rehab,08:00,20:00,Avenida Michoacán,S/N,San Luisito,87049,Ciudad Victoria,Victoria,Tamaulipas
+1256,1,30,68,UMF 68 Jiménez,08:00,20:00,Calle Pedro José Mendez,109,Santander Jiménez,87700,Santander Jimenez,Jimenez,Tamaulipas
+1257,1,30,69,UMF 69 Abasolo,08:00,20:00,Calle Pedro José Mendez,S/N,Abasolo,87760,Abasolo,Abasolo,Tamaulipas
+1258,1,30,70,UMF 70 Soto la Marina,08:00,20:00,Calle Francisco I. Madero,S/N,Soto la Marina Centro,87670,Soto la Marina,Soto la Marina,Tamaulipas
+1259,1,30,72,UMF 72 Hidalgo,08:00,20:00,Calle Mina,S/N,Hidalgo,87800,Hidalgo,Hidalgo,Tamaulipas
+1260,1,30,73,UMF 73 Villagran Hidalgo,08:00,20:00,Calle Álvaro Obregón,S/N,Villagrán,87880,Villagran,Villagran,Tamaulipas
+1261,1,30,77,UMF 77 Ciudad Madero,08:00,20:00,Blvd Adolfo Lopez Mateos,S/N,Esfuerzo Nacional,89470,Ciudad Madero,Ciudad Madero,Tamaulipas
+1262,1,30,78,UMF 78 Nuevo Laredo,08:00,20:00,Calle Aquiles Serdan,S/N,Ojo Caliente,88040,Nuevo Laredo,Nuevo Laredo,Tamaulipas
+1263,1,30,79,UMF 79 Matamoros,08:00,20:00,Calle Juárez y Ocampo,800,Matamoros Centro,87300,Heroica Matamoros,Matamoros,Tamaulipas
+1264,1,30,8,UMF 8 E. Cuauhtémoc,08:00,20:00,Carretera Tampico Mante Km 52.5,S/N,Villa Cuauhtémoc,89610,Cuauhtemoc,Altamira,Tamaulipas
+1265,3,30,39,Umf-umaa 39 y Rehab,08:00,20:00,Avenida 12 de Marzo,800,Hacienda del Puente,87344,Heroica Matamoros,Matamoros,Tamaulipas
+1266,3,30,76,Umf-umaa 76 Nuevo Laredo,08:00,20:00,Calle Lauro Villar,2531,La Fe,88187,Nuevo Laredo,Nuevo Laredo,Tamaulipas
+1267,10,30,,"Centro de Atencion para Repatriados (CAPRE) ""Estadio Municipal Pedro Salazar""",08:00,20:00,Avenida del Maestro,S/N,Praxedis Balboa,87430,Heroica Matamoros,Matamoros,Tamaulipas
+1268,11,30,17,HGS 17 Miguel Alemán,00:00,23:59,Calle DIF con Juan Escutia y Niños Heroes,255,Niños Héroes,88302,Ciudad Miguel Aleman,Miguel Aleman,Tamaulipas
+1269,13,30,11,HGZ 11 Nuevo Laredo,00:00,23:59,Calle Victoria,S/N,Nuevo Laredo Centro,88000,Nuevo Laredo,Nuevo Laredo,Tamaulipas
+1270,13,30,13,HGZ 13 Matamoros,00:00,23:59,Calle Sexta Entre Mina y Ocampo,800,Matamoros Centro,87300,Heroica Matamoros,Matamoros,Tamaulipas
+1271,13,30,3,HGZ 3 Mante,00:00,23:59,Blvd. Luis Echeverria,300,Ciudad Mante Centro,89800,Ciudad Mante,El Mante,Tamaulipas
+1272,13,30,15,Hgz-umaa 15 Ciudad Reynosa,00:00,23:59,Boulevard Hidalgo,2000,Del Valle,88620,Reynosa,Reynosa,Tamaulipas
+1273,14,30,1,HGZMF 1 Ciudad Victoria,00:00,23:59,Calle Centro Medico Educación y Cultura Adolfo López Mateos,S/N,Pedro Sosa,87120,Ciudad Victoria,Victoria,Tamaulipas
+1274,15,30,270,HGR 270 Reynosa,00:00,23:59,Carretera San Fernando- Reynosa Km. 104,8200,Pirámides III,88799,Reynosa,Reynosa,Tamaulipas
+1275,15,30,6,HGR 6 Ciudad Madero,00:00,23:59,Blvd Adolfo Lopez Mateos,S/N,Esfuerzo Nacional,89470,Ciudad Madero,Ciudad Madero,Tamaulipas
+1276,1,31,10,UMF 10 San Pablo,08:00,20:00,Calle Hidalgo,19,Apetatitlán,90600,Apetatitlan,Apetatitlan de Antonio Carvajal,Tlaxcala
+1277,1,31,17,UMF 17 S. Bernabé,08:00,20:00,Calle Santa Elena,32,Tercera Sección,90623,Amaxac de Guerrero,Amaxac de Guerrero,Tlaxcala
+1278,1,31,18,UMF 18 Santa Cruz,08:00,20:00,Calle Manuel Ávila Camacho,S/N,Santa Cruz Tlaxcala,90640,Santa Cruz Tlaxcala,Santa Cruz Tlaxcala,Tlaxcala
+1279,1,31,19,UMF 19 Apizaco,08:00,20:00,Calle Francisco I. Madero,601,Centro,90300,Ciudad de Apizaco,Apizaco,Tlaxcala
+1280,1,31,20,UMF 20 Huamantla,08:00,20:00,Calle Narciso Mendoza,186,Huamantla Centro,90500,Huamantla,Huamantla,Tlaxcala
+1281,1,31,22,UMF 22 San Pablo Monte,08:00,20:00,Calle Pablo Sidar,26,Villa Vicente Guerrero Centro,90900,Ciudad de San Pablo del Monte,San Pablo del Monte,Tlaxcala
+1282,1,31,35,UMF 35 Nanacamilpa,08:00,20:00,Avenida Benito Juárez,1,Obregón,90280,Ciudad de Nanacamilpa,Nanacamilpa de Mariano Arista,Tlaxcala
+1283,1,31,37,UMF 37 Calpulalpan,08:00,20:00,Avenida Porfirio Bonilla,S/N,Calpulalpan Centro,90200,San Cristobal Zacacalco,Calpulalpan,Tlaxcala
+1284,1,31,48,UMF 48 Tlaxco,08:00,20:00,Carretera Zacatlán,S/N,Tlaxco,90250,Tlaxco,Tlaxco,Tlaxcala
+1285,1,31,5,UMF 5 Santo Toribio,08:00,20:00,Calle Democracia,S/N,Xicohtzingo,90780,Xicohtzinco,Xicohtzinco,Tlaxcala
+1286,1,31,51,UMF 51 Teolocholco,08:00,20:00,Calle José María Morelos,S/N,Tercera,90850,Teolocholco,Teolocholco,Tlaxcala
+1287,1,31,6,UMF 6 Panzacola,08:00,20:00,Avenida Industrias Pte,24,Panzacola,90796,Papalotla,Papalotla de Xicohtencatl,Tlaxcala
+1288,1,31,7,UMF 7 Santa Inés,08:00,20:00,Avenida Puebla Tlaxcala,5,La Venta,90740,Zacatelco,Zacatelco,Tlaxcala
+1289,1,31,9,UMF 9 Santa Ana,08:00,20:00,Calle Ignacio Picazo,64,Santa Ana Chiautempan Centro,90800,Santa Ana Chiautempan,Chiautempan,Tlaxcala
+1290,12,31,8,HGSMF 8 Tlaxcala,00:00,23:59,Boulevard Guillermo Valle,115,Tlaxcala Centro,90000,Tlaxcala de Xicohtencatl,Tlaxcala,Tlaxcala
+1291,13,31,1,HGZ 1 Tlaxcala,00:00,23:59,Avenida Universidad,S/N,Xicoténcatl,90062,Tlaxcala de Xicohtencatl,Tlaxcala,Tlaxcala
+1292,14,31,2,HGZMF 2 Apizaco,00:00,23:59,Calle Centenario,S/N,INFONAVIT CTM,90350,Ciudad de Apizaco,Apizaco,Tlaxcala
+1293,1,33,1,UMF 1 Orizaba,08:00,20:00,Avenida Oriente 3,784,Orizaba Centro,94300,Orizaba,Orizaba,Veracruz de Ignacio de la Llave
+1294,1,33,10,UMF 10 Cuitlahuac,08:00,20:00,Avenida 1 Prolongacion,S/N,Cuitláhuac Centro,94915,Cuitlahuac,Cuitlahuac,Veracruz de Ignacio de la Llave
+1295,1,32,10,UMF 10 Jalapa,08:00,20:00,Calle Nicolas Bravo,S/N,Jalapa Enríquez Centro,91000,Xalapa-enriquez,Xalapa,Veracruz de Ignacio de la Llave
+1296,1,33,11,UMF 11 Paraje Nuevo,08:00,20:00,Avenida Constitución,S/N,Paraje Nuevo Centro,94940,Paraje Nuevo,Amatlan de los Reyes,Veracruz de Ignacio de la Llave
+1297,1,32,12,UMF 12 La Concepción,08:00,20:00,Privada Emiliano Zapata,1,La Concepción,91380,La Concepcion,Jilotepec,Veracruz de Ignacio de la Llave
+1298,1,33,13,UMF 13 Paso del Macho,08:00,20:00,Calle Jobo Camino,901,Paso del Macho Centro,94970,Paso del Macho,Paso del Macho,Veracruz de Ignacio de la Llave
+1299,1,33,14,UMF 14 Amatlán,08:00,20:00,Carretera Km 8,S/N,Amatlan de los Reyes,94950,Amatlan de los Reyes,Amatlan de los Reyes,Veracruz de Ignacio de la Llave
+1300,1,33,15,UMF 15 Cuichapa,08:00,20:00,Avenida 1,S/N,Cuichapa,94920,Cuichapa,Cuichapa,Veracruz de Ignacio de la Llave
+1301,1,32,17,UMF 17 Coatepec,08:00,20:00,Calle Juárez,112,Coatepec Centro,91560,Coatepec,Coatepec,Veracruz de Ignacio de la Llave
+1302,1,33,17,UMF 17 Laguna Chica,08:00,20:00,Calle Agustin Muñoz,S/N,Laguna Chica (Pueblo Nuevo),95080,Laguna Chica (Pueblo Nuevo),Tezonapa,Veracruz de Ignacio de la Llave
+1303,1,33,18,UMF 18 Motzorongo,08:00,20:00,Carretera Córdoba Tezonapa,S/N,Motzorongo,95094,Motzorongo,Tezonapa,Veracruz de Ignacio de la Llave
+1304,1,32,18,UMF 18 Tuzamapan,08:00,20:00,Calle Juárez,S/N,Tuzamapan Centro,91610,Tuzamapan,Coatepec,Veracruz de Ignacio de la Llave
+1305,1,32,19,UMF 19 Banderilla,08:00,20:00,Calle Hidalgo,11,Banderilla Centro,91300,Banderilla,Banderilla,Veracruz de Ignacio de la Llave
+1306,1,33,2,UMF 2 Río Blanco,08:00,20:00,Calle Oaxaca,S/N,Tenango de Rio Blanco Centro,94730,Rio Blanco,Rio Blanco,Veracruz de Ignacio de la Llave
+1307,1,32,20,UMF 20 Saltabarranca,08:00,20:00,Calle Independencia,2,Saltabarranca Centro,95480,Saltabarranca,Saltabarranca,Veracruz de Ignacio de la Llave
+1308,1,32,21,UMF 21 Zempoala,08:00,20:00,Calle José Pérez Ruiz,S/N,Villa Zempoala,91660,Zempoala,Ursulo Galvan,Veracruz de Ignacio de la Llave
+1309,1,33,22,UMF 22 Cuatlapan,08:00,20:00,Avenida Independencia,S/N,Cuautlapan,94455,Cuautlapan,Ixtaczoquitlan,Veracruz de Ignacio de la Llave
+1310,1,32,22,UMF 22 Palmas,08:00,20:00,Avenida Cristo Rey,S/N,Palmasola,91477,Las Palmas,Alto Lucero de Gutierrez Barrios,Veracruz de Ignacio de la Llave
+1311,1,33,23,UMF 23 S. José Tapia,08:00,20:00,Carretera Córdoba Naranjal Km 4,S/N,San José de Tapia,94488,San Jose de Tapia,Cordoba,Veracruz de Ignacio de la Llave
+1312,1,32,23,UMF 23 S. Rafael,08:00,20:00,Carretera Martínez-san Rafael,Km 43,El Pireo,93620,San Rafael,San Rafael,Veracruz de Ignacio de la Llave
+1313,1,33,24,UMF 24 S. Miguel,08:00,20:00,Carretera Córdoba-cuichapa Km 4,S/N,Erasto Portilla,94687,Cordoba,Cordoba,Veracruz de Ignacio de la Llave
+1314,1,32,25,UMF 25 Cotaxtla,08:00,20:00,Calle Tinajas,S/N,Obrera,94000,Cotaxtla,Cotaxtla,Veracruz de Ignacio de la Llave
+1315,1,33,25,UMF 25 S. José Abajo,08:00,20:00,Calle Principal,S/N,San José de Abajo,94905,San Jose de Abajo,Cuitlahuac,Veracruz de Ignacio de la Llave
+1316,1,33,26,UMF 26 I. Providencia,08:00,20:00,Avenida de la República,S/N,La Providencia,94929,Providencia,Cuichapa,Veracruz de Ignacio de la Llave
+1317,1,32,27,UMF 27 Papantla,08:00,20:00,Calle 20 de Noviembre,S/N,Papantla Centro,93400,Papantla de Olarte,Papantla,Veracruz de Ignacio de la Llave
+1318,1,33,28,UMF 28 Joachin,08:00,20:00,Carretera Federal a Tierra Blanca,S/N,Joachin,95200,Joachin,Tierra Blanca,Veracruz de Ignacio de la Llave
+1319,1,33,29,UMF 29 Los Naranjos,08:00,20:00,Calle 5 de Mayo,S/N,Los Naranjos,95360,Los Naranjos,Tres Valles,Veracruz de Ignacio de la Llave
+1320,1,33,3,UMF 3 Nogales,08:00,20:00,Calle Victoria,S/N,Nogales Centro,94720,Nogales,Nogales,Veracruz de Ignacio de la Llave
+1321,1,32,30,UMF 30 Perote,08:00,20:00,Calle Alejandro Humbolt Norte,72,Viveros,91270,Perote,Perote,Veracruz de Ignacio de la Llave
+1322,1,32,30,UMF 30 Piedras Negras,08:00,20:00,Carretera Km 1 Mara Espino,S/N,Tlalixcoyan,95220,Piedras Negras,Tlalixcoyan,Veracruz de Ignacio de la Llave
+1323,1,32,31,UMF 31 Los Robles,08:00,20:00,Avenida 5 de Mayo,S/N,Los Robles,94280,Los Robles,Medellin de Bravo,Veracruz de Ignacio de la Llave
+1324,1,33,32,UMF 32 Alvarado,08:00,20:00,Calle Matamoros,12,Alvarado Centro,95250,Alvarado,Alvarado,Veracruz de Ignacio de la Llave
+1325,1,32,34,UMF 34 Catemaco,08:00,20:00,Calle Venustiano Carranza,S/N,El Rodeo,95870,Catemaco,Catemaco,Veracruz de Ignacio de la Llave
+1326,1,32,34,UMF 34 Juan Díaz,08:00,20:00,Carretera Costera del Golfo,S/N,Juan Díaz Covarrubias Centro,95850,Juan Diaz Covarrubias,Hueyapan de Ocampo,Veracruz de Ignacio de la Llave
+1327,1,32,35,UMF 35 Santiago Tuxtla,08:00,20:00,Calle 1 de Mayo,S/N,Santiago Tuxtla Centro,95830,Santiago Tuxtla,Santiago Tuxtla,Veracruz de Ignacio de la Llave
+1328,1,32,37,UMF 37 Ciudad Cuauhtémoc,08:00,20:00,Calle Pablo A. Gutiérrez,S/N,Cd. Cuauhtémoc,92030,Cd. Cuauhtemoc,Pueblo Viejo,Veracruz de Ignacio de la Llave
+1329,1,33,37,UMF 37 Coatzacoalcos,08:00,20:00,Avenida Transistmica Entre Matamoros y Constitución,1147,Lázaro Cárdenas,94460,Coatzacoalcos,Coatzacoalcos,Veracruz de Ignacio de la Llave
+1330,1,32,37,UMF 37 Rinconada,08:00,20:00,Calle los Carriles,S/N,Rinconada,91634,Rinconada,Emiliano Zapata,Veracruz de Ignacio de la Llave
+1331,1,32,38,UMF 38 I. Gloria,08:00,20:00,Calle Niños Heroes,S/N,La Gloria,91663,La Gloria,Ursulo Galvan,Veracruz de Ignacio de la Llave
+1332,1,32,38,UMF 38 Tenejapan,08:00,20:00,Calle Principal,S/N,Villa Azueta,93380,Playa Tenejapan,Jose Azueta,Veracruz de Ignacio de la Llave
+1333,1,33,39,UMF 39 Chacaltianguis,08:00,20:00,Calle Morelos,1,Ex-carolina (Paso Chacaltianguis),95422,Ex-carolina (Paso Chacaltianguis),Cosamaloapan de Carpio,Veracruz de Ignacio de la Llave
+1334,1,32,39,UMF 39 Paso Ovejas,08:00,20:00,Calle 1 de Mayo,S/N,Ejidal,91670,Paso de Ovejas,Paso de Ovejas,Veracruz de Ignacio de la Llave
+1335,1,33,4,UMF 4 Cd. Mendoza,08:00,20:00,Avenida Hidalgo,S/N,Ciudad Mendoza Centro,94740,Ciudad Mendoza,Camerino Z. Mendoza,Veracruz de Ignacio de la Llave
+1336,1,33,40,UMF 40 Manlio Fabio Altamirano,08:00,20:00,Avenida Ursulo Galvan,S/N,Manlio Fabio,94250,Nopaltepec,Cosamaloapan de Carpio,Veracruz de Ignacio de la Llave
+1337,1,33,40,UMF 40 Nopaltepec,08:00,20:00,Calle Allende,9,Nopaltepec,95420,Nopaltepec,Cosamaloapan de Carpio,Veracruz de Ignacio de la Llave
+1338,1,33,41,UMF 41 Otatitlán,08:00,20:00,Calle Gutiérrez Zamora,8,Otatitlan,95500,Otatitlan,Otatitlan,Veracruz de Ignacio de la Llave
+1339,1,33,42,UMF 42 Paraiso Nuevo,08:00,20:00,Carretera Federal Cosamaloapan Tuxtepec,S/N,Paraíso Novillero,95423,Paraiso Novillero,Cosamaloapan de Carpio,Veracruz de Ignacio de la Llave
+1340,1,32,43,UMF 43 Altotonga,08:00,20:00,Calle Juan de la Luz Enriquez,52,Altotonga Centro,93620,Altotonga,Altotonga,Veracruz de Ignacio de la Llave
+1341,1,33,43,UMF 43 Tres Valles,08:00,20:00,Calle Álvaro Obregón,S/N,3 Valles Centro,95300,Tres Valles,Tres Valles,Veracruz de Ignacio de la Llave
+1342,1,32,44,UMF 44 Tlapacoyan,08:00,20:00,Calle Unidad Deportiva,S/N,Centro,93650,Tlapacoyan,Tlapacoyan,Veracruz de Ignacio de la Llave
+1343,1,33,44,UMF 44 Tuxtilla,08:00,20:00,Calle Hidalgo,S/N,Tuxtilla,95540,Tuxtilla,Tuxtilla,Veracruz de Ignacio de la Llave
+1344,1,32,45,UMF 45 Misantla,08:00,20:00,Calle Adolfo López Mateos,127,Benito Juárez,93820,Misantla,Misantla,Veracruz de Ignacio de la Llave
+1345,1,33,45,UMF 45 Tlacojalpan,08:00,20:00,Calle 5 de Mayo,S/N,Gutiérrez Zamora,92430,Tlacojalpan,Tlacojalpan,Veracruz de Ignacio de la Llave
+1346,1,33,46,UMF 46 Acula,08:00,20:00,Calle Independencia,S/N,Acula,95440,Acula,Acula,Veracruz de Ignacio de la Llave
+1347,1,32,46,UMF 46 Gutiérrez,08:00,20:00,Carretera a Tecolutla,S/N,Providencia,93550,Acula,Acula,Veracruz de Ignacio de la Llave
+1348,1,32,47,UMF 47 Alamo,08:00,20:00,Calle Independencia,S/N,Alamo,92730,Alamo,Alamo Temapache,Veracruz de Ignacio de la Llave
+1349,1,33,47,UMF 47 Amatitlan,08:00,20:00,Carretera Alvarado-cosamaloapan,S/N,Amatitlán,95450,Amatitlan,Amatitlan,Veracruz de Ignacio de la Llave
+1350,1,33,48,UMF 48 Carlos Carrillo,08:00,20:00,Calle Miguel Aleman,S/N,Carlos a Carrillo Centro,95330,Carlos A. Carrillo,Carlos A. Carrillo,Veracruz de Ignacio de la Llave
+1351,1,32,48,UMF 48 Tamiahua,08:00,20:00,Calle Porfirio Díaz,111,Tamiahua,92560,Tamiahua,Tamiahua,Veracruz de Ignacio de la Llave
+1352,1,32,49,UMF 49 Cerro Azul,08:00,20:00,Calle Frontera,49,Ceiba,92500,Cerro Azul,Cerro Azul,Veracruz de Ignacio de la Llave
+1353,1,33,49,UMF 49 Gabino Barreda,08:00,20:00,Avenida Lopez Mateos,S/N,Gabino Barreda,95429,Gabino Barreda,Cosamaloapan de Carpio,Veracruz de Ignacio de la Llave
+1354,1,33,5,UMF 5 Ixtaczoquitlán,08:00,20:00,Calle Poniente 7,S/N,San Lorenzo,94450,Ixtaczoquitlan,Ixtaczoquitlan,Veracruz de Ignacio de la Llave
+1355,1,32,50,UMF 50 Cuatotolapan,08:00,20:00,Calle Ferrocarril,S/N,Cuatotolapan Estación,95855,Cuatotolapan Estacion,Hueyapan de Ocampo,Veracruz de Ignacio de la Llave
+1356,1,33,51,UMF 51 Acayucan,08:00,20:00,Calle Juan de la Luz Enríquez,S/N,Villa Alta,96026,Acayucan,Acayucan,Veracruz de Ignacio de la Llave
+1357,1,32,51,UMF 51 Ángel R. Cabada,08:00,20:00,Calle Francisco J. Moreno,743,Ángel R. Cabada,95840,Angel R. Cabada,Angel R. Cabada,Veracruz de Ignacio de la Llave
+1358,1,33,52,UMF 52 Cosoleacaque,08:00,20:00,Calle 6 y 10,S/N,El Naranjito,94970,Minatitlan,Minatitlan,Veracruz de Ignacio de la Llave
+1359,1,32,52,UMF 52 Naranjos,08:00,20:00,Calle Morelos,S/N,Petrolera,92390,Naranjos,Naranjos Amatlan,Veracruz de Ignacio de la Llave
+1360,1,33,53,UMF 53 Aguadulce,08:00,20:00,Calle Ogarrios,315,4 Caminos,96660,Agua Dulce,Agua Dulce,Veracruz de Ignacio de la Llave
+1361,1,33,54,UMF 54 Ixmatlahuaca,08:00,20:00,Calle Morelos,S/N,Ixmatlahuacan,95430,Ixmatlahuacan,Ixmatlahuacan,Veracruz de Ignacio de la Llave
+1362,1,32,54,UMF 54 Mahuixtlán,08:00,20:00,Avenida Constitución,S/N,Coatepec Centro,91608,Mahuixtlan,Coatepec,Veracruz de Ignacio de la Llave
+1363,1,33,55,UMF 55 Texistepec,08:00,20:00,Prolongación Guerrero,120,Barrio de San Miguel,91337,Texistepec,Texistepec,Veracruz de Ignacio de la Llave
+1364,1,32,56,UMF 56 Actopan,08:00,20:00,Calle Miguel Hidalgo,S/N,Actopan Centro,91480,Actopan,Actopan,Veracruz de Ignacio de la Llave
+1365,1,32,56,UMF 56 V. Islas,08:00,20:00,Calle Raul Sandoval y Moctezuma,S/N,Isla Centro,95640,Isla,Isla,Veracruz de Ignacio de la Llave
+1366,1,33,57,UMF 57 Jaltipan,08:00,20:00,Calle Harriman Sotomayor,S/N,San Miguel,96240,Jaltipan de Morelos,Jaltipan,Veracruz de Ignacio de la Llave
+1367,1,32,57,UMF 57 Veracruz,08:00,20:00,Avenida Cuahutémoc,S/N,Formando Hogar,91897,Veracruz,Veracruz,Veracruz de Ignacio de la Llave
+1368,1,33,58,UMF 58 Huatusco,08:00,20:00,Avenida 5 Oriente,1305,Huatusco de Chicuellar Centro,94100,Huatusco de Chicuellar,Huatusco,Veracruz de Ignacio de la Llave
+1369,1,32,58,UMF 58 Jalapa,08:00,20:00,Calle Ignacio Allende,S/N,Jalapa Enríquez Centro,91000,Xalapa-enriquez,Xalapa,Veracruz de Ignacio de la Llave
+1370,1,33,59,UMF 59 Choapas,08:00,20:00,Calle Ogarrios,102,Campo Nuevo,96980,Las Choapas,Las Choapas,Veracruz de Ignacio de la Llave
+1371,1,32,59,UMF 59 Tantoyuca,08:00,20:00,Calle Ciruelo,S/N,La Mora,92100,Tantoyuca,Tantoyuca,Veracruz de Ignacio de la Llave
+1372,1,33,6,UMF 6 Ixhuatlancillo,08:00,20:00,Prolongación Norte 2,200,Orizaba Centro,94300,Ixhuatlancillo,Ixhuatlancillo,Veracruz de Ignacio de la Llave
+1373,1,33,60,UMF 60 Coatzacoalcos,08:00,20:00,Calle Lilas Esq Castaños,S/N,Rancho Alegre I,96558,Coatzacoalcos,Coatzacoalcos,Veracruz de Ignacio de la Llave
+1374,1,32,60,UMF 60 Platón Sánchez,08:00,20:00,Calle Morelos,S/N,Platón Sánchez Centro,92140,Platon Sanchez,Platon Sanchez,Veracruz de Ignacio de la Llave
+1375,1,33,61,UMF 61 Córdoba,08:00,20:00,Calle 25,S/N,Miguel Hidalgo,94630,Cordoba,Cordoba,Veracruz de Ignacio de la Llave
+1376,1,32,61,UMF 61 Veracruz,08:00,20:00,Prolongación Díaz Mirón,S/N,Floresta,91940,Veracruz,Veracruz,Veracruz de Ignacio de la Llave
+1377,1,33,62,UMF 62 Medias Aguas,08:00,20:00,Calle Principal,S/N,Sayula de Alemán,96150,Medias Aguas,Sayula de Aleman,Veracruz de Ignacio de la Llave
+1378,1,32,63,UMF 63 El Farallón,08:00,20:00,Carretera Costera Cardel-nautla,Km 3.5,12 de Julio,91680,El Farallon,Actopan,Veracruz de Ignacio de la Llave
+1379,1,33,63,UMF 63 Tierra Blanca,08:00,20:00,Prolongación Julio Borges,S/N,Tierra Blanca Centro,95100,Tierra Blanca,Tierra Blanca,Veracruz de Ignacio de la Llave
+1380,1,33,64,UMF 64 Córdoba,08:00,20:00,Calle 22,S/N,San Dimas,94570,Cordoba,Cordoba,Veracruz de Ignacio de la Llave
+1381,1,33,65,UMF 65 Congregación,08:00,20:00,Calle Independencia,901,María de la Piedad,96410,Coatzacoalcos,Coatzacoalcos,Veracruz de Ignacio de la Llave
+1382,1,32,66,UMF 66 Jalapa,08:00,20:00,Calle Pedro Mora Beristain,S/N,Salud,91070,Xalapa-enriquez,Xalapa,Veracruz de Ignacio de la Llave
+1383,1,33,66,UMF 66 Nanchital,08:00,20:00,Calle Exfactoria de PEMEX,S/N,El Nanchital,95836,El Nanchital,Cosoleacaque,Veracruz de Ignacio de la Llave
+1384,1,32,67,UMF 67 Jalapa,08:00,20:00,Calle Ferrocarril Mexicano,S/N,Bosque Ferrocarrilero,91120,Xalapa-enriquez,Xalapa,Veracruz de Ignacio de la Llave
+1385,1,33,67,UMF 67 Revolución,08:00,20:00,Calle Bellavista,2600,Puerto México,96510,Coatzacoalcos,Coatzacoalcos,Veracruz de Ignacio de la Llave
+1386,1,32,68,UMF 68 Veracruz,08:00,20:00,Calle Montesinos,S/N,Veracruz Centro,91700,Veracruz,Veracruz,Veracruz de Ignacio de la Llave
+1387,1,33,69,UMF 69 Coatzacoalcos,08:00,20:00,Avenida Luis Madrazo Ledesma,401,Las Gaviotas,96536,Coatzacoalcos,Coatzacoalcos,Veracruz de Ignacio de la Llave
+1388,1,33,7,UMF 7 Orizaba,08:00,20:00,Avenida Poniente 15,13,Orizaba Centro,94300,Orizaba,Orizaba,Veracruz de Ignacio de la Llave
+1389,1,32,70,UMF 70 Tres Zapotes,08:00,20:00,Calle Eladio Domínguez,40,3 Zapotes,95839,Tres Zapotes,Santiago Tuxtla,Veracruz de Ignacio de la Llave
+1390,1,32,73,UMF 73 Poza Rica,08:00,20:00,Calle Central Poniente,601,Laredo,93260,Poza Rica de Hidalgo,Poza Rica de Hidalgo,Veracruz de Ignacio de la Llave
+1391,1,32,74,UMF 74 Coatzintla,08:00,20:00,Calle Luis Donaldo Colosio,2,Ruiz Cortinez,93160,Coatzintla,Coatzintla,Veracruz de Ignacio de la Llave
+1392,1,32,74,UMF 74 Tampico Alto,08:00,20:00,Avenida Veracruz,S/N,Tampico Alto Centro,92050,Tampico Alto,Tampico Alto,Veracruz de Ignacio de la Llave
+1393,1,32,75,UMF 75 Pueblo Viejo,08:00,20:00,Avenida Veracruz,S/N,Lindavista,92037,Cd. Cuauhtemoc,Pueblo Viejo,Veracruz de Ignacio de la Llave
+1394,1,32,9,UMF 9 El Hígo,08:00,20:00,Carretera a Panuco Km. 12,S/N,El Higo Centro,92400,El Higo,El Higo,Veracruz de Ignacio de la Llave
+1395,1,33,9,UMF 9 Yanga,08:00,20:00,Calle 10,1000,El Cerrito,94930,Yanga,Yanga,Veracruz de Ignacio de la Llave
+1396,1,32,15,Umf-umaa 15 Tejería,08:00,20:00,Carretera México-veracruz,Km 13,Valente Díaz,91697,Veracruz,Veracruz,Veracruz de Ignacio de la Llave
+1397,4,32,,UDDX CAMA Veracruz Norte,08:00,20:00,Avenida Cuauhtémoc,1607,Formando Hogar,91897,Veracruz,Veracruz,Veracruz de Ignacio de la Llave
+1398,11,33,33,HGS 33 Tierra Blanca,00:00,23:59,Calle Francisco Javier Mina,501,Luis Echeverría Álvarez,95110,Tierra Blanca,Tierra Blanca,Veracruz de Ignacio de la Llave
+1399,12,33,16,HGSMF 16 Omealca,00:00,23:59,Calle Ignacio Zaragoza,S/N,Omealca,94900,Omealca,Omealca,Veracruz de Ignacio de la Llave
+1400,12,32,26,HGSMF 26 Tuxpan,00:00,23:59,Calle Cuatro,S/N,Francisco Cruz Hernández,92880,Tuxpam de Rodriguez Cano,Tuxpan,Veracruz de Ignacio de la Llave
+1401,12,32,33,HGSMF 33 S. Andrés Tuxtla,00:00,23:59,Carretera Federal del Golfo,S/N,3 de Mayo,95730,San Andres Tuxtla,San Andres Tuxtla,Veracruz de Ignacio de la Llave
+1402,12,32,7,HGSMF 7 Panuco,00:00,23:59,Carretera Panuco - Tuxpan Km. 2,S/N,Corregidora,93995,Panuco,Panuco,Veracruz de Ignacio de la Llave
+1403,12,33,12,Hospital General de Subzona con Medicina Familiar No 12,00:00,23:59,Avenida Ejercito Nacional,S/N,Potrero Nuevo,94965,General Miguel Aleman (Potrero Nuevo),Atoyac,Veracruz de Ignacio de la Llave
+1404,13,32,11,HGZ 11 Jalapa,00:00,23:59,Calle Lomas del Estadio,S/N,Jalapa Enríquez Centro,91000,Xalapa-enriquez,Xalapa,Veracruz de Ignacio de la Llave
+1405,13,32,24,HGZ 24 Poza Rica,00:00,23:59,Calle Naranjos,S/N,Laredo,93260,Poza Rica de Hidalgo,Poza Rica de Hidalgo,Veracruz de Ignacio de la Llave
+1406,13,33,36,HGZ 36 Coatzacoalcos,00:00,23:59,Calle Roman Marin,1300,Manuel Ávila Camacho,96420,Coatzacoalcos,Coatzacoalcos,Veracruz de Ignacio de la Llave
+1407,13,32,71,HGZ 71 Veracruz,00:00,23:59,Prolongación Díaz Mirón,S/N,Floresta,91920,Veracruz,Veracruz,Veracruz de Ignacio de la Llave
+1408,13,33,8,HGZ 8 Córdoba,00:00,23:59,Calle 1 y 2,S/N,Córdoba Centro,94500,Cordoba,Cordoba,Veracruz de Ignacio de la Llave
+1409,14,32,28,HGZMF 28 Martínez de la Torre,00:00,23:59,Avenida Soledad,817,Soledad,93610,Independencia,Martinez de la Torre,Veracruz de Ignacio de la Llave
+1410,14,33,32,HGZMF 32 Minatitlán,00:00,23:59,Calle Justo Sierra,31,Minatitlan Centro,96700,Minatitlan,Minatitlan,Veracruz de Ignacio de la Llave
+1411,14,33,35,HGZMF 35 Cosamaloapan,00:00,23:59,Boulevard Miguel Aleman,130,Cosamaloapan de Carpio Centro,95400,Cosamaloapan,Cosamaloapan de Carpio,Veracruz de Ignacio de la Llave
+1412,14,32,36,HGZMF 36 José Cardel,00:00,23:59,Carretera Costera Cardel-veracruz,S/N,José Cardel Centro,91680,Jose Cardel,La Antigua,Veracruz de Ignacio de la Llave
+1413,14,32,50,HGZMF 50 Lerdo Tejada,00:00,23:59,Calle Juan de la Luz Enriquez,S/N,Lerdo Centro,95280,Lerdo de Tejada,Lerdo de Tejada,Veracruz de Ignacio de la Llave
+1414,15,33,,HGR Orizaba,00:00,23:59,Avenida Oriente 6,S/N,Orizaba Centro,94300,Orizaba,Orizaba,Veracruz de Ignacio de la Llave
+1415,25,59,14,HES 14 Veracruz,00:00,23:59,Avenida Cuahutemoc,S/N,Formando Hogar,91810,Veracruz,Veracruz,Veracruz de Ignacio de la Llave
+1416,1,34,13,UMF 13 Chuburna,08:00,20:00,Calle 22,S/N,Chuburna de Hidalgo,97205,Merida,Merida,Yucatán
+1417,1,34,14,UMF 14 Kanasin,08:00,20:00,Calle 19,S/N,Kanasín Centro,97370,Kanasin,Kanasin,Yucatán
+1418,1,34,16,UMF 16 Komchen,08:00,20:00,Calle 26,101,Komchén,97302,Komchen,Merida,Yucatán
+1419,1,34,17,UMF 17 Maxcanu,08:00,20:00,Calle 16,99,Maxcanu,97800,Maxcanu,Maxcanu,Yucatán
+1420,1,34,18,UMF 18 Halacho,08:00,20:30,Calle 11,90,Halacho,97830,Halacho,Halacho,Yucatán
+1421,1,34,20,UMF 20 Caucel,08:00,20:00,Calle 80,673,Fraccionamiento Ciudad Cuacel,97314,Caucel,Merida,Yucatán
+1422,1,34,21,UMF 21 Samahil,08:00,20:00,Calle 18,S/N,Samahil,97810,Samahil,Samahil,Yucatán
+1423,1,34,22,UMF 22 Kinchil,08:00,20:00,Calle 19,91,Kinchil,97360,Kinchil,Kinchil,Yucatán
+1424,1,34,31,UMF 31 Izamal,08:00,20:00,Calle 24,313,Izamal,97540,Izamal,Izamal,Yucatán
+1425,1,34,41,UMF 41 Acanceh,08:00,20:00,Calle 21,177,Acanceh,97380,Acanceh,Acanceh,Yucatán
+1426,1,34,49,UMF 49 Tixkokob,08:00,20:00,Calle 21,50,Tixkokob,97470,Tixkokob,Tixkokob,Yucatán
+1427,1,34,50,UMF 50 Conkal,00:00,23:59,Calle 29,205,Conkal,97345,Conkal,Conkal,Yucatán
+1428,1,34,52,UMF 52 Mérida,08:00,20:00,Calle 64,491,Mérida Centro,97000,Merida,Merida,Yucatán
+1429,1,34,54,UMF 54 Ticul,08:00,20:00,Calle 24 X 13,S/N,Barrio de Guadalupe,97862,Ticul,Ticul,Yucatán
+1430,1,34,55,UMF 55 Tekax,08:00,20:00,Calle 43,245,Tekax de Álvaro Obregón,97972,Tekax de Alvaro Obregon,Tekax,Yucatán
+1431,1,34,56,UMF 56 Mérida,08:00,20:00,Calle 65,403,Mérida Centro,97000,Merida,Merida,Yucatán
+1432,1,34,57,UMF 57 La Ceiba,08:00,20:00,Avenida 7 X 38 y 40,247,Pensiones,97219,La Ceiba,Merida,Yucatán
+1433,1,34,58,UMF 58 Mérida,08:00,20:00,Calle 42 Sur X 127 a y 131,999,Serapio Rendón,97285,Merida,Merida,Yucatán
+1434,1,34,59,UMF 59 Mérida,08:00,20:00,Calle 55,726,Del Parque,97160,Merida,Merida,Yucatán
+1435,1,34,6,UMF 6 Col. Yucatán,08:00,20:00,Avenida de los Cedros,S/N,Yucatán,97710,Tizimin,Tizimin,Yucatán
+1436,1,34,60,UMF 60 Poniente,08:00,20:00,Calle 22 X 31 y 35,397,Juan Pablo II,97246,Merida,Merida,Yucatán
+1437,1,34,61,UMF 61 Los Héroes de la Salud,08:00,20:00,Calle 113,646,Los Héroes,97306,Merida,Merida,Yucatán
+1438,1,34,7,UMF 7 Coloradas,08:00,20:00,Calle Salida a Costa Chica,S/N,Las Coloradas,97720,Las Coloradas,Rio Lagartos,Yucatán
+1439,1,34,8,UMF 8 Tzucacab,08:00,20:00,Calle 31,104,Tzucacab Centro,97960,Tzucacab,Tzucacab,Yucatán
+1440,1,34,2,Unidad de Medicina Familiar No. 02,00:00,23:59,Calle 27,129,Progreso de Castro Centro,97320,Progreso,Progreso,Yucatán
+1441,1,34,19,Unidad de Medicina Familiar No. 19,00:00,23:59,Calle 31,280,Hunucma,97350,Hunucma,Hunucma,Yucatán
+1442,2,34,4,UMFH 4 Valladolid,08:00,20:00,Calle 41,256,Bacalar,97784,Valladolid,Valladolid,Yucatán
+1443,4,34,,UDDX CAMA Mérida,08:00,20:00,Calle 13,432 A,Residencial Pensiones IV,97217,Merida,Merida,Yucatán
+1444,12,34,3,HGSMF 3 Motul,00:00,23:59,Calle 26,319,Motul de Carrillo Puerto Centro,97430,Motul de Carrillo Puerto,Motul,Yucatán
+1445,12,34,46,HGSMF 46 Uman,00:00,23:59,Calle 29,116,Uman,97390,Uman,Uman,Yucatán
+1446,12,34,5,HGSMF 5 Tizimin,00:00,23:59,Calle 47,S/N,Tizimin Centro,97700,Tizimin,Tizimin,Yucatán
+1447,15,34,1,HGR 1 Mérida,00:00,23:59,Calle 41 X 34 Ex Terrenos el Fénix,439,Industrial,97150,Merida,Merida,Yucatán
+1448,15,34,12,HGR 12 Mérida,00:00,23:59,Avenida Miguel Hidalgo,S/N,García Gineres,97070,Merida,Merida,Yucatán
+1449,22,34,1,UMAA 1 Mérida (AUT),08:00,20:00,Avenida Alfredo Barrera Vazquez,432,Residencial Pensiones Tercera Etapa,97217,Merida,Merida,Yucatán
+1450,25,60,,HES CMN Mérida,00:00,23:59,Calle 41 X 34 Ex Terrenos el Fénix,439,Industrial,97150,Merida,Merida,Yucatán
+1451,1,35,1,UMF 1 Zacatecas,08:00,20:00,Calzada Universidad,102,Progreso,98066,Zacatecas,Zacatecas,Zacatecas
+1452,1,35,10,UMF 10 Jalpa,08:00,20:00,Calle Antonio Cervantes,1402,Lomas de San Antonio,99609,Jalpa,Jalpa,Zacatecas
+1453,1,35,11,UMF 11 Nochistan,08:00,20:00,Calle Peñol,S/N,Nochistlan Centro,99900,Nochistlan de Mejia,Nochistlan de Mejia,Zacatecas
+1454,1,35,13,UMF 13 Noche Buena,08:00,20:00,Carretera Melchor Ocampo,S/N,Noche Buena,98229,Mineral de Noche Buena,Melchor Ocampo,Zacatecas
+1455,1,35,14,UMF 14 Salaverna,08:00,20:00,Calle Nuevo Salaverna,S/N,Salaverna,98237,Salaverna,Mazapil,Zacatecas
+1456,1,35,15,UMF 15 Terminal,08:00,20:00,Calle Cananea y Rio Blanco,5,Terminal de Providencia,98238,Terminal de Providencia (Terminal),Mazapil,Zacatecas
+1457,1,35,16,UMF 16 Chalchihuetes,08:00,20:00,Calle Hidalgo Esq Morelos,S/N,Chalchihuites,99260,Chalchihuites,Chalchihuites,Zacatecas
+1458,1,35,17,UMF 17 Colorada,08:00,20:00,Calle Acceso a la Colorada,S/N,La Colorada,99260,La Colorada,Chalchihuites,Zacatecas
+1459,1,35,18,UMF 18 S. Martín,08:00,20:00,Carretera a Sombrerete,S/N,San Martin,99109,San Martin,Sombrerete,Zacatecas
+1460,1,35,21,UMF 21 Víctor Rosales,08:00,20:00,Calle Juan Aldama,S/N,Calera de Víctor Rosales Centro,98500,Victor Rosales,Calera,Zacatecas
+1461,1,35,22,UMF 22 Florencia,08:00,20:00,Calle Heroico Colegio Militar,112,Florencia de Benito Juárez,99780,Florencia,Benito Juarez,Zacatecas
+1462,1,35,25,UMF 25 Huanusco,08:00,20:00,Calle 5 de Febrero Esq. 2 de Abril,S/N,Huanusco,99670,Huanusco,Huanusco,Zacatecas
+1463,1,35,26,UMF 26 Juan Aldama,08:00,20:00,Calle Plutarco Elias Calles,S/N,Juan Aldama,98300,Juan Aldama,Juan Aldama,Zacatecas
+1464,1,35,27,UMF 27 Juchipila,08:00,20:00,Carretera Guadalajara Saltillo,128,Juchipila,99960,Juchipila,Juchipila,Zacatecas
+1465,1,35,28,UMF 28 Loreto,08:00,20:00,Calle Ignacio Zaragoza Norte,602,Vega,98835,Loreto,Loreto,Zacatecas
+1466,1,35,29,UMF 29 Luis Moya,08:00,20:00,Avenida Emiliano Zapata Ote,18,Luis Moya Centro,98770,Luis Moya,Luis Moya,Zacatecas
+1467,1,35,3,UMF 3 Guadalupe,08:00,20:00,Calle 1910,123,Guadalupe Centro,98600,Guadalupe,Guadalupe,Zacatecas
+1468,1,35,31,UMF 31 Momax,08:00,20:00,Carretera a Tlatenango,S/N,Momax,99720,Momax,Momax,Zacatecas
+1469,1,35,33,UMF 33 Morelos,08:00,20:00,Calle Providencia,S/N,Morelos,98100,Morelos,Morelos,Zacatecas
+1470,1,35,35,UMF 35 Noria Ángeles,08:00,20:00,Calle Niños Heroes,S/N,Noria de Ángeles,98841,Noria de Angeles,Noria de Angeles,Zacatecas
+1471,1,35,36,UMF 36 Ojocaliente,08:00,20:00,Avenida Esteban Castorena,S/N,Ojo Caliente,98710,Ojocaliente,Ojocaliente,Zacatecas
+1472,1,35,39,UMF 39 Tabasco,08:00,20:00,Calle Santos Degollado,114,Tabasco,99630,Tabasco,Tabasco,Zacatecas
+1473,1,35,4,UMF 4 Guadalupe,08:00,20:00,Avenida México,S/N,Guadalupe Centro,98601,Guadalupe,Guadalupe,Zacatecas
+1474,1,35,42,UMF 42 Teul González,08:00,20:00,Calle Independencia,S/N,Teú de González Ortega,99800,Teul de Gonzalez Ortega,Teul de Gonzalez Ortega,Zacatecas
+1475,1,35,43,UMF 43 Tlaltenango,08:00,20:00,Calle Francisco I Madero,231,Tlaltenango de Sanchez Román,99700,Tlaltenango de Sanchez Roman,Tlaltenango de Sanchez Roman,Zacatecas
+1476,1,35,44,UMF 44 Valparaiso,08:00,20:00,Carretera Atotonilco Km 1,S/N,Lomas del Valle,99259,Valparaiso,Valparaiso,Zacatecas
+1477,1,35,49,UMF 49 Sain Alto,08:00,20:00,Calle 18 de Julio,S/N,Sain Alto,99130,Sain Alto,Sain Alto,Zacatecas
+1478,1,35,5,UMF 5 Jerez,08:00,20:00,Boulevard Bernardo Quintana (La Suave Patria),S/N,Banrural,99340,Jerez de Garcia Salinas,Jerez,Zacatecas
+1479,1,35,52,UMF 52 Cañitas de F. Pescador,08:00,20:00,Calle Estacion de Fcc,S/N,Cañitas Felipe Pescador,98480,Cañitas de Felipe Pescador,Cañitas de Felipe Pescador,Zacatecas
+1480,1,35,55,UMF 55 Fresnillo,08:00,20:00,Calle Siglo XXI,S/N,Fresnillo Centro,99900,Fresnillo,Fresnillo,Zacatecas
+1481,1,35,57,UMF 57 Zacatecas,08:00,20:00,Avenida Sierra Madre,509,Colinas del Padre 3A Sección,98085,Zacatecas,Zacatecas,Zacatecas
+1482,1,35,6,UMF 6 Río Grande,08:00,20:00,Calle Lerma,23,Rio Grande,98429,Rio Grande,Rio Grande,Zacatecas
+1483,1,35,7,UMF 7 Sombrerete,08:00,20:00,Calle Cristobal Colon,S/N,Del Oro,99103,Sombrerete,Sombrerete,Zacatecas
+1484,1,35,9,UMF 9 Concepción,08:00,20:00,Calle Francisco I. Madero,S/N,Concepción del Oro,98200,Concepcion del Oro,Concepcion del Oro,Zacatecas
+1485,1,35,58,Unidad de Medicina Familiar No. 58,08:00,20:00,Calle Fuente del Parque,485,Villafontana,98612,Guadalupe,Guadalupe,Zacatecas
+1486,13,35,1,HGZ 1 Zacatecas,00:00,23:59,Calle Torreón,313,Lomas de la Soledad,98040,Zacatecas,Zacatecas,Zacatecas
+1487,13,35,2,Hospital General de Zona No. 02,00:00,23:59,Avenida Hidalgo,414,Centro,99000,Fresnillo,Fresnillo,Zacatecas

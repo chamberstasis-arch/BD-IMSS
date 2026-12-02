@@ -1,0 +1,11 @@
+# Datos personales reales: jamás se versionan
+Legacy/Formatos/
+
+# No se publican: citan identificadores o traen nombres completos de personas
+*.zip
+Legacy/Planeaci*
+Legacy/Revisi*
+
+__pycache__/
+*.pyc
+.env
