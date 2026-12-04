@@ -1,9 +1,9 @@
 parentesco_id,clave,parentesco
 1,OR,Asegurado Ordinario (Titular Activo)
-2,ES,Asegurado Estudiante (Seguro Facultativo)
+2,ES,Asegurado Estudiante (Facultativo)
 3,PE,Pensionado Titular
-4,FA,Asegurado Titular Seguro de Salud para la Familia
-5,VO,Asegurado por Incorporación Voluntaria
+4,FA,Asegurado Seguro de Salud Familiar
+5,VO,Asegurado Incorporación Voluntaria
 6,CONY,Cónyuge (Esposa / Esposo)
 7,CONC,Concubina / Concubinario
 8,UCIV,Persona con Unión Civil

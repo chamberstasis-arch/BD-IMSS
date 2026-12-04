@@ -1,36 +1,36 @@
-organo_id,ooad_id,estado_ubicacion,nombre_director
-1,1,Aguascalientes,Dr. Óscar Arturo Martínez Rodríguez
-2,2,Baja California,Dra. Desirée Sagarnaga Durante
-3,3,Baja California Sur,Dr. José Luis Ahuja Navarro
-4,4,Campeche,Dr. Carlos Félix Medina Villegas
-5,5,Chiapas,Dr. Enrique Leobardo Ureña Bogarín
-6,6,Chihuahua,Dr. Arturo Daniel Bonilla y Calderón
-7,7,Coahuila de Zaragoza,Dr. Francisco Javier Padilla del Toro
-8,8,Colima,Dr. Edgar Javán Vargas Salazar
-9,9,Ciudad de México,Dr. José Antonio Zamudio González
-10,10,Ciudad de México,Dr. Juan José Evangelista Salazar
-11,11,Durango,Enf. Julio Gutiérrez Méndez
-12,12,Estado de México,Dr. Misael Ley Mejía
-13,13,Estado de México,Dra. Miralda Aguilar Patraca
-14,14,Guanajuato,Dr. Marco Antonio Hernández Carrillo
-15,15,Guerrero,Enf. Josefina Estrada Martínez
-16,16,Hidalgo,Dra. Claudia Díaz Pérez
-17,17,Jalisco,Enf. Edith Bermúdez Alonzo
-18,18,Michoacán de Ocampo,Enf. María Luisa Rodea Pimentel
-19,19,Morelos,Dr. Francisco Monsebaiz Salinas
-20,20,Nayarit,Dr. Jorge Martínez Torres
-21,21,Nuevo León,Dra. Karla Guadalupe López López
-22,22,Oaxaca,Dr. José David Orgaz Fernández
-23,23,Puebla,Dra. María Aurora Treviño García
-24,24,Querétaro,Enf. Martha Eloísa Sánchez Vázquez
-25,25,Quintana Roo,Dra. Xóchitl Refugio Romero Guerrero
-26,26,San Luis Potosí,Dra. María Guadalupe del Rosario Garrido Rojano
-27,27,Sinaloa,Dr. Luis Rafael López Ocaña
-28,28,Sonora,Dr. Edgar Jesús Zitle García
-29,29,Tabasco,Enf. Rosa Herlinda Madrigal Miramontes
-30,30,Tamaulipas,Dra. Velia Patricia Silva Delfín
-31,31,Tlaxcala,Dr. José Luis Aranza Aguilar
-32,32,Veracruz de Ignacio de la Llave,Dra. María de Lourdes Carranza Bernal
-33,33,Veracruz de Ignacio de la Llave,Dra. Célida Duque Molina
-34,34,Yucatán,Dra. Miriam Victoria Sánchez Castro
-35,35,Zacatecas,Dra. Saandra Durán Vázquez
+organo_id,nombre,nombre_director,estado_ubicacion
+1,OOAD Aguascalientes,Dr. Óscar Arturo Martínez Rodríguez,Aguascalientes
+2,OOAD Baja California,Dra. Desirée Sagarnaga Durante,Baja California
+3,OOAD Baja California Sur,Dr. José Luis Ahuja Navarro,Baja California Sur
+4,OOAD Campeche,Dr. Carlos Félix Medina Villegas,Campeche
+5,OOAD Chiapas,Dr. Enrique Leobardo Ureña Bogarín,Chiapas
+6,OOAD Chihuahua,Dr. Arturo Daniel Bonilla y Calderón,Chihuahua
+7,OOAD Coahuila,Dr. Francisco Javier Padilla del Toro,Coahuila de Zaragoza
+8,OOAD Colima,Dr. Edgar Javán Vargas Salazar,Colima
+9,OOAD Ciudad de México Norte,Dr. José Antonio Zamudio González,Ciudad de México
+10,OOAD Ciudad de México Sur,Dr. Juan José Evangelista Salazar,Ciudad de México
+11,OOAD Durango,Enf. Julio Gutiérrez Méndez,Durango
+12,OOAD Estado de México Oriente,Dr. Misael Ley Mejía,Estado de México
+13,OOAD Estado de México Poniente,Dra. Miralda Aguilar Patraca,Estado de México
+14,OOAD Guanajuato,Dr. Marco Antonio Hernández Carrillo,Guanajuato
+15,OOAD Guerrero,Enf. Josefina Estrada Martínez,Guerrero
+16,OOAD Hidalgo,Dra. Claudia Díaz Pérez,Hidalgo
+17,OOAD Jalisco,Enf. Edith Bermúdez Alonzo,Jalisco
+18,OOAD Michoacán,Enf. María Luisa Rodea Pimentel,Michoacán de Ocampo
+19,OOAD Morelos,Dr. Francisco Monsebaiz Salinas,Morelos
+20,OOAD Nayarit,Dr. Jorge Martínez Torres,Nayarit
+21,OOAD Nuevo León,Dra. Karla Guadalupe López López,Nuevo León
+22,OOAD Oaxaca,Dr. José David Orgaz Fernández,Oaxaca
+23,OOAD Puebla,Dra. María Aurora Treviño García,Puebla
+24,OOAD Querétaro,Enf. Martha Eloísa Sánchez Vázquez,Querétaro
+25,OOAD Quintana Roo,Dra. Xóchitl Refugio Romero Guerrero,Quintana Roo
+26,OOAD San Luis Potosí,Dra. María Guadalupe del Rosario Garrido Rojano,San Luis Potosí
+27,OOAD Sinaloa,Dr. Luis Rafael López Ocaña,Sinaloa
+28,OOAD Sonora,Dr. Edgar Jesús Zitle García,Sonora
+29,OOAD Tabasco,Enf. Rosa Herlinda Madrigal Miramontes,Tabasco
+30,OOAD Tamaulipas,Dra. Velia Patricia Silva Delfín,Tamaulipas
+31,OOAD Tlaxcala,Dr. José Luis Aranza Aguilar,Tlaxcala
+32,OOAD Veracruz Norte,Dra. María de Lourdes Carranza Bernal,Veracruz de Ignacio de la Llave
+33,OOAD Veracruz Sur,Dra. Célida Duque Molina,Veracruz de Ignacio de la Llave
+34,OOAD Yucatán,Dra. Miriam Victoria Sánchez Castro,Yucatán
+35,OOAD Zacatecas,Dra. Saandra Durán Vázquez,Zacatecas

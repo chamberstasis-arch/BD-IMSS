@@ -9,3 +9,11 @@ Legacy/Revisi*
 __pycache__/
 *.pyc
 .env
+
+# Generados por construir.py
+construccion.log
+sql/dbeaver/
+
+# Carga masiva de datos ficticios: se regenera con construir.py (4 GB). La básica (datos/csv_basica) sí se versiona.
+datos/csv_masiva/
+servidor_temporal_*/

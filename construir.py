@@ -1,0 +1,155 @@
+#!/usr/bin/env python3
+"""Construye la base del IMSS (modelo v15) de principio a fin con un solo comando.
+
+    python3 construir.py --temporal     prueba todo en un servidor PostgreSQL desechable
+    python3 construir.py                crea la base «imss» en tu servidor PostgreSQL
+    python3 construir.py --recrear      igual, borrando antes la base «imss» si existe
+    python3 construir.py --solo-archivos  regenera CSV y scripts de DBeaver sin usar PostgreSQL
+
+Dos cargas de datos ficticios, con las mismas reglas (se combinan con cualquiera de las opciones de arriba):
+    --carga masiva   (por omisión) 1,000,000 de derechohabientes: unos 4 GB de CSV, 8 GB de base, 10 minutos.
+                     Se genera con el zip de catálogos y se carga como pg_restore (sql/22, sql/14_carga_masiva.sql).
+    --carga basica   5,000 derechohabientes: 20 MB de CSV versionados en git, menos de un minuto; no requiere el
+                     zip. Cada fila entra con llaves foráneas y disparadores activos (sql/21).
+    --derechohabientes N   otro volumen para la carga elegida.
+Las dos exigen todas las reglas del modelo (public.fn_exigir_reglas) antes de confirmar: si algo no cumple, no se
+guarda nada.
+
+Pasos: CSV (si está el zip de catálogos) → scripts DBeaver → estructura → comparación con el .drawio →
+carga → verificación → pruebas de reglas → consultas de ejemplo → diagrama relacional → análisis de campo del zip.
+La conexión usa las variables habituales de PostgreSQL (PGHOST, PGPORT, PGUSER, PGPASSWORD).
+"""
+import argparse
+import glob
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+
+RAIZ = os.path.dirname(os.path.abspath(__file__))
+REGISTRO = os.path.join(RAIZ, 'construccion.log')
+
+
+def paso(titulo, orden, mostrar=False):
+    print(f'→ {titulo}', flush=True)
+    inicio = time.time()
+    r = subprocess.run(orden, cwd=RAIZ, capture_output=True, text=True)
+    with open(REGISTRO, 'a', encoding='utf-8') as f:
+        f.write(f'\n===== {titulo}\n$ {" ".join(orden)}\n{r.stdout}{r.stderr}')
+    if r.returncode:
+        print((r.stdout + r.stderr)[-4000:])
+        raise SystemExit(f'✗ Falló el paso «{titulo}». Detalle completo en {REGISTRO}')
+    if mostrar:
+        print('\n'.join('    ' + linea for linea in r.stdout.rstrip().split('\n')))
+    print(f'  listo ({time.time() - inicio:.1f} s)', flush=True)
+    return r.stdout
+
+
+def script(nombre):
+    return [sys.executable, '-B', os.path.join(RAIZ, nombre)]
+
+
+def psql(*args):
+    return ['psql', '-X', '-q', '-v', 'ON_ERROR_STOP=1', *args]
+
+
+def construir_base(base, recrear, con_zip, carga):
+    os.environ['PGDATABASE'] = base
+    existe = subprocess.run(['psql', '-XAtq', '-d', 'postgres', '-c',
+                             f"SELECT 1 FROM pg_database WHERE datname = '{base}'"], capture_output=True, text=True)
+    if existe.returncode:
+        raise SystemExit('✗ No hay conexión con PostgreSQL:\n' + existe.stderr +
+                         'Arranca el servidor o usa:  python3 construir.py --temporal')
+    if existe.stdout.strip():
+        if not recrear:
+            raise SystemExit(f'✗ La base «{base}» ya existe. Usa --recrear para borrarla y crearla de nuevo.')
+        paso(f'Borrar la base {base}', ['dropdb', base])
+    paso(f'Crear la base {base}', ['createdb', '--encoding=UTF8', '--template=template0', base])
+    paso('Estructura, reglas y vistas', psql('-1', '-f', 'sql/instalar_esquema.sql'))
+    paso('Comparar la base contra IMSS_relacional_v15.drawio', script('datos/verificar_modelo.py'), mostrar=True)
+    paso('Cargar datos del zip', psql('-f', 'sql/20_carga_datos_zip.sql'))
+    if carga == 'basica':
+        paso('Carga básica de datos ficticios (fila por fila, con todo activo)', psql('-f', 'sql/21_carga_basica.sql'))
+    else:
+        paso('Carga masiva de datos ficticios (llaves e índices se reponen y revisan al final)',
+             psql('-f', 'sql/22_carga_masiva.sql'))
+    paso('Verificar los datos cargados', psql('-f', 'sql/30_verificacion.sql'))
+    salida = paso('Probar que las reglas rechazan datos inválidos', psql('-f', 'sql/31_pruebas_reglas.sql'))
+    print('\n'.join('    ' + linea for linea in salida.rstrip().split('\n')[-5:]))
+    paso('Correr las consultas de ejemplo', psql('-f', 'sql/32_consultas.sql'))
+    paso('Generar el diagrama y el esquema en texto', script('relacional/generar_diagrama.py'), mostrar=True)
+    if con_zip:
+        paso('Análisis de campo de los catálogos (ANALISIS_CATALOGOS_v15.md)', script('datos/analizar_catalogos.py'), mostrar=True)
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument('--base', default='imss', help='nombre de la base (por omisión: imss)')
+    p.add_argument('--recrear', action='store_true', help='borrar la base si ya existe')
+    p.add_argument('--temporal', action='store_true', help='usar un servidor desechable que se elimina al terminar')
+    p.add_argument('--solo-archivos', action='store_true', help='no usar PostgreSQL')
+    p.add_argument('--sin-regenerar', action='store_true', help='usar los CSV ya existentes')
+    p.add_argument('--carga', choices=['masiva', 'basica'], default='masiva',
+                   help='masiva: 1,000,000 de derechohabientes (por omisión); basica: 5,000, versionada en git')
+    p.add_argument('--derechohabientes', type=int, help='otro volumen para la carga elegida')
+    a = p.parse_args()
+
+    if os.path.exists(REGISTRO):
+        os.remove(REGISTRO)
+    con_zip = bool(glob.glob(os.path.join(RAIZ, 'Catalogos_BD_IMSS_v15*.zip')))
+    generador = script('datos/generar_datos_inventados.py')
+    volumen = ['--derechohabientes', str(a.derechohabientes)] if a.derechohabientes else []
+    if a.sin_regenerar or not con_zip:
+        print('Se usan los CSV existentes' + ('' if con_zip else ' (no está el zip de catálogos)'))
+        if a.derechohabientes:
+            print(f'  (se ignora --derechohabientes {a.derechohabientes}: sin regenerar no cambia el volumen)')
+        if a.carga == 'masiva' and not glob.glob(os.path.join(RAIZ, 'datos', 'csv_masiva', '*.csv')):
+            raise SystemExit('✗ No hay datos de la carga masiva (datos/csv_masiva): se generan con el zip de catálogos.\n'
+                             '  Sin el zip, usa la carga básica, que viene en git:  python3 construir.py --carga basica')
+    else:
+        paso('Convertir los catálogos del zip a CSV', script('datos/preparar_datos_zip.py'), mostrar=False)
+        # la básica se regenera siempre (segundos): está versionada y debe seguir al generador
+        paso('Generar la carga básica', generador + ['--carga', 'basica'] + (volumen if a.carga == 'basica' else []),
+             mostrar=a.carga == 'basica')
+        if a.carga == 'masiva':
+            paso('Generar la carga masiva', generador + ['--carga', 'masiva'] + volumen, mostrar=True)
+    paso('Generar los scripts para DBeaver', script('datos/exportar_dbeaver.py'), mostrar=True)
+    if a.solo_archivos:
+        return
+
+    faltan = [x for x in ('psql', 'createdb', 'dropdb') if not shutil.which(x)]
+    if faltan:
+        raise SystemExit(f'✗ Faltan programas de PostgreSQL en el PATH: {", ".join(faltan)}')
+    if not a.temporal:
+        construir_base(a.base, a.recrear, con_zip, a.carga)
+        print(f'\n✓ Base «{a.base}» construida y verificada (carga {a.carga}).')
+        return
+
+    # el socket va en /tmp (ruta corta, sin espacios); los datos, en disco: la base ocupa varios GB y /tmp suele ser RAM
+    carpeta = tempfile.mkdtemp(prefix='imss_pg_')
+    datos = tempfile.mkdtemp(prefix='servidor_temporal_', dir=RAIZ)
+    ajustes = ("-c listen_addresses='' -c fsync=off -c synchronous_commit=off -c full_page_writes=off "
+               "-c wal_level=minimal -c max_wal_senders=0 -c max_wal_size=16GB -c checkpoint_timeout=30min "
+               "-c shared_buffers=2GB -c maintenance_work_mem=2GB -c work_mem=64MB -c max_parallel_maintenance_workers=4")
+    try:
+        paso('Preparar un servidor desechable', ['initdb', '-D', datos, '-A', 'trust', '-E', 'UTF8', '--no-locale'])
+        os.environ.update(PGHOST=carpeta, PGPORT='5432')
+        os.environ.pop('PGUSER', None)
+        # sin capturar la salida: el servidor queda en segundo plano y retendría la tubería
+        subprocess.run(['pg_ctl', '-D', datos, '-l', os.path.join(carpeta, 'servidor.log'),
+                        '-o', f"-k {carpeta} {ajustes}", '-w', 'start'],
+                       check=True, stdout=subprocess.DEVNULL)
+        try:
+            construir_base(a.base, False, con_zip, a.carga)
+            print(f'\n✓ Todo se construyó y verificó en el servidor desechable (carga {a.carga}; ya eliminado).')
+        finally:
+            subprocess.run(['pg_ctl', '-D', datos, '-m', 'fast', '-w', 'stop'], stdout=subprocess.DEVNULL)
+    finally:
+        shutil.rmtree(carpeta, ignore_errors=True)
+        shutil.rmtree(datos, ignore_errors=True)
+
+
+if __name__ == '__main__':
+    main()

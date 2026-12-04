@@ -37,25 +37,25 @@ SELECT json_agg(t) FROM (
 
 MODULOS = {
     'organizacion': ('Organización y unidades médicas', '#E1FBFC', [
-        ['organo_desconcentrado', 'ooad', 'ooad_telefono', 'umae'],
-        [130, 'subdelegacion', 'subdelegacion_telefono', 'tipo_unidad_medica'],
-        ['unidad_medica', 'unidad_medica_telefono'],
+        ['organo_desconcentrado', 'ooad', 'telefono_ooad', 'umae'],
+        [130, 'subdelegacion', 'telefono_subdelegacion', 'tipo_unidad_medica'],
+        ['unidad_medica', 'telefono_unidad'],
         ['area_medica', 'area_unidad', 'consultorio']]),
     'laboratorio': ('Laboratorio y gabinete', '#FFE6CC', [
         ['solicitud_estudio'], ['detalle_solicitud', 'detalle_laboratorio', 'detalle_gabinete'],
-        ['resultado', 'estudio', 'estudio_indicacion'], ['detalle_estudio', 'parametro', 'bloque']]),
-    'afiliacion': ('Afiliación', '#FFF2CC', [['patron', 'patron_contacto'], ['registro_patronal', 'modalidad', 'afiliacion']]),
+        ['resultado', 'estudio'], ['detalle_estudio', 'parametro', 'bloque']]),
+    'afiliacion': ('Afiliación', '#FFF2CC', [['patron', 'contacto_patron'], ['registro_patronal', 'modalidad', 'afiliacion']]),
     'derechohabiencia': ('Derechohabiencia', '#E1D5E7', [
-        ['derechohabiente', 'derechohabiente_telefono'], ['asegurado', 'beneficiario', 'parentesco'], ['registro_beneficiario']]),
+        ['derechohabiente', 'telefono_derechohabiente'], ['asegurado', 'beneficiario', 'parentesco'],
+        ['registro_beneficiario', 'adscripcion']]),
     'consulta': ('Consulta y urgencias', '#F8CECC', [['cita'], ['urgencia', 'triage']]),
-    'farmacia': ('Farmacia', '#D5E8D4', [['farmacia', 'farmacia_medicamento', 'medicamento'], ['receta', 'detalle_receta']]),
-    'personal': ('Personal', '#D4F1F0', [['especialidad', 'empleado', 'empleado_telefono']]),
+    'farmacia': ('Farmacia', '#D5E8D4', [['farmacia', 'almacena', 'medicamento'], ['receta', 'detalle_receta']]),
+    'personal': ('Personal', '#D4F1F0', [['especialidad', 'empleado', 'telefono_empleado']]),
     'expediente': ('Expediente clínico', '#E8F0D8', [
-        ['expediente', 'expediente_alergia', 'expediente_padecimiento'], ['nota_medica', 'tipo_nota'],
-        ['nota_consulta', 'nota_urgencia', 'nota_hospitalizacion']]),
-    'hospitalizacion': ('Hospitalización', '#FADBE7', [
-        ['hospitalizacion', 'egreso', 'egreso_indicacion'], ['asignacion_cama', 'hospitalizacion_empleado', 'cama']]),
-    'incapacidad': ('Incapacidades', '#EDE5D3', [['incapacidad'], ['incapacidad_afiliacion', 'ramo_seguro', 'tipo_incapacidad']]),
+        ['expediente', 'alergia_expediente', 'padecimiento_expediente'], ['nota_medica', 'tipo_nota'],
+        ['nota_consulta', 'nota_urgencia']]),
+    'hospitalizacion': ('Hospitalización', '#FADBE7', [['ingreso', 'egreso'], ['asigna', 'medico_trata', 'cama']]),
+    'incapacidad': ('Incapacidades', '#EDE5D3', [['incapacidad'], ['cubre_empleo', 'ramo_seguro', 'tipo_incapacidad']]),
 }
 FILAS_COMPLETO = [['organizacion', 'laboratorio'],
                   ['afiliacion', 'derechohabiencia', 'consulta', 'farmacia', 'personal'],
@@ -178,7 +178,7 @@ def pagina_completa(tablas):
     for clave in list(p.nodos):
         for fk in tablas[clave]['fks']:
             p.enlazar(clave, fk, fk['ref'])
-    p.textos.append((40, 36, 'IMSS — Modelo relacional (a partir del E-R v13) · 62 tablas', 28))
+    p.textos.append((40, 36, f'IMSS — Modelo relacional v15 · {len(tablas)} tablas', 28))
     p.leyenda(40, 56)
     return p
 
@@ -221,8 +221,8 @@ def pagina_puentes(tablas):
     p.textos.append((40, 36, 'Dónde están las tablas puente (join tables)', 26))
     p.leyenda(40, 56)
     y = 150
-    for grupo, clase in (('Puentes nuevos: rombos N:M del E-R', 'PUENTE'),
-                         ('Entidades del E-R que ya funcionan como puente', 'ASOCIATIVA')):
+    for grupo, clase in (('Tablas puente puras (llave compuesta)', 'PUENTE'),
+                         ('Entidades asociativas (puente con atributos o llave propia)', 'ASOCIATIVA')):
         p.textos.append((40, y, grupo, 20))
         y += 24
         for nombre in sorted(n for n, t in tablas.items() if t['clase'] == clase):

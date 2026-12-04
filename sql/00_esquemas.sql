@@ -1,6 +1,6 @@
--- BD IMSS · generado a partir de IMSSv13.drawio
--- Un esquema por módulo del E-R.
-CREATE EXTENSION IF NOT EXISTS btree_gist;   -- para las restricciones de exclusión (traslapes)
+-- BD IMSS · según IMSS_relacional_v15.drawio
+-- Un esquema por módulo. Requiere PostgreSQL 15 o posterior.
+CREATE EXTENSION IF NOT EXISTS btree_gist;   -- para la restricción de exclusión (traslapes de cama)
 
 CREATE SCHEMA organizacion;
 CREATE SCHEMA personal;

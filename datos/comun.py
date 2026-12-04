@@ -2,6 +2,7 @@
 import csv
 import io
 import os
+import re
 import sys
 import zipfile
 
@@ -10,12 +11,20 @@ RAIZ = os.path.dirname(AQUI)
 sys.path.insert(0, AQUI)
 import lector_xlsx  # noqa: E402
 
-ZIP = os.path.join(RAIZ, 'csv-20261201T222837Z-1-001.zip')
+PATRON_ZIP = 'Catalogos_BD_IMSS_v15*.zip'           # catálogos oficiales para v15 (el más reciente si hay varios)
+
+
+def ruta_zip():
+    import glob
+    encontrados = sorted(glob.glob(os.path.join(RAIZ, PATRON_ZIP)))
+    if not encontrados:
+        raise FileNotFoundError(f'No está el zip de catálogos ({PATRON_ZIP}) en la carpeta raíz')
+    return encontrados[-1]
 
 
 def hoja(nombre_archivo, indice_hoja=0, carpeta=None):
     """Filas de un .xlsx del zip como lista de diccionarios."""
-    with zipfile.ZipFile(ZIP) as z:
+    with zipfile.ZipFile(ruta_zip()) as z:
         candidatos = sorted(n for n in z.namelist() if n.split('/')[-1] == nombre_archivo
                             and (carpeta is None or carpeta in n))
         if not candidatos:
@@ -40,8 +49,18 @@ def texto(v):
     return s or None
 
 
-def cp(v):
+def digitos(v):
+    """Número que Excel guardó como número (4.499139022E9, 1645.0) -> sus dígitos ('4499139022', '1645')."""
     s = texto(v)
+    if s and re.fullmatch(r'\d+(\.\d+)?[eE]\+?\d+', s):
+        from decimal import Decimal
+        s = str(int(Decimal(s)))
+    return s
+
+
+def cp(v):
+    """Código postal: Excel lo guardó como número y le quitó el cero inicial (1645 -> 01645)."""
+    s = digitos(v)
     return s.zfill(5) if s else None
 
 
@@ -55,6 +74,55 @@ def lista(v):
     return vistos
 
 
+class Ajustes:
+    """Registra cada dato del zip que hubo que cambiar para cumplir el modelo v15."""
+
+    def __init__(self):
+        self.filas = []
+
+    def anotar(self, columna, id_, original, cargado, motivo):
+        self.filas.append((columna, id_, original, cargado, motivo))
+
+    def recortar(self, columna, id_, valor, largo):
+        s = texto(valor)
+        if s is None or len(s) <= largo:
+            return s
+        corte = s[:largo + 1].rsplit(' ', 1)[0][:largo].rstrip(' ,;.-(')
+        self.anotar(columna, id_, s, corte, f'excede {largo} caracteres')
+        return corte
+
+    def telefono(self, columna, id_, valor):
+        """Primer teléfono del valor, solo con sus 10 dígitos."""
+        partes = lista(digitos(valor))
+        if not partes:
+            return None
+        solo = re.sub(r'\D', '', partes[0])
+        if len(solo) != 10:
+            self.anotar(columna, id_, valor, None, 'no tiene 10 dígitos')
+            return None
+        if len(partes) > 1:
+            self.anotar(columna, id_, valor, solo, 'la columna admite un solo teléfono')
+        return solo
+
+    def telefonos(self, columna, id_, valor):
+        salida = []
+        for parte in lista(digitos(valor)):
+            solo = re.sub(r'\D', '', parte)
+            if len(solo) != 10:
+                self.anotar(columna, id_, parte, None, 'no tiene 10 dígitos')
+            elif solo not in salida:
+                salida.append(solo)
+        return salida
+
+    def escribir(self):
+        ruta = os.path.join(RAIZ, 'datos', 'ajustes_zip.csv')
+        with open(ruta, 'w', newline='', encoding='utf-8') as f:
+            w = csv.writer(f, lineterminator='\n')
+            w.writerow(['columna', 'id', 'original', 'cargado', 'motivo'])
+            w.writerows(self.filas)
+        print(f'  ajustes registrados en datos/ajustes_zip.csv: {len(self.filas)}')
+
+
 class Carga:
     """Acumula tablas en orden y genera los CSV y el .sql con \\copy."""
 
@@ -66,7 +134,11 @@ class Carga:
         self.tablas.append((nombre, columnas, [list(f) for f in filas]))
 
     def escribir(self, ruta_sql, titulo, identidades, extra=''):
-        os.makedirs(os.path.join(RAIZ, 'datos', self.carpeta), exist_ok=True)
+        carpeta = os.path.join(RAIZ, 'datos', self.carpeta)
+        os.makedirs(carpeta, exist_ok=True)
+        for viejo in os.listdir(carpeta):                       # todo lo de la carpeta es generado
+            if viejo.endswith('.csv'):
+                os.remove(os.path.join(carpeta, viejo))
         sql = [f'-- {titulo}',
                '-- ARCHIVO GENERADO. Ejecutar desde la carpeta raíz del proyecto:',
                f'--   psql -v ON_ERROR_STOP=1 -d imss -f {ruta_sql}',

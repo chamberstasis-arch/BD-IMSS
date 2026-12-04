@@ -1,5 +1,14 @@
 #!/usr/bin/env python3
-"""Convierte los catálogos del zip (armados contra E-R v7) al relacional de E-R v13.
+"""Convierte los catálogos oficiales para v15 (Catalogos_BD_IMSS_v15-*.zip, carpeta 01_carga_directa_postgresql)
+en los CSV y el script de carga del modelo IMSS_relacional_v15.drawio.
+
+El zip ya trae una hoja por tabla, con las columnas de v15. Aquí solo se:
+  · restaura lo que Excel alteró: códigos postales sin el cero inicial (1645 -> 01645) y teléfonos guardados como
+    número en notación científica (4.499139022E9 -> 4499139022);
+  · reparten las columnas que v15 modela aparte: el teléfono de OOAD, unidad médica y subdelegación va a su tabla
+    multivaluada (telefono_ooad, telefono_unidad, telefono_subdelegacion) y el correo del patrón a contacto_patron;
+  · sustituye el número del registro patronal reservado (posible dato tomado de un documento real).
+Cada dato que cambia (no los formatos de Excel) queda en datos/ajustes_zip.csv.
 
 Salida: datos/csv_zip/*.csv y sql/20_carga_datos_zip.sql
 Uso:    python3 datos/preparar_datos_zip.py
@@ -8,161 +17,145 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from comun import Carga, cp, entero, hoja, lista, texto  # noqa: E402
-from clues import horarios, numeros_de_unidad  # noqa: E402
+from comun import Ajustes, Carga, cp, digitos, entero, hoja, lista, ruta_zip, texto  # noqa: E402
 
-# --- Decisiones que NO vienen en el zip (ver 02_DATOS_REALES_VS_INVENTADOS.md) ---
-AREAS_CON_CAMAS = {9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 23, 24, 25, 26, 27, 30, 31,
-                   35, 36, 37, 38, 40, 43, 44}                       # área_medica_id
-AREA_DE_ESTUDIO = {'Imagenología y Radiodiagnóstico': 46, 'Anatomía Patológica': 47,
-                   'Gabinete de Cardiología': 18, 'Gabinete de Neumología': 26}
-AREA_LABORATORIO = 45                                                # resto de áreas de estudio
-AREAS_GABINETE = {'Imagenología y Radiodiagnóstico', 'Gabinete de Cardiología', 'Gabinete de Neumología'}
-CLAVE_RAMO = {'Enfermedad General': 'EG', 'Riesgo de Trabajo': 'RT', 'Maternidad': 'MAT'}
-# Registros patronales cuyo número se sustituye por uno ficticio (posible dato tomado de un documento real)
+# Registros patronales cuyo número se sustituye por uno ficticio (el zip trae uno que parece tomado de un documento real)
 REGISTROS_RESERVADOS = {1}
+DOMICILIO = ['calle', 'numero', 'colonia', 'codigo_postal', 'ciudad', 'municipio', 'estado']
 
 
-def hora(fraccion):
-    """Excel guarda la hora como fracción de día."""
-    if fraccion in (None, ''):
-        return None
-    minutos = min(round(float(fraccion) * 1440), 1439)
-    return f'{minutos // 60:02d}:{minutos % 60:02d}'
+def hora(v):
+    """'08:00:00' tal cual; si Excel la guardó como fracción de día, se convierte."""
+    s = texto(v)
+    if s is None or ':' in s:
+        return s
+    minutos = min(round(float(s) * 1440), 1439)
+    return f'{minutos // 60:02d}:{minutos % 60:02d}:00'
+
+
+def booleano(v):
+    return {'1': True, '0': False, 'true': True, 'false': False}[texto(v).lower()]
+
+
+def decimal(v):
+    s = texto(v)
+    return None if s is None else s
 
 
 def main():
+    print(f'  zip: {os.path.basename(ruta_zip())}')
     c = Carga('csv_zip')
+    a = Ajustes()
 
-    ooad = hoja('ooad.xlsx')
-    umae = hoja('umae.xlsx')
-    base_umae = max(entero(r['ooad_id']) for r in ooad)              # organo_id de UMAE = base + umae_id
-    subs = hoja('subdelegacion.xlsx')
-    tipos = hoja('tipo_unidad_medica.xlsx')
-    unidades = hoja('unidad_medica_niveles_completos.xlsx')
-    servicios = hoja('servicio.xlsx')
-    servicio_unidad = hoja('servicio_unidad.xlsx')
+    def h(nombre):
+        return hoja(nombre, carpeta='01_carga_directa_postgresql')
 
+    def domicilio(tabla, id_, r):
+        return (a.recortar(f'{tabla}.calle', id_, r['calle'], 120), a.recortar(f'{tabla}.numero', id_, r['numero'], 10) or 'S/N',
+                a.recortar(f'{tabla}.colonia', id_, r['colonia'], 80), cp(r['codigo_postal']),
+                a.recortar(f'{tabla}.ciudad', id_, r['ciudad'], 80), texto(r['municipio']), texto(r['estado']))
+
+    # ---------------------------------------------------------------- organización
     c.tabla('organizacion.organo_desconcentrado', ['organo_id', 'nombre'],
-            [(entero(r['ooad_id']), texto(r['nombre'])) for r in ooad] +
-            [(base_umae + entero(r['umae_id']), texto(r['nombre'])) for r in umae])
-    c.tabla('organizacion.ooad', ['organo_id', 'ooad_id', 'estado_ubicacion', 'nombre_director'],
-            [(entero(r['ooad_id']), entero(r['ooad_id']), texto(r['estado_ubicacion']),
-              texto(r['nombre_director'])) for r in ooad])
-    c.tabla('organizacion.ooad_telefono', ['ooad_id', 'telefono'],
-            [(entero(r['ooad_id']), t) for r in ooad for t in lista(r['telefono'])])
-    c.tabla('organizacion.umae',
-            ['organo_id', 'umae_id', 'especialidad_principal', 'director', 'telefono', 'calle', 'numero',
-             'colonia', 'codigo_postal', 'ciudad', 'municipio', 'estado'],
-            [(base_umae + entero(r['umae_id']), entero(r['umae_id']), texto(r['especialidad_principal']),
-              texto(r['director']), texto(r['telefono']), texto(r['calle']), texto(r['numero']),
-              texto(r['colonia']), cp(r['codigo_postal']), texto(r['ciudad']), texto(r['municipio']),
-              texto(r['estado'])) for r in umae])
-    c.tabla('organizacion.subdelegacion', ['subdelegacion_id', 'ooad_id', 'nombre', 'municipio'],
-            [(entero(r['subdelegacion_id']), entero(r['ooad_id']), texto(r['nombre']), texto(r['municipio']))
-             for r in subs])
-    c.tabla('organizacion.subdelegacion_telefono', ['subdelegacion_id', 'telefono'],
-            [(entero(r['subdelegacion_id']), t) for r in subs for t in lista(r['telefono'])])
+            [(entero(r['organo_id']), texto(r['nombre'])) for r in h('01_organo_desconcentrado.xlsx')])
     c.tabla('organizacion.tipo_unidad_medica', ['tipo_unidad_medica_id', 'clave', 'nombre', 'nivel_atencion'],
-            [(entero(r['tipo_unidad_medica_id']), texto(r['clave']), texto(r['nombre']),
-              entero(r['nivel_atencion'])) for r in tipos])
-
-    ooad_de_sub = {entero(r['subdelegacion_id']): entero(r['ooad_id']) for r in subs}
-
-    def organo(u):
-        # v13: la unidad depende de un Órgano (OOAD o UMAE); la subdelegación solo sirve para llegar a la OOAD
-        if entero(u['umae_id']):
-            return base_umae + entero(u['umae_id'])
-        return ooad_de_sub[entero(u['subdelegacion_id'])]
-
-    reales = horarios(unidades)                                      # horarios registrados en CLUES
-    distintos = sum(1 for u in unidades if entero(u['unidad_medica_id']) in reales
-                    and reales[entero(u['unidad_medica_id'])] != (hora(u['hora_apertura']), hora(u['hora_cierre'])))
-    print(f'  horarios reales de CLUES: {len(reales)} de {len(unidades)} unidades; {distintos} difieren del zip')
-
-    def horario(u):
-        return reales.get(entero(u['unidad_medica_id']), (hora(u['hora_apertura']), hora(u['hora_cierre'])))
-
-    num_clues = numeros_de_unidad(unidades)
-    print(f'  número de unidad completado desde el nombre oficial en CLUES: {len(num_clues)}')
-
+            [(entero(r['tipo_unidad_medica_id']), texto(r['clave']), texto(r['nombre']), entero(r['nivel_atencion']))
+             for r in h('02_tipo_unidad_medica.xlsx')])
+    c.tabla('organizacion.area_medica', ['area_medica_id', 'nombre', 'descripcion', 'categoria', 'admite_camas'],
+            [(entero(r['area_medica_id']), texto(r['nombre']), texto(r['descripcion']), texto(r['categoria']),
+              booleano(r['admite_camas'])) for r in h('03_area_medica.xlsx')])
+    umae = h('14_umae.xlsx')
+    c.tabla('organizacion.umae', ['organo_id', 'nombre', 'director', 'telefono', 'especialidad_principal', *DOMICILIO],
+            [(entero(r['organo_id']), texto(r['nombre']), texto(r['director']),
+              a.telefono('umae.telefono', entero(r['organo_id']), r['telefono']),
+              a.recortar('umae.especialidad_principal', entero(r['organo_id']), r['especialidad_principal'], 80),
+              *domicilio('umae', entero(r['organo_id']), r)) for r in umae])
+    ooad = h('15_ooad.xlsx')
+    c.tabla('organizacion.ooad', ['organo_id', 'nombre', 'nombre_director', 'estado_ubicacion'],
+            [(entero(r['organo_id']), texto(r['nombre']), texto(r['nombre_director']), texto(r['estado_ubicacion']))
+             for r in ooad])
+    c.tabla('organizacion.telefono_ooad', ['organo_id', 'telefono'],
+            [(entero(r['organo_id']), t) for r in ooad
+             for t in a.telefonos('telefono_ooad.telefono', entero(r['organo_id']), r['telefono'])])
+    subs = h('18_subdelegacion.xlsx')
+    c.tabla('organizacion.subdelegacion', ['subdelegacion_id', 'ooad_id', 'nombre', 'municipio'],
+            [(entero(r['subdelegacion_id']), entero(r['ooad_id']), texto(r['nombre']), texto(r['municipio'])) for r in subs])
+    c.tabla('organizacion.telefono_subdelegacion', ['subdelegacion_id', 'telefono'],
+            [(entero(r['subdelegacion_id']), t) for r in subs
+             for t in a.telefonos('telefono_subdelegacion.telefono', entero(r['subdelegacion_id']), r['telefono'])])
+    unidades = h('16_unidad_medica.xlsx')
     c.tabla('organizacion.unidad_medica',
-            ['unidad_medica_id', 'tipo_unidad_medica_id', 'organo_id', 'numero_unidad', 'nombre',
-             'hora_apertura', 'hora_cierre', 'calle', 'numero', 'colonia', 'codigo_postal', 'ciudad',
-             'municipio', 'estado'],
-            [(entero(u['unidad_medica_id']), entero(u['tipo_unidad_medica_id']), organo(u),
-              texto(u['numero_unidad']) or num_clues.get(entero(u['unidad_medica_id'])), texto(u['nombre']),
-              *horario(u),
-              texto(u['calle']), texto(u['numero']), texto(u['colonia']), cp(u['codigo_postal']),
-              texto(u['ciudad']), texto(u['municipio']), texto(u['estado'])) for u in unidades])
-    c.tabla('organizacion.unidad_medica_telefono', ['unidad_medica_id', 'telefono'],
-            [(entero(u['unidad_medica_id']), t) for u in unidades for t in lista(u['telefono'])])
-    c.tabla('organizacion.area_medica', ['area_medica_id', 'nombre', 'descripcion', 'admite_camas'],
-            [(entero(r['servicio_id']), texto(r['nombre']), texto(r['descripcion']),
-              entero(r['servicio_id']) in AREAS_CON_CAMAS) for r in servicios])
-    c.tabla('organizacion.area_unidad', ['area_unidad_id', 'unidad_medica_id', 'area_medica_id', 'estatus'],
-            [(entero(r['servicio_unidad_id']), entero(r['unidad_medica_id']), entero(r['servicio_id']),
-              texto(r['estatus'])) for r in servicio_unidad])
+            ['unidad_medica_id', 'tipo_unidad_medica_id', 'organo_id', 'numero_unidad', 'nombre', 'hora_apertura',
+             'hora_cierre', *DOMICILIO],
+            [(entero(u['unidad_medica_id']), entero(u['tipo_unidad_medica_id']), entero(u['organo_id']),
+              texto(u['numero_unidad']), a.recortar('unidad_medica.nombre', entero(u['unidad_medica_id']), u['nombre'], 120),
+              hora(u['hora_apertura']), hora(u['hora_cierre']), *domicilio('unidad_medica', entero(u['unidad_medica_id']), u))
+             for u in unidades])
+    c.tabla('organizacion.telefono_unidad', ['unidad_medica_id', 'telefono'],
+            [(entero(u['unidad_medica_id']), t) for u in unidades
+             for t in a.telefonos('telefono_unidad.telefono', entero(u['unidad_medica_id']), u['telefono'])])
+    c.tabla('organizacion.area_unidad', ['area_unidad_id', 'unidad_medica_id', 'area_medica_id', 'piso_ala', 'estatus'],
+            [(entero(r['area_unidad_id']), entero(r['unidad_medica_id']), entero(r['area_medica_id']), texto(r['piso_ala']),
+              texto(r['estatus'])) for r in h('19_area_unidad.xlsx')])
 
+    # ---------------------------------------------------------------- personal, derechohabiencia, afiliación
     c.tabla('personal.especialidad', ['especialidad_id', 'nombre'],
-            [(entero(r['especialidad_id']), texto(r['nombre'])) for r in hoja('especialidad.xlsx')])
+            [(entero(r['especialidad_id']), texto(r['nombre'])) for r in h('10_especialidad.xlsx')])
     c.tabla('derechohabiencia.parentesco', ['parentesco_id', 'clave', 'parentesco'],
-            [(entero(r['tipo_derechohabiente_id']), texto(r['clave_calidad']), texto(r['calidad']))
-             for r in hoja('tipo_derechohabiente.xlsx')])
+            [(entero(r['parentesco_id']), texto(r['clave']), a.recortar('parentesco.parentesco', entero(r['parentesco_id']), r['parentesco'], 40))
+             for r in h('08_parentesco.xlsx')])
+    patrones = h('06_patron.xlsx')
+    c.tabla('afiliacion.patron', ['patron_id', 'rfc', 'razon_social', *DOMICILIO, 'telefono'],
+            [(entero(r['patron_id']), texto(r['rfc']), a.recortar('patron.razon_social', entero(r['patron_id']), r['razon_social'], 150),
+              *domicilio('patron', entero(r['patron_id']), r), a.telefono('patron.telefono', entero(r['patron_id']), r['telefono']))
+             for r in patrones])
+    # v15 no tiene correo: es un contacto del patrón (atributo multivaluado)
+    c.tabla('afiliacion.contacto_patron', ['patron_id', 'contacto'],
+            [(entero(r['patron_id']), x) for r in patrones for x in lista(r['correo_electronico'])])
 
-    patrones = hoja('500 patrones.xlsx')
-    c.tabla('afiliacion.patron',
-            ['patron_id', 'rfc', 'razon_social', 'calle', 'numero', 'colonia', 'codigo_postal', 'ciudad',
-             'municipio', 'estado'],
-            [(entero(r['patron_id']), texto(r['rfc']), texto(r['razon_social']), texto(r['calle']),
-              texto(r['numero']), texto(r['colonia']), cp(r['codigo_postal']), texto(r['ciudad']),
-              texto(r['municipio']), texto(r['estado'])) for r in patrones])
-    c.tabla('afiliacion.patron_contacto', ['patron_id', 'contacto'],
-            [(entero(r['patron_id']), t) for r in patrones for t in lista(r['telefono'])])
+    def registro(r):
+        i = entero(r['registro_patronal_id'])
+        numero = texto(r['numero_registro'])
+        if i in REGISTROS_RESERVADOS:
+            a.anotar('registro_patronal.numero_registro', i, '(reservado)', f'{i:011d}',
+                     'se sustituye por uno ficticio: parece tomado de un documento real')
+            numero = f'{i:011d}'
+        return (i, entero(r['patron_id']), entero(r['subdelegacion_id']), numero, entero(r['clase']),
+                digitos(r['fraccion']).zfill(3), decimal(r['prima']), texto(r['estado']))
+
     c.tabla('afiliacion.registro_patronal',
-            ['registro_patronal_id', 'patron_id', 'subdelegacion_id', 'numero_registro'],
-            [(entero(r['registro_patronal_id']), entero(r['patron_id']), entero(r['subdelegacion_id']),
-              f"{entero(r['registro_patronal_id']):011d}" if entero(r['registro_patronal_id']) in REGISTROS_RESERVADOS
-              else texto(r['numero_registro'])) for r in hoja('703 registros_patronales.xlsx')])
-    c.tabla('afiliacion.modalidad', ['modalidad_id', 'clave', 'descripcion', 'regimen', 'permite_beneficiarios'],
-            [(entero(r['modalidad_id']), entero(r['clave']), texto(r['descripcion']), texto(r['regimen']),
-              entero(r['permite_beneficiarios']) == 1) for r in hoja('modalidad.xlsx')])
+            ['registro_patronal_id', 'patron_id', 'subdelegacion_id', 'numero_registro', 'clase', 'fraccion', 'prima', 'estado'],
+            [registro(r) for r in h('21_registro_patronal.xlsx')])
+    c.tabla('afiliacion.modalidad', ['modalidad_id', 'clave', 'regimen', 'descripcion', 'permite_beneficiarios'],
+            [(entero(r['modalidad_id']), texto(r['clave']), texto(r['regimen']).lower(), texto(r['descripcion']),
+              booleano(r['permite_beneficiarios'])) for r in h('07_modalidad.xlsx')])
 
+    # ---------------------------------------------------------------- farmacia, laboratorio, expediente, incapacidad
     c.tabla('farmacia.medicamento', ['medicamento_id', 'nombre', 'presentacion', 'via_administracion'],
-            [(entero(r['medicamento_id']), texto(r['nombre']), texto(r['presentacion']),
-              texto(r['via_administracion'])) for r in hoja('medicamentos.xlsx')])
-
-    estudios = hoja('estudio.xlsx')
-    c.tabla('laboratorio.estudio', ['estudio_id', 'area_medica_id', 'nombre', 'tipo'],
-            [(entero(r['estudio_id']), AREA_DE_ESTUDIO.get(texto(r['area']), AREA_LABORATORIO),
-              texto(r['nombre']), 'gabinete' if texto(r['area']) in AREAS_GABINETE else 'laboratorio')
-             for r in estudios])
-    c.tabla('laboratorio.estudio_indicacion', ['estudio_id', 'indicacion'],
-            [(entero(r['estudio_id']), i) for r in estudios for i in lista(r['indicaciones'])])
-    parametros = hoja('parametro.xlsx')
-    c.tabla('laboratorio.parametro',
-            ['parametro_id', 'nombre', 'seccion', 'unidad_medida', 'valor_ref_min', 'valor_ref_max', 'valor_ref_texto'],
-            [(entero(r['parametro_id']), texto(r['nombre']), texto(r['seccion']), texto(r['unidad_medida']),
-              None if r['valor_ref_min'] is None else round(float(r['valor_ref_min']), 3),
-              None if r['valor_ref_max'] is None else round(float(r['valor_ref_max']), 3),
-              texto(r['valor_ref_texto'])) for r in parametros])
-    bloques = {}
-    for r in parametros:
-        if texto(r['seccion']):
-            bloques.setdefault(texto(r['seccion']), len(bloques) + 1)
-    c.tabla('laboratorio.bloque', ['bloque_id', 'nombre'], [(i, n) for n, i in bloques.items()])
-    seccion_de = {entero(r['parametro_id']): texto(r['seccion']) for r in parametros}
+            [(entero(r['medicamento_id']), texto(r['nombre']), texto(r['presentacion']), texto(r['via_administracion']))
+             for r in h('09_medicamento.xlsx')])
+    c.tabla('laboratorio.estudio', ['estudio_id', 'area_medica_id', 'nombre', 'tipo', 'indicaciones'],
+            [(entero(r['estudio_id']), entero(r['area_medica_id']), texto(r['nombre']), texto(r['tipo']), texto(r['indicaciones']))
+             for r in h('17_estudio.xlsx')])
+    c.tabla('laboratorio.parametro', ['parametro_id', 'nombre', 'unidad_medida', 'valor_ref_min', 'valor_ref_max', 'valor_ref_texto'],
+            [(entero(r['parametro_id']), texto(r['nombre']), texto(r['unidad_medida']), decimal(r['valor_ref_min']),
+              decimal(r['valor_ref_max']), texto(r['valor_ref_texto'])) for r in h('05_parametro.xlsx')])
+    c.tabla('laboratorio.bloque', ['bloque_id', 'nombre'],
+            [(entero(r['bloque_id']), texto(r['nombre'])) for r in h('04_bloque.xlsx')])
     c.tabla('laboratorio.detalle_estudio', ['detalle_estudio_id', 'estudio_id', 'parametro_id', 'bloque_id'],
-            [(entero(r['detalle_estudio_id']), entero(r['estudio_id']), entero(r['parametro_id']),
-              bloques.get(seccion_de[entero(r['parametro_id'])])) for r in hoja('detalle_estudio.xlsx')])
+            [(entero(r['detalle_estudio_id']), entero(r['estudio_id']), entero(r['parametro_id']), entero(r['bloque_id']))
+             for r in h('20_detalle_estudio.xlsx')])
+    c.tabla('expediente.tipo_nota', ['tipo_nota_id', 'nombre', 'contexto'],
+            [(entero(r['tipo_nota_id']), texto(r['nombre']), texto(r['contexto'])) for r in h('11_tipo_nota.xlsx')])
+    c.tabla('incapacidad.ramo_seguro', ['ramo_seguro_id', 'clave', 'nombre', 'descripcion'],
+            [(entero(r['ramo_seguro_id']), texto(r['clave']), texto(r['nombre']), texto(r['descripcion']))
+             for r in h('12_ramo_seguro.xlsx')])
+    c.tabla('incapacidad.tipo_incapacidad', ['tipo_incapacidad_id', 'clave', 'nombre', 'descripcion'],
+            [(entero(r['tipo_incapacidad_id']), texto(r['clave']), texto(r['nombre']), texto(r['descripcion']))
+             for r in h('13_tipo_incapacidad.xlsx')])
 
-    c.tabla('incapacidad.ramo_seguro', ['ramo_seguro_id', 'clave', 'nombre'],
-            [(entero(r['ramo_seguro_id']), CLAVE_RAMO[texto(r['nombre'])], texto(r['nombre']))
-             for r in hoja('ramo_seguro.xlsx')])
-
-    c.escribir('sql/20_carga_datos_zip.sql', 'Carga de los datos contenidos en el zip', [
-        ('organizacion.organo_desconcentrado', 'organo_id'), ('organizacion.ooad', 'ooad_id'),
-        ('organizacion.umae', 'umae_id'), ('organizacion.subdelegacion', 'subdelegacion_id'),
+    c.escribir('sql/20_carga_datos_zip.sql', 'Carga de los catálogos oficiales (zip Catalogos_BD_IMSS_v15)', [
+        ('organizacion.organo_desconcentrado', 'organo_id'), ('organizacion.subdelegacion', 'subdelegacion_id'),
         ('organizacion.tipo_unidad_medica', 'tipo_unidad_medica_id'),
         ('organizacion.unidad_medica', 'unidad_medica_id'), ('organizacion.area_medica', 'area_medica_id'),
         ('organizacion.area_unidad', 'area_unidad_id'), ('personal.especialidad', 'especialidad_id'),
@@ -170,8 +163,10 @@ def main():
         ('afiliacion.registro_patronal', 'registro_patronal_id'), ('afiliacion.modalidad', 'modalidad_id'),
         ('farmacia.medicamento', 'medicamento_id'), ('laboratorio.estudio', 'estudio_id'),
         ('laboratorio.parametro', 'parametro_id'), ('laboratorio.bloque', 'bloque_id'),
-        ('laboratorio.detalle_estudio', 'detalle_estudio_id'), ('incapacidad.ramo_seguro', 'ramo_seguro_id'),
+        ('laboratorio.detalle_estudio', 'detalle_estudio_id'), ('expediente.tipo_nota', 'tipo_nota_id'),
+        ('incapacidad.ramo_seguro', 'ramo_seguro_id'), ('incapacidad.tipo_incapacidad', 'tipo_incapacidad_id'),
     ])
+    a.escribir()
 
 
 if __name__ == '__main__':

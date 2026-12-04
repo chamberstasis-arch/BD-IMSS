@@ -1,186 +1,188 @@
 medicamento_id,nombre,presentacion,via_administracion
-1,Paracetamol,Tableta 500 mg,Oral
-2,Paracetamol,Solución oral 100 mg/mL,Oral
-3,Paracetamol,Supositorio 300 mg,Rectal
-4,Ibuprofeno,Tableta o cápsula 400 mg,Oral
-5,Naproxeno,Tableta 250 mg,Oral
-6,Naproxeno,Tableta 500 mg,Oral
-7,Diclofenaco,Cápsula o gragea 100 mg,Oral
-8,Diclofenaco,Solución inyectable 75 mg/3 mL,Intramuscular
-9,Ketorolaco trometamina,Tableta 10 mg,Oral
-10,Ketorolaco trometamina,Solución inyectable 30 mg/1 mL,Intramuscular / Intravenosa
-11,Metamizol sódico,Comprimido 500 mg,Oral
-12,Metamizol sódico,Solución inyectable 1 g/2 mL,Intramuscular / Intravenosa
-13,Ácido acetilsalicílico,Tableta 500 mg,Oral
-14,Ácido acetilsalicílico,Tableta 100 mg,Oral
-15,Indometacina,Cápsula 25 mg,Oral
-16,Celecoxib,Cápsula 200 mg,Oral
-17,Tramadol,Cápsula 50 mg,Oral
-18,Tramadol,Solución inyectable 100 mg/2 mL,Intramuscular / Intravenosa
-19,Buprenorfina,Solución inyectable 0.3 mg/1 mL,Intramuscular / Intravenosa
-20,Morfina,Solución inyectable 10 mg/1 mL,Intravenosa / Subcutánea
-21,Amoxicilina,Cápsula 500 mg,Oral
-22,Amoxicilina,Suspensión oral 250 mg/5 mL,Oral
-23,Amoxicilina / Ácido clavulánico,Tableta 500 mg / 125 mg,Oral
-24,Amoxicilina / Ácido clavulánico,Suspensión oral 250 mg / 62.5 mg / 5 mL,Oral
-25,Ampicilina,Cápsula 500 mg,Oral
-26,Ampicilina,Solución inyectable 500 mg,Intramuscular / Intravenosa
-27,Bencilpenicilina benzatínica,"Suspensión inyectable 1,200,000 UI",Intramuscular
-28,Bencilpenicilina procaínica con cristalina,"Suspensión inyectable 800,000 UI",Intramuscular
-29,Dicloxacilina,Cápsula 500 mg,Oral
-30,Dicloxacilina,Suspensión oral 250 mg/5 mL,Oral
-31,Cefalexina,Tableta o cápsula 500 mg,Oral
-32,Cefuroxima,Tableta 500 mg,Oral
-33,Cefotaxima,Solución inyectable 1 g,Intramuscular / Intravenosa
-34,Ceftriaxona,Solución inyectable 1 g,Intramuscular / Intravenosa
-35,Ceftazidima,Solución inyectable 1 g,Intramuscular / Intravenosa
-36,Azitromicina,Tableta 500 mg,Oral
-37,Claritromicina,Tableta 500 mg,Oral
-38,Eritromicina,Cápsula o tableta 500 mg,Oral
-39,Ciprofloxacino,Tableta 250 mg,Oral
-40,Ciprofloxacino,Solución inyectable 200 mg/100 mL,Intravenosa
-41,Levofloxacino,Tableta 500 mg,Oral
-42,Trimetoprima / Sulfametoxazol,Comprimido o tableta 80 mg / 400 mg,Oral
-43,Trimetoprima / Sulfametoxazol,Suspensión oral 40 mg / 200 mg / 5 mL,Oral
-44,Nitrofurantoína,Cápsula 100 mg,Oral
-45,Clindamicina,Cápsula 300 mg,Oral
-46,Clindamicina,Solución inyectable 300 mg/2 mL,Intramuscular / Intravenosa
-47,Metronidazol,Tableta 500 mg,Oral
-48,Metronidazol,Óvulo o tableta vaginal 500 mg,Vaginal
-49,Metronidazol,Solución inyectable 500 mg/100 mL,Intravenosa
-50,Gentamicina,Solución inyectable 80 mg/2 mL,Intramuscular / Intravenosa
-51,Amikacina,Solución inyectable 500 mg/2 mL,Intramuscular / Intravenosa
-52,Doxiciclina,Cápsula o tableta 100 mg,Oral
-53,Vancomicina,Solución inyectable 500 mg,Intravenosa
-54,Meropenem,Solución inyectable 1 g,Intravenosa
-55,Imipenem / Cilastatina,Solución inyectable 500 mg / 500 mg,Intravenosa
-56,Aciclovir,Comprimido o tableta 400 mg,Oral
-57,Oseltamivir,Cápsula 75 mg,Oral
-58,Fluconazol,Cápsula 100 mg,Oral
-59,Itraconazol,Cápsula 100 mg,Oral
-60,Nistatina,"Suspensión oral 100,000 UI/mL",Oral
-61,Ketoconazol,Crema 2%,Tópica
-62,Miconazol,Crema 2%,Tópica
-63,Albendazol,Tableta 200 mg,Oral
-64,Albendazol,Suspensión oral 400 mg/20 mL,Oral
-65,Ivermectina,Tableta 6 mg,Oral
-66,Losartán,Gragea o comprimido 50 mg,Oral
-67,Telmisartán,Tableta 40 mg,Oral
-68,Enalapril,Tableta 10 mg,Oral
-69,Captopril,Tableta 25 mg,Oral
-70,Amlodipino,Tableta o cápsula 5 mg,Oral
-71,Nifedipino,Comprimido de liberación prolongada 30 mg,Oral
-72,Metoprolol,Tableta 100 mg,Oral
-73,Propranolol,Tableta 40 mg,Oral
-74,Hidroclorotiazida,Tableta 25 mg,Oral
-75,Clortalidona,Tableta 50 mg,Oral
-76,Furosemida,Tableta 40 mg,Oral
-77,Furosemida,Solución inyectable 20 mg/2 mL,Intramuscular / Intravenosa
-78,Espironolactona,Tableta 25 mg,Oral
-79,Prazosina,Cápsula o comprimido 1 mg,Oral
-80,Hidralazina,Tableta 10 mg,Oral
-81,Metildopa,Tableta 250 mg,Oral
-82,Atorvastatina,Tableta 20 mg,Oral
-83,Pravastatina,Tableta 10 mg,Oral
-84,Bezafibrato,Tableta 200 mg,Oral
-85,Ezetimiba,Tableta 10 mg,Oral
-86,Clopidogrel,Tableta 75 mg,Oral
-87,Isosorbida,Tableta 10 mg,Oral
-88,Isosorbida,Tableta sublingual 5 mg,Sublingual
-89,Digoxina,Tableta 0.25 mg,Oral
-90,Amiodarona,Tableta 200 mg,Oral
-91,Heparina sódica,"Solución inyectable 10,000 UI/10 mL",Intravenosa / Subcutánea
-92,Enoxaparina sódica,Solución inyectable 40 mg/0.4 mL,Subcutánea
-93,Acenocumarol,Tableta 4 mg,Oral
-94,Warfarina,Tableta 5 mg,Oral
-95,Metformina,Tableta 850 mg,Oral
-96,Glibenclamida,Tableta 5 mg,Oral
-97,Glimepirida,Tableta 2 mg,Oral
-98,Sitagliptina,Comprimido 100 mg,Oral
-99,Linagliptina,Tableta 5 mg,Oral
-100,Dapagliflozina,Tableta 10 mg,Oral
-101,Empagliflozina,Tableta 10 mg,Oral
-102,Insulina humana isófana (NPH),Suspensión inyectable 100 UI/mL,Subcutánea
-103,Insulina humana acción rápida (regular),Solución inyectable 100 UI/mL,Subcutánea / Intravenosa
-104,Insulina glargina,Solución inyectable 100 UI/mL,Subcutánea
-105,Insulina lispro,Solución inyectable 100 UI/mL,Subcutánea
-106,Levotiroxina sódica,Tableta 100 mcg,Oral
-107,Tiamazol,Tableta 5 mg,Oral
-108,Prednisona,Tableta 5 mg,Oral
-109,Prednisona,Tableta 50 mg,Oral
-110,Dexametasona,Solución inyectable 8 mg/2 mL,Intramuscular / Intravenosa
-111,Hidrocortisona,Solución inyectable 100 mg,Intramuscular / Intravenosa
-112,Metilprednisolona,Solución inyectable 500 mg,Intravenosa
-113,Alopurinol,Tableta 300 mg,Oral
-114,Colchicina,Tableta 1 mg,Oral
-115,Omeprazol,Cápsula 20 mg,Oral
-116,Omeprazol,Solución inyectable 40 mg,Intravenosa
-117,Pantoprazol,Tableta o gragea 40 mg,Oral
-118,Sucralfato,Tableta 1 g,Oral
-119,Hidróxido de aluminio y magnesio,Suspensión oral 3.7 g / 4 g / 100 mL,Oral
-120,Metoclopramida,Tableta 10 mg,Oral
-121,Metoclopramida,Solución inyectable 10 mg/2 mL,Intramuscular / Intravenosa
-122,Ondansetrón,Solución inyectable 8 mg/4 mL,Intravenosa
-123,Butilhioscina,Tableta o gragea 10 mg,Oral
-124,Butilhioscina,Solución inyectable 20 mg/1 mL,Intramuscular / Intravenosa
-125,Loperamida,Comprimido o tableta 2 mg,Oral
-126,Senósidos A-B,Tableta 187 mg,Oral
-127,Plantago psyllium,Polvo 49.7 g/100 g,Oral
-128,Lactulosa,Jarabe 66.7 g/100 mL,Oral
-129,Sales de rehidratación oral,Polvo para solución oral 20.5 g,Oral
-130,Mesalazina,Gragea o tableta 500 mg,Oral
-131,Salbutamol,Suspensión en aerosol 100 mcg/dosis,Inhalatoria
-132,Salbutamol,Solución para nebulizar 5 mg/mL,Inhalatoria
-133,Bromuro de ipratropio,Suspensión en aerosol 20 mcg/dosis,Inhalatoria
-134,Salbutamol / Bromuro de ipratropio,Solución para nebulizar 2.5 mg / 0.5 mg,Inhalatoria
-135,Budesonida,Suspensión para nebulizar 0.5 mg/2 mL,Inhalatoria
-136,Beclometasona,Suspensión en aerosol 250 mcg/dosis,Inhalatoria
-137,Fluticasona / Salmeterol,Polvo para inhalación 250 mcg / 50 mcg,Inhalatoria
-138,Montelukast,Tableta 10 mg,Oral
-139,Ambroxol,Comprimido 30 mg,Oral
-140,Ambroxol,Solución oral 300 mg/100 mL,Oral
-141,Dextrometorfano,Jarabe 300 mg/100 mL,Oral
-142,Loratadina,Tableta 10 mg,Oral
-143,Loratadina,Jarabe 100 mg/100 mL,Oral
-144,Clorfenamina,Tableta 4 mg,Oral
-145,Difenhidramina,Solución inyectable 10 mg/1 mL,Intramuscular / Intravenosa
-146,Carbamazepina,Tableta 200 mg,Oral
-147,Valproato de magnesio,Tableta 200 mg,Oral
-148,Fenitoína sódica,Tableta o cápsula 100 mg,Oral
-149,Fenitoína sódica,Solución inyectable 250 mg/5 mL,Intravenosa
-150,Levetiracetam,Tableta 500 mg,Oral
-151,Gabapentina,Cápsula 300 mg,Oral
-152,Pregabalina,Cápsula 75 mg,Oral
-153,Fluoxetina,Cápsula o tableta 20 mg,Oral
-154,Sertralina,Cápsula o tableta 50 mg,Oral
-155,Amitriptilina,Tableta 25 mg,Oral
-156,Clonazepam,Tableta 2 mg,Oral
-157,Diazepam,Solución inyectable 10 mg/2 mL,Intramuscular / Intravenosa
-158,Midazolam,Solución inyectable 15 mg/3 mL,Intramuscular / Intravenosa
-159,Haloperidol,Tableta 5 mg,Oral
-160,Risperidona,Tableta 2 mg,Oral
-161,Levodopa / Carbidopa,Tableta 250 mg / 25 mg,Oral
-162,Ácido fólico,Tableta 5 mg,Oral
-163,Ácido fólico,Tableta 0.4 mg,Oral
-164,Sulfato ferroso,Tableta 200 mg,Oral
-165,"Complejo B (Tiamina, Piridoxina, Cianocobalamina)",Tableta,Oral
-166,Carbonato de calcio,Comprimido 500 mg,Oral
-167,Calcitriol,Cápsula 0.25 mcg,Oral
-168,Eritropoyetina humana recombinante,"Solución inyectable 4,000 UI/mL",Subcutánea / Intravenosa
-169,Cloruro de sodio 0.9%,"Solución inyectable 1,000 mL",Intravenosa
-170,Solución Hartmann,"Solución inyectable 1,000 mL",Intravenosa
-171,Glucosa 5%,Solución inyectable 500 mL,Intravenosa
-172,Epinefrina,Solución inyectable 1 mg/1 mL,Intravenosa / Intramuscular / Subcutánea
-173,Atropina,Solución inyectable 1 mg/1 mL,Intravenosa / Intramuscular
-174,Lidocaína 2%,Solución inyectable 20 mg/mL,Infiltración local / Intravenosa
-175,Propofol,Emulsión inyectable 200 mg/20 mL,Intravenosa
-176,Oxitocina,Solución inyectable 5 UI/1 mL,Intravenosa / Intramuscular
-177,Sulfato de magnesio,Solución inyectable 1 g/10 mL,Intravenosa
-178,Cloranfenicol,Solución oftálmica 5 mg/mL,Oftálmica
-179,Hipromelosa 0.5%,Solución oftálmica 5 mg/mL,Oftálmica
-180,Timolol,Solución oftálmica 5 mg/mL,Oftálmica
-181,Óxido de zinc,Pasta 25%,Tópica
-182,Sulfadiazina de plata,Crema 1%,Tópica
-183,Hidrocortisona,Crema 1%,Tópica
-184,Tamsulosina,Cápsula de liberación prolongada 0.4 mg,Oral
-185,Metotrexato,Tableta 2.5 mg,Oral
+1,Paracetamol,Tableta 500 mg,oral
+2,Paracetamol,Solución oral 100 mg/mL,oral
+3,Paracetamol,Supositorio 300 mg,rectal
+4,Ibuprofeno,Tableta o cápsula 400 mg,oral
+5,Naproxeno,Tableta 250 mg,oral
+6,Naproxeno,Tableta 500 mg,oral
+7,Diclofenaco,Cápsula o gragea 100 mg,oral
+8,Diclofenaco,Solución inyectable 75 mg/3 mL,intramuscular
+9,Ketorolaco trometamina,Tableta 10 mg,oral
+10,Ketorolaco trometamina,Solución inyectable 30 mg/1 mL,intramuscular
+11,Metamizol sódico,Comprimido 500 mg,oral
+12,Metamizol sódico,Solución inyectable 1 g/2 mL,intramuscular
+13,Ácido acetilsalicílico,Tableta 500 mg,oral
+14,Ácido acetilsalicílico,Tableta 100 mg,oral
+15,Indometacina,Cápsula 25 mg,oral
+16,Celecoxib,Cápsula 200 mg,oral
+17,Tramadol,Cápsula 50 mg,oral
+18,Tramadol,Solución inyectable 100 mg/2 mL,intramuscular
+19,Buprenorfina,Solución inyectable 0.3 mg/1 mL,intramuscular
+20,Morfina,Solución inyectable 10 mg/1 mL,intravenosa
+21,Amoxicilina,Cápsula 500 mg,oral
+22,Amoxicilina,Suspensión oral 250 mg/5 mL,oral
+23,Amoxicilina / Ácido clavulánico,Tableta 500 mg / 125 mg,oral
+24,Amoxicilina / Ácido clavulánico,Suspensión oral 250 mg / 62.5 mg / 5 mL,oral
+25,Ampicilina,Cápsula 500 mg,oral
+26,Ampicilina,Solución inyectable 500 mg,intramuscular
+27,Bencilpenicilina benzatínica,"Suspensión inyectable 1,200,000 UI",intramuscular
+28,Bencilpenicilina procaínica con cristalina,"Suspensión inyectable 800,000 UI",intramuscular
+29,Dicloxacilina,Cápsula 500 mg,oral
+30,Dicloxacilina,Suspensión oral 250 mg/5 mL,oral
+31,Cefalexina,Tableta o cápsula 500 mg,oral
+32,Cefuroxima,Tableta 500 mg,oral
+33,Cefotaxima,Solución inyectable 1 g,intravenosa
+34,Ceftriaxona,Solución inyectable 1 g,intravenosa
+35,Ceftazidima,Solución inyectable 1 g,intravenosa
+36,Azitromicina,Tableta 500 mg,oral
+37,Claritromicina,Tableta 500 mg,oral
+38,Eritromicina,Cápsula o tableta 500 mg,oral
+39,Ciprofloxacino,Tableta 250 mg,oral
+40,Ciprofloxacino,Solución inyectable 200 mg/100 mL,intravenosa
+41,Levofloxacino,Tableta 500 mg,oral
+42,Trimetoprima / Sulfametoxazol,Comprimido o tableta 80 mg / 400 mg,oral
+43,Trimetoprima / Sulfametoxazol,Suspensión oral 40 mg / 200 mg / 5 mL,oral
+44,Nitrofurantoína,Cápsula 100 mg,oral
+45,Clindamicina,Cápsula 300 mg,oral
+46,Clindamicina,Solución inyectable 300 mg/2 mL,intravenosa
+47,Metronidazol,Tableta 500 mg,oral
+48,Metronidazol,Gel tópico 0.75% (tubo 30 g),topica
+49,Metronidazol,Solución inyectable 500 mg/100 mL,intravenosa
+50,Gentamicina,Solución inyectable 80 mg/2 mL,intramuscular
+51,Amikacina,Solución inyectable 500 mg/2 mL,intramuscular
+52,Doxiciclina,Cápsula o tableta 100 mg,oral
+53,Vancomicina,Solución inyectable 500 mg,intravenosa
+54,Meropenem,Solución inyectable 1 g,intravenosa
+55,Imipenem / Cilastatina,Solución inyectable 500 mg / 500 mg,intravenosa
+56,Aciclovir,Comprimido o tableta 400 mg,oral
+57,Oseltamivir,Cápsula 75 mg,oral
+58,Fluconazol,Cápsula 100 mg,oral
+59,Itraconazol,Cápsula 100 mg,oral
+60,Nistatina,"Suspensión oral 100,000 UI/mL",oral
+61,Ketoconazol,Crema 2%,topica
+62,Miconazol,Crema 2%,topica
+63,Albendazol,Tableta 200 mg,oral
+64,Albendazol,Suspensión oral 400 mg/20 mL,oral
+65,Ivermectina,Tableta 6 mg,oral
+66,Losartán,Gragea o comprimido 50 mg,oral
+67,Telmisartán,Tableta 40 mg,oral
+68,Enalapril,Tableta 10 mg,oral
+69,Captopril,Tableta 25 mg,oral
+70,Amlodipino,Tableta o cápsula 5 mg,oral
+71,Nifedipino,Comprimido de liberación prolongada 30 mg,oral
+72,Metoprolol,Tableta 100 mg,oral
+73,Propranolol,Tableta 40 mg,oral
+74,Hidroclorotiazida,Tableta 25 mg,oral
+75,Clortalidona,Tableta 50 mg,oral
+76,Furosemida,Tableta 40 mg,oral
+77,Furosemida,Solución inyectable 20 mg/2 mL,intravenosa
+78,Espironolactona,Tableta 25 mg,oral
+79,Prazosina,Cápsula o comprimido 1 mg,oral
+80,Hidralazina,Tableta 10 mg,oral
+81,Metildopa,Tableta 250 mg,oral
+82,Atorvastatina,Tableta 20 mg,oral
+83,Pravastatina,Tableta 10 mg,oral
+84,Bezafibrato,Tableta 200 mg,oral
+85,Ezetimiba,Tableta 10 mg,oral
+86,Clopidogrel,Tableta 75 mg,oral
+87,Isosorbida,Tableta 10 mg,oral
+88,Isosorbida,Tableta sublingual 5 mg,sublingual
+89,Digoxina,Tableta 0.25 mg,oral
+90,Amiodarona,Tableta 200 mg,oral
+91,Heparina sódica,"Solución inyectable 10,000 UI/10 mL",intravenosa
+92,Enoxaparina sódica,Solución inyectable 40 mg/0.4 mL,subcutanea
+93,Acenocumarol,Tableta 4 mg,oral
+94,Warfarina,Tableta 5 mg,oral
+95,Metformina,Tableta 850 mg,oral
+96,Glibenclamida,Tableta 5 mg,oral
+97,Glimepirida,Tableta 2 mg,oral
+98,Sitagliptina,Comprimido 100 mg,oral
+99,Linagliptina,Tableta 5 mg,oral
+100,Dapagliflozina,Tableta 10 mg,oral
+101,Empagliflozina,Tableta 10 mg,oral
+102,Insulina humana isófana (NPH),Suspensión inyectable 100 UI/mL,subcutanea
+103,Insulina humana acción rápida (regular),Solución inyectable 100 UI/mL,subcutanea
+104,Insulina glargina,Solución inyectable 100 UI/mL,subcutanea
+105,Insulina lispro,Solución inyectable 100 UI/mL,subcutanea
+106,Levotiroxina sódica,Tableta 100 mcg,oral
+107,Tiamazol,Tableta 5 mg,oral
+108,Prednisona,Tableta 5 mg,oral
+109,Prednisona,Tableta 50 mg,oral
+110,Dexametasona,Solución inyectable 8 mg/2 mL,intravenosa
+111,Hidrocortisona,Solución inyectable 100 mg,intravenosa
+112,Metilprednisolona,Solución inyectable 500 mg,intravenosa
+113,Alopurinol,Tableta 300 mg,oral
+114,Colchicina,Tableta 1 mg,oral
+115,Omeprazol,Cápsula 20 mg,oral
+116,Omeprazol,Solución inyectable 40 mg,intravenosa
+117,Pantoprazol,Tableta o gragea 40 mg,oral
+118,Sucralfato,Tableta 1 g,oral
+119,Hidróxido de aluminio y magnesio,Suspensión oral 3.7 g / 4 g / 100 mL,oral
+120,Metoclopramida,Tableta 10 mg,oral
+121,Metoclopramida,Solución inyectable 10 mg/2 mL,intravenosa
+122,Ondansetrón,Solución inyectable 8 mg/4 mL,intravenosa
+123,Butilhioscina,Tableta o gragea 10 mg,oral
+124,Butilhioscina,Solución inyectable 20 mg/1 mL,intramuscular
+125,Loperamida,Comprimido o tableta 2 mg,oral
+126,Senósidos A-B,Tableta 187 mg,oral
+127,Plantago psyllium,Polvo 49.7 g/100 g,oral
+128,Lactulosa,Jarabe 66.7 g/100 mL,oral
+129,Sales de rehidratación oral,Polvo para solución oral 20.5 g,oral
+130,Mesalazina,Gragea o tableta 500 mg,oral
+131,Salbutamol,Suspensión en aerosol 100 mcg/dosis,inhalada
+132,Salbutamol,Solución para nebulizar 5 mg/mL,inhalada
+133,Bromuro de ipratropio,Suspensión en aerosol 20 mcg/dosis,inhalada
+134,Salbutamol / Bromuro de ipratropio,Solución para nebulizar 2.5 mg / 0.5 mg,inhalada
+135,Budesonida,Suspensión para nebulizar 0.5 mg/2 mL,inhalada
+136,Beclometasona,Suspensión en aerosol 250 mcg/dosis,inhalada
+137,Fluticasona / Salmeterol,Polvo para inhalación 250 mcg / 50 mcg,inhalada
+138,Montelukast,Tableta 10 mg,oral
+139,Ambroxol,Comprimido 30 mg,oral
+140,Ambroxol,Solución oral 300 mg/100 mL,oral
+141,Dextrometorfano,Jarabe 300 mg/100 mL,oral
+142,Loratadina,Tableta 10 mg,oral
+143,Loratadina,Jarabe 100 mg/100 mL,oral
+144,Clorfenamina,Tableta 4 mg,oral
+145,Difenhidramina,Solución inyectable 10 mg/1 mL,intramuscular
+146,Carbamazepina,Tableta 200 mg,oral
+147,Valproato de magnesio,Tableta 200 mg,oral
+148,Fenitoína sódica,Tableta o cápsula 100 mg,oral
+149,Fenitoína sódica,Solución inyectable 250 mg/5 mL,intravenosa
+150,Levetiracetam,Tableta 500 mg,oral
+151,Gabapentina,Cápsula 300 mg,oral
+152,Pregabalina,Cápsula 75 mg,oral
+153,Fluoxetina,Cápsula o tableta 20 mg,oral
+154,Sertralina,Cápsula o tableta 50 mg,oral
+155,Amitriptilina,Tableta 25 mg,oral
+156,Clonazepam,Tableta 2 mg,oral
+157,Diazepam,Solución inyectable 10 mg/2 mL,intravenosa
+158,Midazolam,Solución inyectable 15 mg/3 mL,intravenosa
+159,Haloperidol,Tableta 5 mg,oral
+160,Risperidona,Tableta 2 mg,oral
+161,Levodopa / Carbidopa,Tableta 250 mg / 25 mg,oral
+162,Ácido fólico,Tableta 5 mg,oral
+163,Ácido fólico,Tableta 0.4 mg,oral
+164,Sulfato ferroso,Tableta 200 mg,oral
+165,"Complejo B (Tiamina, Piridoxina, Cianocobalamina)",Tableta,oral
+166,Carbonato de calcio,Comprimido 500 mg,oral
+167,Calcitriol,Cápsula 0.25 mcg,oral
+168,Eritropoyetina humana recombinante,"Solución inyectable 4,000 UI/mL",subcutanea
+169,Cloruro de sodio 0.9%,"Solución inyectable 1,000 mL",intravenosa
+170,Solución Hartmann,"Solución inyectable 1,000 mL",intravenosa
+171,Glucosa 5%,Solución inyectable 500 mL,intravenosa
+172,Epinefrina,Solución inyectable 1 mg/1 mL,intravenosa
+173,Atropina,Solución inyectable 1 mg/1 mL,intravenosa
+174,Lidocaína 2%,Solución inyectable 20 mg/mL,subcutanea
+175,Propofol,Emulsión inyectable 200 mg/20 mL,intravenosa
+176,Oxitocina,Solución inyectable 5 UI/1 mL,intravenosa
+177,Sulfato de magnesio,Solución inyectable 1 g/10 mL,intravenosa
+178,Cloranfenicol,Solución oftálmica 5 mg/mL,oftalmica
+179,Hipromelosa 0.5%,Solución oftálmica 5 mg/mL,oftalmica
+180,Timolol,Solución oftálmica 5 mg/mL,oftalmica
+181,Óxido de zinc,Pasta 25%,topica
+182,Sulfadiazina de plata,Crema 1%,topica
+183,Hidrocortisona,Crema 1%,topica
+184,Tamsulosina,Cápsula de liberación prolongada 0.4 mg,oral
+185,Metotrexato,Tableta 2.5 mg,oral
+186,Ciprofloxacino,Solución ótica 3 mg/mL (frasco gotero 10 mL),otica
+187,Fluocinolona / Neomicina / Polimixina B / Lidocaína,Solución ótica (frasco gotero 5 mL),otica

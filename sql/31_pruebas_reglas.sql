@@ -1,7 +1,11 @@
--- Cada caso intenta violar una regla y DEBE ser rechazado. No deja cambios (ROLLBACK).
--- Requiere los datos de 20_ y 21_ cargados.
---   psql -d imss -f sql/31_pruebas_reglas.sql
-\set ON_ERROR_STOP on
+-- Cada caso intenta violar una regla y DEBE ser rechazado (o detectado). No deja cambios (ROLLBACK).
+-- SQL puro: funciona en psql y en DBeaver. Requiere los datos de 20_ y de una carga ficticia (21 o 22).
+--   debe_fallar:        la base rechaza la sentencia (CHECK, UNIQUE, llave foránea o disparador).
+--   debe_detectar:      la sentencia entra, pero fn_revisar_cardinalidad o fn_revisar_coherencia la señalan (y las
+--                       cargas, que llaman a fn_exigir_reglas antes del COMMIT, no guardarían nada).
+--   carga_debe_fallar:  dentro de una carga masiva (sin llaves foráneas ni disparadores mientras se copia), el dato
+--                       inválido se rechaza igual: al copiarlo, al reponer índices y llaves, o al exigir las reglas.
+--                       Con un millón de derechohabientes esta parte tarda un par de minutos.
 BEGIN;
 
 CREATE TEMP TABLE prueba (n serial, regla text, resultado text, detalle text) ON COMMIT DROP;
@@ -16,6 +20,7 @@ BEGIN
             INSERT INTO prueba (regla, resultado, detalle) VALUES (regla, 'SIN CASO', 'no hubo filas que probar');
             RETURN;
         END IF;
+        SET CONSTRAINTS ALL IMMEDIATE;          -- dispara las reglas diferidas
         RAISE EXCEPTION 'aceptada' USING ERRCODE = 'P0099';
     EXCEPTION
         WHEN SQLSTATE 'P0099' THEN
@@ -25,99 +30,231 @@ BEGIN
     END;
 END $$;
 
-SELECT pg_temp.debe_fallar('Órgano OOAD y UMAE a la vez',
-  $$INSERT INTO organizacion.umae (organo_id, umae_id) SELECT organo_id, 9999 FROM organizacion.ooad LIMIT 1$$) \g /dev/null
+CREATE FUNCTION pg_temp.debe_detectar(regla text, sentencia text) RETURNS void LANGUAGE plpgsql AS $$
+DECLARE afectadas bigint; detectadas bigint;
+BEGIN
+    BEGIN
+        EXECUTE sentencia;
+        GET DIAGNOSTICS afectadas = ROW_COUNT;
+        SELECT coalesce(sum(x.violaciones), 0) INTO detectadas
+          FROM (SELECT * FROM public.fn_revisar_cardinalidad() UNION ALL SELECT * FROM public.fn_revisar_coherencia()) x
+         WHERE x.regla = debe_detectar.regla;
+        RAISE EXCEPTION '%', detectadas USING ERRCODE = 'P0098';                -- deshace la sentencia
+    EXCEPTION
+        WHEN SQLSTATE 'P0098' THEN
+            INSERT INTO prueba (regla, resultado, detalle)
+            VALUES (regla, CASE WHEN SQLERRM::bigint > 0 THEN 'OK' WHEN afectadas = 0 THEN 'SIN CASO' ELSE 'FALLA' END,
+                    CASE WHEN SQLERRM::bigint > 0 THEN 'detectada por la revisión (' || SQLERRM || ')'
+                         WHEN afectadas = 0 THEN 'no hubo filas que probar' ELSE 'la revisión no la detectó' END);
+    END;
+END $$;
 
-SELECT pg_temp.debe_fallar('Unidad de UMAE que no es de 3er nivel',
-  $$UPDATE organizacion.unidad_medica SET organo_id = (SELECT min(organo_id) FROM organizacion.umae)
-     WHERE unidad_medica_id = (SELECT unidad_medica_id FROM organizacion.v_unidad_medica WHERE nivel_atencion = 1 LIMIT 1)$$) \g /dev/null
+CREATE FUNCTION pg_temp.carga_debe_fallar(regla text, tabla regclass, sentencia text, motivo text) RETURNS void
+LANGUAGE plpgsql AS $$
+DECLARE afectadas bigint;
+BEGIN
+    BEGIN
+        PERFORM public.fn_carga_masiva_inicio(ARRAY[tabla]);
+        EXECUTE sentencia;
+        GET DIAGNOSTICS afectadas = ROW_COUNT;
+        IF afectadas = 0 THEN
+            RAISE EXCEPTION 'sin caso' USING ERRCODE = 'P0097';
+        END IF;
+        PERFORM public.fn_carga_masiva_fin();
+        RAISE EXCEPTION 'aceptada' USING ERRCODE = 'P0099';
+    EXCEPTION
+        WHEN SQLSTATE 'P0097' THEN
+            INSERT INTO prueba (regla, resultado, detalle) VALUES (regla, 'SIN CASO', 'no hubo filas que probar');
+        WHEN SQLSTATE 'P0099' THEN
+            INSERT INTO prueba (regla, resultado, detalle) VALUES (regla, 'FALLA', 'la carga masiva aceptó el dato');
+        WHEN check_violation OR unique_violation OR foreign_key_violation OR exclusion_violation THEN
+            IF position(motivo IN SQLERRM) > 0 THEN                             -- rechazada, y por la razón esperada
+                INSERT INTO prueba (regla, resultado, detalle) VALUES (regla, 'OK', '…' || substr(SQLERRM, position(motivo IN SQLERRM), 89));
+            ELSE
+                INSERT INTO prueba (regla, resultado, detalle) VALUES (regla, 'FALLA', 'rechazada por otra causa: ' || left(SQLERRM, 60));
+            END IF;
+    END;
+END $$;
 
-SELECT pg_temp.debe_fallar('Consultorio con área de otra unidad',
-  $$INSERT INTO organizacion.consultorio (consultorio_id, unidad_medica_id, area_unidad_id, numero)
-    SELECT 999999, 2, area_unidad_id, 'Z' FROM organizacion.area_unidad WHERE unidad_medica_id = 1 LIMIT 1$$) \g /dev/null
+DO $pruebas$
+BEGIN
+PERFORM pg_temp.debe_fallar('Órgano OOAD y UMAE a la vez',
+  $q$INSERT INTO organizacion.umae SELECT organo_id, 'x', NULL, NULL, NULL, 'x', '1', 'x', '01000', NULL, 'x', 'x' FROM organizacion.ooad LIMIT 1$q$);
 
-SELECT pg_temp.debe_fallar('Urgencia en una cita que no es de urgencia',
-  $$INSERT INTO consulta.urgencia (cita_id) SELECT cita_id FROM consulta.cita WHERE tipo = 'consulta' LIMIT 1$$) \g /dev/null
+PERFORM pg_temp.debe_fallar('Consultorio con área de otra unidad',
+  $q$INSERT INTO organizacion.consultorio (consultorio_id, unidad_medica_id, area_unidad_id, numero)
+    SELECT 2000000000, 2, area_unidad_id, 'Z' FROM organizacion.area_unidad WHERE unidad_medica_id = 1 LIMIT 1$q$);
 
-SELECT pg_temp.debe_fallar('Beneficiario de sí mismo',
-  $$INSERT INTO derechohabiencia.registro_beneficiario (registro_beneficiario_id, asegurado_id, beneficiario_id, parentesco_id, fecha_alta)
-    SELECT 999999, derechohabiente_id, derechohabiente_id, 6, CURRENT_DATE
-      FROM derechohabiencia.asegurado JOIN derechohabiencia.beneficiario USING (derechohabiente_id) LIMIT 1$$) \g /dev/null
+PERFORM pg_temp.debe_fallar('Teléfono que no tiene 10 dígitos',
+  $q$INSERT INTO organizacion.telefono_unidad VALUES (1, '123')$q$);
 
-SELECT pg_temp.debe_fallar('Dos registros vigentes para la misma pareja',
-  $$INSERT INTO derechohabiencia.registro_beneficiario (registro_beneficiario_id, asegurado_id, beneficiario_id, parentesco_id, fecha_alta)
-    SELECT 999999, asegurado_id, beneficiario_id, parentesco_id, fecha_alta
-      FROM derechohabiencia.registro_beneficiario WHERE fecha_fin_vigencia IS NULL LIMIT 1$$) \g /dev/null
+PERFORM pg_temp.debe_fallar('Derechohabiente sin subtipo (diferida)',
+  $q$INSERT INTO derechohabiencia.derechohabiente SELECT 2000000000, 'ZZZZ000101HXXZZZ09', nombres, primer_apellido, segundo_apellido, 'H', fecha_nacimiento, lugar_nacimiento, estatus, calle, numero_exterior, numero_interior, colonia, codigo_postal, ciudad, municipio, estado FROM derechohabiencia.derechohabiente LIMIT 1$q$);
 
-SELECT pg_temp.debe_fallar('Beneficiario con modalidad que no los permite (32)',
-  $$INSERT INTO derechohabiencia.registro_beneficiario (registro_beneficiario_id, asegurado_id, beneficiario_id, parentesco_id, fecha_alta)
-    SELECT 999999, a.asegurado_id, b.derechohabiente_id, 9, CURRENT_DATE
+PERFORM pg_temp.debe_fallar('Beneficiario de sí mismo',
+  $q$INSERT INTO derechohabiencia.registro_beneficiario (registro_beneficiario_id, asegurado_id, beneficiario_id, parentesco_id, fecha_alta)
+    SELECT 2000000000, derechohabiente_id, derechohabiente_id, 6, CURRENT_DATE
+      FROM derechohabiencia.asegurado JOIN derechohabiencia.beneficiario USING (derechohabiente_id) LIMIT 1$q$);
+
+PERFORM pg_temp.debe_fallar('Dos registros vigentes para la misma pareja',
+  $q$INSERT INTO derechohabiencia.registro_beneficiario (registro_beneficiario_id, asegurado_id, beneficiario_id, parentesco_id, fecha_alta)
+    SELECT 2000000000, asegurado_id, beneficiario_id, parentesco_id, fecha_alta
+      FROM derechohabiencia.registro_beneficiario WHERE fecha_fin_vigencia IS NULL LIMIT 1$q$);
+
+PERFORM pg_temp.debe_fallar('Beneficiario con modalidad que no los permite',
+  $q$INSERT INTO derechohabiencia.registro_beneficiario (registro_beneficiario_id, asegurado_id, beneficiario_id, parentesco_id, fecha_alta)
+    SELECT 2000000000, a.asegurado_id, b.derechohabiente_id, 9, CURRENT_DATE
       FROM afiliacion.afiliacion a JOIN afiliacion.modalidad m USING (modalidad_id), derechohabiencia.beneficiario b
-     WHERE m.clave = 32 AND a.fecha_baja IS NULL AND a.asegurado_id <> b.derechohabiente_id LIMIT 1$$) \g /dev/null
+     WHERE NOT m.permite_beneficiarios AND a.fecha_baja IS NULL AND a.asegurado_id <> b.derechohabiente_id
+       AND NOT EXISTS (SELECT 1 FROM afiliacion.afiliacion x JOIN afiliacion.modalidad y USING (modalidad_id)
+                        WHERE x.asegurado_id = a.asegurado_id AND x.fecha_baja IS NULL AND y.permite_beneficiarios) LIMIT 1$q$);
 
-SELECT pg_temp.debe_fallar('Nota con dos orígenes',
-  $$INSERT INTO expediente.nota_urgencia (nota_medica_id, cita_id)
-    SELECT n.nota_medica_id, u.cita_id FROM expediente.nota_consulta n, consulta.urgencia u LIMIT 1$$) \g /dev/null
+PERFORM pg_temp.debe_fallar('Segunda adscripción vigente',
+  $q$INSERT INTO derechohabiencia.adscripcion (adscripcion_id, derechohabiente_id, consultorio_id, turno, fecha_inicio)
+    SELECT 2000000000, derechohabiente_id, consultorio_id, turno, CURRENT_DATE FROM derechohabiencia.adscripcion WHERE fecha_fin IS NULL LIMIT 1$q$);
 
-SELECT pg_temp.debe_fallar('Nota en el expediente de otro paciente',
-  $$UPDATE expediente.nota_consulta SET cita_id =
+PERFORM pg_temp.debe_fallar('Urgencia en una cita que no es de urgencia',
+  $q$INSERT INTO consulta.urgencia (cita_id) SELECT cita_id FROM consulta.cita WHERE tipo <> 'urgencia' LIMIT 1$q$);
+
+PERFORM pg_temp.debe_fallar('Cita atendida por quien no es médico',
+  $q$UPDATE consulta.cita SET empleado_id = (SELECT min(empleado_id) FROM personal.empleado WHERE puesto = 'enfermeria') WHERE cita_id = 1$q$);
+
+PERFORM pg_temp.debe_fallar('Receta surtida sin fecha de surtido',
+  $q$UPDATE farmacia.receta SET fecha_surtido = NULL
+     WHERE receta_id = (SELECT min(receta_id) FROM farmacia.receta WHERE farmacia_id IS NOT NULL)$q$);
+
+PERFORM pg_temp.debe_fallar('Segunda farmacia en la misma unidad',
+  $q$INSERT INTO farmacia.farmacia (farmacia_id, unidad_medica_id, nombre)
+    SELECT 2000000000, unidad_medica_id, 'Duplicada' FROM farmacia.farmacia LIMIT 1$q$);
+
+PERFORM pg_temp.debe_fallar('Farmacia surte un medicamento que no almacena',
+  $q$INSERT INTO farmacia.detalle_receta (detalle_receta_id, receta_id, medicamento_id, dosis, frecuencia, duracion_dias, cantidad, cantidad_surtida)
+    SELECT 2000000000, r.receta_id, m.medicamento_id, 'x', 'x', 1, 1, 0 FROM farmacia.receta r, farmacia.medicamento m
+     WHERE r.farmacia_id IS NOT NULL AND NOT EXISTS (SELECT 1 FROM farmacia.almacena a
+           WHERE a.farmacia_id = r.farmacia_id AND a.medicamento_id = m.medicamento_id) LIMIT 1$q$);
+
+PERFORM pg_temp.debe_fallar('Resultado con parámetro de otro estudio',
+  $q$INSERT INTO laboratorio.resultado (resultado_id, detalle_solicitud_id, detalle_estudio_id, valor_texto)
+    SELECT 2000000000, d.detalle_solicitud_id, de.detalle_estudio_id, '1'
+      FROM laboratorio.detalle_laboratorio l JOIN laboratorio.detalle_solicitud d USING (detalle_solicitud_id)
+      JOIN laboratorio.detalle_estudio de ON de.estudio_id <> d.estudio_id LIMIT 1$q$);
+
+PERFORM pg_temp.debe_fallar('Estudio de laboratorio registrado como gabinete',
+  $q$INSERT INTO laboratorio.detalle_gabinete (detalle_solicitud_id)
+    SELECT detalle_solicitud_id FROM laboratorio.detalle_laboratorio LIMIT 1$q$);
+
+PERFORM pg_temp.debe_fallar('Detalle procesado por un área que no hace el estudio',
+  $q$UPDATE laboratorio.detalle_solicitud SET area_unidad_id =
+       (SELECT area_unidad_id FROM organizacion.area_unidad WHERE area_medica_id = 1 LIMIT 1)
+     WHERE detalle_solicitud_id = (SELECT min(detalle_solicitud_id) FROM laboratorio.detalle_solicitud)$q$);
+
+PERFORM pg_temp.debe_fallar('Liberar un estudio un médico',
+  $q$UPDATE laboratorio.detalle_solicitud SET empleado_libera_id =
+       (SELECT min(empleado_id) FROM personal.empleado WHERE puesto = 'medico')
+     WHERE detalle_solicitud_id = (SELECT min(detalle_solicitud_id) FROM laboratorio.detalle_solicitud)$q$);
+
+PERFORM pg_temp.debe_fallar('Nota con dos subtipos',
+  $q$INSERT INTO expediente.nota_urgencia (nota_medica_id, cita_id)
+    SELECT n.nota_medica_id, u.cita_id FROM expediente.nota_consulta n, consulta.urgencia u LIMIT 1$q$);
+
+PERFORM pg_temp.debe_fallar('Nota en el expediente de otro paciente',
+  $q$UPDATE expediente.nota_consulta SET cita_id =
        (SELECT c.cita_id FROM consulta.cita c WHERE c.derechohabiente_id <>
           (SELECT e.derechohabiente_id FROM expediente.nota_medica m JOIN expediente.expediente e USING (expediente_id)
             WHERE m.nota_medica_id = nota_consulta.nota_medica_id) LIMIT 1)
-     WHERE nota_medica_id = (SELECT min(nota_medica_id) FROM expediente.nota_consulta)$$) \g /dev/null
+     WHERE nota_medica_id = (SELECT min(nota_medica_id) FROM expediente.nota_consulta)$q$);
 
-SELECT pg_temp.debe_fallar('Resultado con parámetro de otro estudio',
-  $$INSERT INTO laboratorio.resultado (resultado_id, detalle_solicitud_id, detalle_estudio_id, valor)
-    SELECT 999999, d.detalle_solicitud_id, de.detalle_estudio_id, '1'
-      FROM laboratorio.detalle_laboratorio l JOIN laboratorio.detalle_solicitud d USING (detalle_solicitud_id)
-      JOIN laboratorio.detalle_estudio de ON de.estudio_id <> d.estudio_id LIMIT 1$$) \g /dev/null
+PERFORM pg_temp.debe_fallar('Cama en un área que no las admite',
+  $q$INSERT INTO hospitalizacion.cama (cama_id, area_unidad_id, numero, censable, estado_operativo)
+    SELECT 2000000000, area_unidad_id, 'X', true, 'disponible' FROM organizacion.area_unidad WHERE area_medica_id = 1 LIMIT 1$q$);
 
-SELECT pg_temp.debe_fallar('Estudio de laboratorio registrado como gabinete',
-  $$INSERT INTO laboratorio.detalle_gabinete (detalle_solicitud_id)
-    SELECT detalle_solicitud_id FROM laboratorio.detalle_laboratorio LIMIT 1$$) \g /dev/null
+PERFORM pg_temp.debe_fallar('Dos pacientes en la misma cama a la vez',
+  $q$INSERT INTO hospitalizacion.asigna (asigna_id, ingreso_id, cama_id, fecha_hora_inicio, fecha_hora_fin)
+    SELECT 2000000000, i.ingreso_id, a.cama_id, a.fecha_hora_inicio, a.fecha_hora_fin
+      FROM hospitalizacion.asigna a JOIN hospitalizacion.ingreso i ON i.ingreso_id <> a.ingreso_id LIMIT 1$q$);
 
-SELECT pg_temp.debe_fallar('Detalle procesado por un área que no hace el estudio',
-  $$UPDATE laboratorio.detalle_solicitud d SET area_unidad_id =
-       (SELECT au.area_unidad_id FROM organizacion.area_unidad au WHERE au.area_medica_id = 1 LIMIT 1)
-     WHERE detalle_solicitud_id = (SELECT min(detalle_solicitud_id) FROM laboratorio.detalle_solicitud)$$) \g /dev/null
+PERFORM pg_temp.debe_fallar('Asignar una cama no censable',
+  $q$UPDATE hospitalizacion.asigna SET cama_id = (SELECT min(cama_id) FROM hospitalizacion.cama WHERE NOT censable) WHERE asigna_id = 1$q$);
 
-SELECT pg_temp.debe_fallar('Liberar un estudio sin cédula profesional',
-  $$UPDATE laboratorio.detalle_solicitud SET empleado_libera_id =
-       (SELECT empleado_id FROM personal.empleado WHERE cedula_profesional IS NULL LIMIT 1)
-     WHERE detalle_solicitud_id = (SELECT min(detalle_solicitud_id) FROM laboratorio.detalle_solicitud)$$) \g /dev/null
+PERFORM pg_temp.debe_fallar('Ingreso sin cama (diferida)',
+  $q$INSERT INTO hospitalizacion.ingreso SELECT 2000000000, cita_id, fecha_hora, 'programado', 'x', 'x' FROM consulta.cita c
+     WHERE NOT EXISTS (SELECT 1 FROM consulta.cita o JOIN hospitalizacion.ingreso i USING (cita_id) WHERE o.derechohabiente_id = c.derechohabiente_id) LIMIT 1$q$);
 
-SELECT pg_temp.debe_fallar('Incapacidad a quien no es asegurado',
-  $$INSERT INTO incapacidad.incapacidad (incapacidad_id, cita_id, ramo_seguro_id, tipo_incapacidad_id, serie_folio, fecha_expedicion, fecha_inicio, dias_autorizados)
-    SELECT 999999, c.cita_id, 1, 1, 'PRUEBA-1', CURRENT_DATE, CURRENT_DATE, 3 FROM consulta.cita c
-     WHERE NOT EXISTS (SELECT 1 FROM derechohabiencia.asegurado a WHERE a.derechohabiente_id = c.derechohabiente_id) LIMIT 1$$) \g /dev/null
+PERFORM pg_temp.debe_fallar('Segundo egreso del mismo ingreso',
+  $q$INSERT INTO hospitalizacion.egreso (egreso_id, ingreso_id, fecha_hora, tipo_egreso, diagnostico_egreso, condicion_clinica)
+    SELECT 2000000000, ingreso_id, fecha_hora, tipo_egreso, diagnostico_egreso, condicion_clinica FROM hospitalizacion.egreso LIMIT 1$q$);
 
-SELECT pg_temp.debe_fallar('Incapacidad que cubre el empleo de otra persona',
-  $$INSERT INTO incapacidad.incapacidad_afiliacion (incapacidad_id, afiliacion_id)
+PERFORM pg_temp.debe_fallar('Defunción sin condición «fallecido»',
+  $q$UPDATE hospitalizacion.egreso SET tipo_egreso = 'defuncion' WHERE egreso_id = 1$q$);
+
+PERFORM pg_temp.debe_fallar('Incapacidad a quien no es asegurado',
+  $q$INSERT INTO incapacidad.incapacidad (incapacidad_id, cita_id, ramo_seguro_id, tipo_incapacidad_id, serie_folio, fecha_expedicion, fecha_inicio, dias_autorizados)
+    SELECT 2000000000, c.cita_id, 1, 1, 'PRUEBA-1', CURRENT_DATE, CURRENT_DATE, 3 FROM consulta.cita c
+     WHERE NOT EXISTS (SELECT 1 FROM derechohabiencia.asegurado a WHERE a.derechohabiente_id = c.derechohabiente_id) LIMIT 1$q$);
+
+PERFORM pg_temp.debe_fallar('Incapacidad que cubre el empleo de otra persona',
+  $q$INSERT INTO incapacidad.cubre_empleo (incapacidad_id, afiliacion_id)
     SELECT i.incapacidad_id, a.afiliacion_id FROM incapacidad.incapacidad i JOIN consulta.cita c USING (cita_id)
-      JOIN afiliacion.afiliacion a ON a.asegurado_id <> c.derechohabiente_id LIMIT 1$$) \g /dev/null
+      JOIN afiliacion.afiliacion a ON a.asegurado_id <> c.derechohabiente_id LIMIT 1$q$);
 
-SELECT pg_temp.debe_fallar('Cama en una UMF o en área sin camas',
-  $$INSERT INTO hospitalizacion.cama (cama_id, area_unidad_id, numero)
-    SELECT 999999, area_unidad_id, 'X' FROM organizacion.area_unidad WHERE area_medica_id = 1 LIMIT 1$$) \g /dev/null
+PERFORM pg_temp.debe_fallar('Derechohabiente con dos expedientes',
+  $q$INSERT INTO expediente.expediente SELECT 2000000000, derechohabiente_id, fecha_apertura, tipo_sangre FROM expediente.expediente LIMIT 1$q$);
 
-SELECT pg_temp.debe_fallar('Dos pacientes en la misma cama a la vez',
-  $$INSERT INTO hospitalizacion.asignacion_cama (hospitalizacion_id, cama_id, fecha_hora_inicio, fecha_hora_fin)
-    SELECT h.hospitalizacion_id, a.cama_id, a.fecha_hora_inicio, a.fecha_hora_fin
-      FROM hospitalizacion.asignacion_cama a JOIN hospitalizacion.hospitalizacion h ON h.hospitalizacion_id <> a.hospitalizacion_id LIMIT 1$$) \g /dev/null
+-- ---- Cardinalidad y coherencia: entran, pero la revisión las detecta
+PERFORM pg_temp.debe_detectar('Abre (1:1): derechohabiente sin expediente',
+  $q$DELETE FROM expediente.expediente WHERE expediente_id = (SELECT x.expediente_id FROM expediente.expediente x
+      WHERE NOT EXISTS (SELECT 1 FROM expediente.nota_medica n WHERE n.expediente_id = x.expediente_id) ORDER BY 1 LIMIT 1)$q$);
+PERFORM pg_temp.debe_detectar('Detalla (1:N): receta sin medicamentos',
+  $q$DELETE FROM farmacia.detalle_receta WHERE receta_id = (SELECT min(receta_id) FROM farmacia.receta)$q$);
+PERFORM pg_temp.debe_detectar('Desglosa (1:N): solicitud de estudios sin estudios',
+  $q$DELETE FROM laboratorio.detalle_solicitud WHERE solicitud_estudio_id =
+      (SELECT min(solicitud_estudio_id) FROM laboratorio.solicitud_estudio WHERE tipo_solicitud = 'gabinete')$q$);
+PERFORM pg_temp.debe_detectar('Asigna: estancia con huecos o traslapes de cama (las camas cubren del ingreso al egreso)',
+  $q$UPDATE hospitalizacion.asigna SET fecha_hora_inicio = fecha_hora_inicio + INTERVAL '1 minute'
+      WHERE asigna_id = (SELECT min(asigna_id) FROM hospitalizacion.asigna WHERE fecha_hora_fin > fecha_hora_inicio + INTERVAL '1 hour')$q$);
+PERFORM pg_temp.debe_detectar('Califica: parentesco que no corresponde a la edad o al sexo del beneficiario',
+  $q$UPDATE derechohabiencia.registro_beneficiario SET parentesco_id = (SELECT parentesco_id FROM derechohabiencia.parentesco WHERE clave = 'PADR')
+      WHERE registro_beneficiario_id = (SELECT min(r.registro_beneficiario_id) FROM derechohabiencia.registro_beneficiario r
+                                          JOIN derechohabiencia.parentesco p USING (parentesco_id) WHERE p.clave = 'HIJO')$q$);
+PERFORM pg_temp.debe_detectar('Cita atendida por un médico de otra unidad',
+  $q$UPDATE consulta.cita c SET empleado_id = (SELECT e.empleado_id FROM personal.empleado e JOIN organizacion.area_unidad a USING (area_unidad_id)
+                                              WHERE e.puesto = 'medico' AND a.unidad_medica_id <>
+                                                    (SELECT unidad_medica_id FROM organizacion.area_unidad WHERE area_unidad_id = c.area_unidad_id)
+                                              ORDER BY 1 LIMIT 1)
+      WHERE cita_id = (SELECT min(cita_id) FROM consulta.cita WHERE estado = 'atendida')$q$);
+PERFORM pg_temp.debe_detectar('Derechohabiente dado de baja con afiliación, registro de beneficiario o adscripción abiertos',
+  $q$UPDATE derechohabiencia.derechohabiente SET estatus = 'baja'
+      WHERE derechohabiente_id = (SELECT min(derechohabiente_id) FROM derechohabiencia.adscripcion WHERE fecha_fin IS NULL)$q$);
 
-SELECT pg_temp.debe_fallar('Segundo egreso de la misma hospitalización',
-  $$INSERT INTO hospitalizacion.egreso (egreso_id, hospitalizacion_id, fecha_hora, tipo_egreso)
-    SELECT 999999, hospitalizacion_id, fecha_hora, tipo_egreso FROM hospitalizacion.egreso LIMIT 1$$) \g /dev/null
+-- ---- Carga masiva: sin llaves foráneas ni disparadores mientras copia, y aun así no guarda datos inválidos
+PERFORM pg_temp.carga_debe_fallar('Carga masiva: UNIQUE activo al copiar (dos expedientes del mismo derechohabiente)',
+  'expediente.expediente',
+  $q$INSERT INTO expediente.expediente SELECT 2000000000, derechohabiente_id, fecha_apertura, tipo_sangre FROM expediente.expediente LIMIT 1$q$,
+  'uq_expediente_derechohabiente');
+PERFORM pg_temp.carga_debe_fallar('Carga masiva: llave foránea revisada al reponerla (detalle de una receta inexistente)',
+  'farmacia.detalle_receta',
+  $q$INSERT INTO farmacia.detalle_receta VALUES (2000000000, 2000000000, 1, 'x', 'x', 1, 1, 0)$q$, 'fk_detalle_receta_receta');
+PERFORM pg_temp.carga_debe_fallar('Carga masiva: índice único parcial revisado al reponerlo (dos adscripciones vigentes)',
+  'derechohabiencia.adscripcion',
+  $q$INSERT INTO derechohabiencia.adscripcion SELECT 2000000000, derechohabiente_id, consultorio_id, turno, fecha_inicio
+      FROM derechohabiencia.adscripcion WHERE fecha_fin IS NULL LIMIT 1$q$, 'uq_adscripcion_vigente');
+PERFORM pg_temp.carga_debe_fallar('Carga masiva: cardinalidad exigida antes del COMMIT (receta sin medicamentos)',
+  'farmacia.receta',
+  $q$INSERT INTO farmacia.receta (receta_id, cita_id, folio, fecha_expedicion, horas_limite)
+      SELECT 2000000000, cita_id, 'PRUEBA-R', fecha_hora, 72 FROM consulta.cita WHERE estado = 'atendida' ORDER BY cita_id LIMIT 1$q$,
+  'receta sin medicamentos');
 
-SELECT pg_temp.debe_fallar('Segunda farmacia en la misma unidad (1:1)',
-  $$INSERT INTO farmacia.farmacia (farmacia_id, unidad_medica_id, nombre)
-    SELECT 999999, unidad_medica_id, 'Duplicada' FROM farmacia.farmacia LIMIT 1$$) \g /dev/null
-
-SELECT pg_temp.debe_fallar('Receta surtida sin fecha de surtido',
-  $$UPDATE farmacia.receta SET fecha_surtido = NULL
-     WHERE receta_id = (SELECT min(receta_id) FROM farmacia.receta WHERE farmacia_id IS NOT NULL)$$) \g /dev/null
+END $pruebas$;
 
 SELECT n, regla, resultado, detalle FROM prueba ORDER BY n;
 SELECT count(*) FILTER (WHERE resultado = 'OK') AS correctas, count(*) AS total FROM prueba;
+
+DO $$
+BEGIN
+    IF EXISTS (SELECT 1 FROM prueba WHERE resultado <> 'OK') THEN
+        RAISE EXCEPTION 'Reglas que no rechazaron el dato inválido: %',
+              (SELECT string_agg(regla || ' (' || resultado || ')', '; ') FROM prueba WHERE resultado <> 'OK');
+    END IF;
+END $$;
 
 ROLLBACK;

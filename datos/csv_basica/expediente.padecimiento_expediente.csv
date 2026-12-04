@@ -1,0 +1,4967 @@
+expediente_id,padecimiento
+1,Dislipidemia
+3,Dislipidemia
+3,Migraña
+5,Obesidad
+9,Hipertensión arterial sistémica
+11,Diabetes mellitus tipo 2
+12,Obesidad
+12,Trastorno de ansiedad
+13,Hipertensión arterial sistémica
+13,Trastorno de ansiedad
+14,Obesidad
+14,Migraña
+17,Diabetes mellitus tipo 2
+17,Hipertensión arterial sistémica
+18,Osteoartrosis
+19,Trastorno depresivo
+25,Dislipidemia
+26,Obesidad
+27,Hiperplasia prostática benigna
+30,Hipertensión arterial sistémica
+30,Dislipidemia
+30,Enfermedad renal crónica
+32,Hipotiroidismo
+34,Trastorno de ansiedad
+35,Diabetes mellitus tipo 2
+35,Hiperplasia prostática benigna
+36,Hipertensión arterial sistémica
+36,Hipotiroidismo
+36,Osteoartrosis
+37,Obesidad
+37,Trastorno depresivo
+37,Insuficiencia venosa periférica
+40,Diabetes mellitus tipo 2
+40,Hipertensión arterial sistémica
+40,Obesidad
+40,Cardiopatía isquémica
+42,Diabetes mellitus tipo 2
+42,Asma
+43,Diabetes mellitus tipo 2
+43,Dislipidemia
+48,Obesidad
+48,Enfermedad renal crónica
+54,Hipertensión arterial sistémica
+55,Migraña
+56,Dislipidemia
+56,Obesidad
+56,Hipotiroidismo
+58,Hipertensión arterial sistémica
+58,Trastorno depresivo
+59,Enfermedad por reflujo gastroesofágico
+61,Enfermedad por reflujo gastroesofágico
+65,Hipertensión arterial sistémica
+65,Asma
+65,Insuficiencia venosa periférica
+66,Asma
+67,Enfermedad renal crónica
+78,Hipertensión arterial sistémica
+78,Obesidad
+78,Enfermedad renal crónica
+78,Osteoartrosis
+78,Cardiopatía isquémica
+79,Hipotiroidismo
+79,Enfermedad renal crónica
+79,Insuficiencia venosa periférica
+80,Dislipidemia
+81,Dislipidemia
+81,Osteoartrosis
+81,Trastorno de ansiedad
+83,Trastorno depresivo
+84,Trastorno depresivo
+87,Hipertensión arterial sistémica
+89,Cardiopatía isquémica
+90,Dislipidemia
+91,Hipertensión arterial sistémica
+91,Obesidad
+91,Osteoartrosis
+93,Diabetes mellitus tipo 2
+93,Obesidad
+93,Enfermedad pulmonar obstructiva crónica
+94,Diabetes mellitus tipo 2
+96,Diabetes mellitus tipo 2
+96,Trastorno de ansiedad
+97,Dislipidemia
+98,Obesidad
+99,Diabetes mellitus tipo 2
+99,Enfermedad por reflujo gastroesofágico
+100,Enfermedad pulmonar obstructiva crónica
+102,Obesidad
+102,Asma
+103,Hipertensión arterial sistémica
+103,Dislipidemia
+103,Osteoartrosis
+103,Insuficiencia venosa periférica
+104,Hipertensión arterial sistémica
+104,Dislipidemia
+104,Hiperplasia prostática benigna
+105,Obesidad
+108,Trastorno de ansiedad
+112,Hipertensión arterial sistémica
+112,Dislipidemia
+113,Diabetes mellitus tipo 2
+113,Hipertensión arterial sistémica
+113,Enfermedad renal crónica
+117,Hipertensión arterial sistémica
+117,Obesidad
+117,Enfermedad por reflujo gastroesofágico
+119,Obesidad
+120,Obesidad
+121,Hipertensión arterial sistémica
+127,Diabetes mellitus tipo 2
+127,Dislipidemia
+128,Hipertensión arterial sistémica
+128,Osteoartrosis
+130,Enfermedad por reflujo gastroesofágico
+131,Obesidad
+131,Insuficiencia venosa periférica
+132,Diabetes mellitus tipo 2
+132,Dislipidemia
+132,Osteoartrosis
+133,Obesidad
+134,Obesidad
+135,Diabetes mellitus tipo 2
+135,Enfermedad por reflujo gastroesofágico
+135,Fibrilación auricular
+136,Diabetes mellitus tipo 2
+136,Hipertensión arterial sistémica
+136,Dislipidemia
+137,Diabetes mellitus tipo 2
+138,Diabetes mellitus tipo 2
+138,Hipertensión arterial sistémica
+138,Dislipidemia
+138,Enfermedad renal crónica
+138,Trastorno de ansiedad
+139,Obesidad
+140,Asma
+143,Osteoartrosis
+147,Obesidad
+150,Hipertensión arterial sistémica
+150,Dislipidemia
+150,Osteoartrosis
+154,Obesidad
+157,Obesidad
+157,Asma
+157,Osteoartrosis
+157,Cardiopatía isquémica
+157,Fibrilación auricular
+158,Diabetes mellitus tipo 2
+159,Dislipidemia
+160,Dislipidemia
+161,Hipertensión arterial sistémica
+161,Dislipidemia
+161,Insuficiencia cardíaca
+162,Hipertensión arterial sistémica
+162,Dislipidemia
+162,Obesidad
+162,Cardiopatía isquémica
+162,Insuficiencia venosa periférica
+163,Psoriasis
+165,Diabetes mellitus tipo 2
+165,Osteoartrosis
+165,Hiperplasia prostática benigna
+165,Fibrilación auricular
+167,Hipertensión arterial sistémica
+167,Dislipidemia
+167,Insuficiencia venosa periférica
+168,Hipertensión arterial sistémica
+168,Migraña
+168,Hipertiroidismo
+169,Dislipidemia
+169,Obesidad
+171,Psoriasis
+174,Trastorno de ansiedad
+177,Asma
+180,Diabetes mellitus tipo 2
+183,Obesidad
+183,Migraña
+185,Hipertensión arterial sistémica
+185,Enfermedad renal crónica
+185,Osteoartrosis
+185,Hiperplasia prostática benigna
+186,Hipertensión arterial sistémica
+186,Enfermedad por reflujo gastroesofágico
+188,Hipertensión arterial sistémica
+188,Obesidad
+188,Migraña
+189,Hipertensión arterial sistémica
+189,Dislipidemia
+189,Insuficiencia venosa periférica
+190,Diabetes mellitus tipo 2
+190,Obesidad
+190,Enfermedad por reflujo gastroesofágico
+191,Diabetes mellitus tipo 2
+192,Asma
+193,Hipertensión arterial sistémica
+194,Dislipidemia
+196,Obesidad
+196,Enfermedad por reflujo gastroesofágico
+197,Diabetes mellitus tipo 2
+197,Enfermedad renal crónica
+200,Hipertensión arterial sistémica
+200,Osteoartrosis
+201,Enfermedad por reflujo gastroesofágico
+203,Hipertensión arterial sistémica
+203,Obesidad
+203,Enfermedad renal crónica
+206,Hipertensión arterial sistémica
+206,Obesidad
+206,Enfermedad renal crónica
+207,Obesidad
+210,Obesidad
+212,Trastorno depresivo
+219,Hipertensión arterial sistémica
+220,Dislipidemia
+222,Diabetes mellitus tipo 2
+222,Obesidad
+222,Enfermedad pulmonar obstructiva crónica
+222,Osteoartrosis
+222,Enfermedad por reflujo gastroesofágico
+223,Dislipidemia
+223,Osteoartrosis
+225,Hipertensión arterial sistémica
+225,Trastorno de ansiedad
+225,Enfermedad por reflujo gastroesofágico
+226,Diabetes mellitus tipo 2
+226,Dislipidemia
+226,Osteoartrosis
+227,Enfermedad por reflujo gastroesofágico
+229,Enfermedad pulmonar obstructiva crónica
+232,Migraña
+233,Hipertensión arterial sistémica
+233,Insuficiencia venosa periférica
+234,Osteoartrosis
+234,Migraña
+235,Asma
+235,Migraña
+237,Artritis reumatoide
+237,Trastorno de ansiedad
+238,Diabetes mellitus tipo 2
+238,Obesidad
+238,Osteoartrosis
+238,Trastorno depresivo
+239,Trastorno de ansiedad
+239,Hiperplasia prostática benigna
+239,Insuficiencia venosa periférica
+240,Obesidad
+240,Enfermedad por reflujo gastroesofágico
+241,Trastorno de ansiedad
+242,Hipertensión arterial sistémica
+242,Obesidad
+243,Osteoartrosis
+243,Enfermedad por reflujo gastroesofágico
+245,Psoriasis
+246,Obesidad
+246,Trastorno depresivo
+247,Dislipidemia
+248,Migraña
+251,Diabetes mellitus tipo 2
+251,Hipertensión arterial sistémica
+253,Diabetes mellitus tipo 2
+253,Hipertensión arterial sistémica
+253,Trastorno de ansiedad
+254,Dislipidemia
+255,Dislipidemia
+256,Diabetes mellitus tipo 2
+256,Hipertensión arterial sistémica
+256,Osteoartrosis
+257,Diabetes mellitus tipo 2
+257,Hipertensión arterial sistémica
+257,Obesidad
+258,Diabetes mellitus tipo 2
+258,Obesidad
+258,Trastorno depresivo
+259,Osteoartrosis
+263,Diabetes mellitus tipo 2
+263,Dislipidemia
+263,Enfermedad por reflujo gastroesofágico
+264,Hipertensión arterial sistémica
+265,Trastorno depresivo
+271,Hipertensión arterial sistémica
+271,Enfermedad renal crónica
+271,Hiperplasia prostática benigna
+272,Hipertensión arterial sistémica
+272,Enfermedad renal crónica
+272,Osteoartrosis
+273,Hipertensión arterial sistémica
+274,Hipertensión arterial sistémica
+274,Enfermedad por reflujo gastroesofágico
+277,Hipertensión arterial sistémica
+278,Diabetes mellitus tipo 2
+278,Hipertensión arterial sistémica
+278,Psoriasis
+280,Enfermedad pulmonar obstructiva crónica
+282,Hipertensión arterial sistémica
+282,Insuficiencia venosa periférica
+285,Diabetes mellitus tipo 2
+285,Hipertensión arterial sistémica
+286,Dislipidemia
+286,Trastorno depresivo
+286,Migraña
+287,Diabetes mellitus tipo 2
+287,Dislipidemia
+287,Obesidad
+288,Diabetes mellitus tipo 2
+291,Diabetes mellitus tipo 2
+291,Obesidad
+291,Enfermedad pulmonar obstructiva crónica
+292,Diabetes mellitus tipo 2
+292,Hipertensión arterial sistémica
+292,Dislipidemia
+292,Osteoartrosis
+294,Enfermedad por reflujo gastroesofágico
+295,Obesidad
+298,Enfermedad por reflujo gastroesofágico
+300,Diabetes mellitus tipo 2
+300,Enfermedad renal crónica
+300,Osteoartrosis
+300,Insuficiencia venosa periférica
+300,Fibrilación auricular
+302,Hipertensión arterial sistémica
+303,Trastorno depresivo
+307,Hipertensión arterial sistémica
+307,Enfermedad renal crónica
+307,Osteoartrosis
+308,Diabetes mellitus tipo 2
+309,Diabetes mellitus tipo 2
+310,Diabetes mellitus tipo 2
+310,Obesidad
+310,Enfermedad por reflujo gastroesofágico
+311,Insuficiencia venosa periférica
+311,Enfermedad por reflujo gastroesofágico
+313,Migraña
+314,Asma
+316,Insuficiencia venosa periférica
+316,Enfermedad por reflujo gastroesofágico
+317,Hipertensión arterial sistémica
+317,Dislipidemia
+318,Obesidad
+318,Enfermedad renal crónica
+319,Obesidad
+320,Obesidad
+321,Hipertensión arterial sistémica
+321,Hiperplasia prostática benigna
+322,Insuficiencia venosa periférica
+325,Insuficiencia venosa periférica
+329,Hipertensión arterial sistémica
+329,Dislipidemia
+329,Osteoartrosis
+329,Trastorno depresivo
+330,Hipertensión arterial sistémica
+330,Cardiopatía isquémica
+331,Trastorno de ansiedad
+332,Asma
+332,Trastorno depresivo
+333,Obesidad
+334,Dislipidemia
+335,Obesidad
+336,Diabetes mellitus tipo 2
+336,Obesidad
+336,Asma
+336,Osteoartrosis
+336,Fibrilación auricular
+337,Hipertensión arterial sistémica
+337,Cardiopatía isquémica
+338,Diabetes mellitus tipo 2
+338,Epilepsia
+339,Osteoartrosis
+340,Asma
+342,Diabetes mellitus tipo 2
+342,Hipertensión arterial sistémica
+343,Obesidad
+344,Osteoartrosis
+344,Cirrosis hepática
+346,Cardiopatía isquémica
+348,Dislipidemia
+348,Enfermedad renal crónica
+349,Enfermedad renal crónica
+350,Obesidad
+351,Asma
+353,Insuficiencia venosa periférica
+356,Obesidad
+358,Dislipidemia
+358,Osteoartrosis
+359,Diabetes mellitus tipo 2
+359,Hipertensión arterial sistémica
+360,Hipertensión arterial sistémica
+363,Diabetes mellitus tipo 2
+363,Obesidad
+364,Diabetes mellitus tipo 2
+364,Trastorno depresivo
+365,Obesidad
+365,Enfermedad por reflujo gastroesofágico
+366,Hipertensión arterial sistémica
+368,Diabetes mellitus tipo 2
+373,Artritis reumatoide
+374,Diabetes mellitus tipo 2
+374,Hipertensión arterial sistémica
+375,Diabetes mellitus tipo 2
+375,Hipertensión arterial sistémica
+376,Diabetes mellitus tipo 2
+376,Trastorno de ansiedad
+377,Hipertensión arterial sistémica
+377,Enfermedad por reflujo gastroesofágico
+378,Hipertensión arterial sistémica
+378,Hiperplasia prostática benigna
+378,Insuficiencia venosa periférica
+381,Obesidad
+381,Enfermedad por reflujo gastroesofágico
+387,Diabetes mellitus tipo 2
+387,Dislipidemia
+387,Obesidad
+387,Enfermedad por reflujo gastroesofágico
+390,Hipertensión arterial sistémica
+390,Osteoartrosis
+390,Insuficiencia cardíaca
+391,Hipertensión arterial sistémica
+391,Cardiopatía isquémica
+392,Asma
+394,Diabetes mellitus tipo 2
+394,Asma
+395,Asma
+396,Hipertensión arterial sistémica
+398,Asma
+398,Insuficiencia venosa periférica
+399,Obesidad
+401,Asma
+402,Hipertensión arterial sistémica
+402,Dislipidemia
+402,Obesidad
+402,Enfermedad renal crónica
+404,Dislipidemia
+404,Insuficiencia venosa periférica
+409,Hipertensión arterial sistémica
+409,Hipertiroidismo
+410,Hipertensión arterial sistémica
+410,Artritis reumatoide
+411,Obesidad
+413,Hipertensión arterial sistémica
+414,Diabetes mellitus tipo 2
+414,Hipertensión arterial sistémica
+414,Cardiopatía isquémica
+414,Fibrilación auricular
+415,Psoriasis
+416,Diabetes mellitus tipo 2
+417,Obesidad
+417,Asma
+423,Hipotiroidismo
+424,Asma
+425,Trastorno de ansiedad
+426,Hipertensión arterial sistémica
+427,Dislipidemia
+427,Hiperplasia prostática benigna
+427,Insuficiencia venosa periférica
+428,Osteoartrosis
+431,Diabetes mellitus tipo 2
+431,Hipertensión arterial sistémica
+431,Obesidad
+436,Dislipidemia
+436,Obesidad
+436,Enfermedad renal crónica
+437,Diabetes mellitus tipo 2
+437,Hipertensión arterial sistémica
+437,Obesidad
+437,Osteoartrosis
+437,Cardiopatía isquémica
+437,Hipertiroidismo
+439,Diabetes mellitus tipo 2
+439,Obesidad
+439,Enfermedad renal crónica
+439,Epilepsia
+440,Diabetes mellitus tipo 2
+440,Dislipidemia
+441,Dislipidemia
+441,Obesidad
+441,Cirrosis hepática
+442,Hipertensión arterial sistémica
+442,Osteoartrosis
+442,Trastorno depresivo
+444,Hiperplasia prostática benigna
+446,Obesidad
+449,Hipertensión arterial sistémica
+449,Obesidad
+455,Dislipidemia
+459,Diabetes mellitus tipo 2
+459,Obesidad
+461,Obesidad
+461,Trastorno de ansiedad
+464,Obesidad
+467,Osteoartrosis
+468,Hipertensión arterial sistémica
+468,Obesidad
+469,Migraña
+472,Hipertensión arterial sistémica
+472,Trastorno depresivo
+473,Obesidad
+476,Hipertensión arterial sistémica
+476,Dislipidemia
+476,Osteoartrosis
+476,Hiperplasia prostática benigna
+480,Osteoartrosis
+482,Migraña
+483,Dislipidemia
+483,Trastorno depresivo
+484,Diabetes mellitus tipo 2
+484,Hipertensión arterial sistémica
+484,Obesidad
+484,Insuficiencia venosa periférica
+486,Obesidad
+487,Diabetes mellitus tipo 2
+487,Dislipidemia
+489,Obesidad
+489,Asma
+492,Diabetes mellitus tipo 2
+492,Hipertensión arterial sistémica
+492,Insuficiencia venosa periférica
+494,Obesidad
+496,Osteoartrosis
+497,Dislipidemia
+497,Enfermedad renal crónica
+497,Osteoartrosis
+497,Insuficiencia venosa periférica
+499,Obesidad
+501,Obesidad
+502,Obesidad
+502,Trastorno depresivo
+503,Asma
+506,Dislipidemia
+506,Hipotiroidismo
+506,Osteoartrosis
+507,Obesidad
+507,Artritis reumatoide
+507,Osteoartrosis
+507,Trastorno depresivo
+508,Diabetes mellitus tipo 2
+509,Diabetes mellitus tipo 2
+510,Enfermedad por reflujo gastroesofágico
+511,Migraña
+512,Obesidad
+514,Migraña
+516,Hipertensión arterial sistémica
+517,Hipertensión arterial sistémica
+517,Cirrosis hepática
+519,Enfermedad por reflujo gastroesofágico
+521,Diabetes mellitus tipo 2
+521,Insuficiencia cardíaca
+522,Hipertensión arterial sistémica
+523,Obesidad
+524,Hipertensión arterial sistémica
+524,Cardiopatía isquémica
+524,Trastorno depresivo
+524,Hiperplasia prostática benigna
+525,Diabetes mellitus tipo 2
+525,Hipertensión arterial sistémica
+526,Obesidad
+527,Insuficiencia venosa periférica
+529,Hipertensión arterial sistémica
+529,Dislipidemia
+529,Insuficiencia venosa periférica
+530,Obesidad
+532,Asma
+534,Enfermedad por reflujo gastroesofágico
+534,Psoriasis
+536,Dislipidemia
+536,Hiperplasia prostática benigna
+536,Fibrilación auricular
+537,Hipertensión arterial sistémica
+537,Osteoartrosis
+537,Fibrilación auricular
+538,Migraña
+539,Enfermedad renal crónica
+541,Obesidad
+541,Migraña
+542,Dislipidemia
+542,Osteoartrosis
+543,Dislipidemia
+543,Insuficiencia venosa periférica
+545,Hiperplasia prostática benigna
+546,Obesidad
+550,Asma
+551,Hipertensión arterial sistémica
+551,Enfermedad renal crónica
+552,Obesidad
+552,Trastorno depresivo
+553,Hipertensión arterial sistémica
+553,Osteoartrosis
+554,Hipertensión arterial sistémica
+556,Obesidad
+557,Diabetes mellitus tipo 2
+557,Hipertensión arterial sistémica
+557,Trastorno depresivo
+559,Hipertensión arterial sistémica
+562,Osteoartrosis
+566,Hipertensión arterial sistémica
+566,Obesidad
+566,Hipotiroidismo
+568,Migraña
+569,Hipertensión arterial sistémica
+571,Obesidad
+571,Insuficiencia venosa periférica
+575,Asma
+576,Hipotiroidismo
+577,Asma
+578,Obesidad
+579,Insuficiencia venosa periférica
+580,Dislipidemia
+582,Dislipidemia
+586,Obesidad
+586,Trastorno de ansiedad
+587,Hipertensión arterial sistémica
+587,Insuficiencia venosa periférica
+591,Hipertensión arterial sistémica
+591,Enfermedad renal crónica
+591,Cardiopatía isquémica
+592,Insuficiencia venosa periférica
+593,Enfermedad renal crónica
+594,Hipertensión arterial sistémica
+595,Diabetes mellitus tipo 2
+596,Dislipidemia
+597,Dislipidemia
+598,Diabetes mellitus tipo 2
+599,Obesidad
+599,Osteoartrosis
+601,Obesidad
+601,Cardiopatía isquémica
+608,Obesidad
+609,Osteoartrosis
+612,Dislipidemia
+614,Obesidad
+615,Diabetes mellitus tipo 2
+616,Obesidad
+616,Enfermedad por reflujo gastroesofágico
+620,Dislipidemia
+620,Osteoartrosis
+622,Hipertensión arterial sistémica
+622,Dislipidemia
+622,Enfermedad pulmonar obstructiva crónica
+623,Hipertensión arterial sistémica
+623,Dislipidemia
+623,Obesidad
+623,Enfermedad pulmonar obstructiva crónica
+624,Hipertensión arterial sistémica
+624,Obesidad
+625,Dislipidemia
+625,Enfermedad pulmonar obstructiva crónica
+626,Diabetes mellitus tipo 2
+626,Hipertensión arterial sistémica
+626,Dislipidemia
+626,Obesidad
+626,Hipotiroidismo
+626,Enfermedad renal crónica
+628,Hipertensión arterial sistémica
+629,Diabetes mellitus tipo 2
+630,Dislipidemia
+631,Obesidad
+634,Insuficiencia venosa periférica
+638,Obesidad
+638,Osteoartrosis
+639,Diabetes mellitus tipo 2
+639,Insuficiencia venosa periférica
+640,Artritis reumatoide
+640,Insuficiencia venosa periférica
+641,Diabetes mellitus tipo 2
+641,Hipertensión arterial sistémica
+641,Osteoartrosis
+641,Migraña
+642,Osteoartrosis
+646,Insuficiencia cardíaca
+648,Hipertensión arterial sistémica
+648,Insuficiencia venosa periférica
+648,Enfermedad por reflujo gastroesofágico
+650,Obesidad
+650,Trastorno de ansiedad
+651,Dislipidemia
+655,Hipertensión arterial sistémica
+659,Trastorno depresivo
+664,Hipertensión arterial sistémica
+664,Obesidad
+665,Obesidad
+669,Diabetes mellitus tipo 2
+669,Osteoartrosis
+670,Enfermedad por reflujo gastroesofágico
+671,Hiperplasia prostática benigna
+672,Hipertensión arterial sistémica
+673,Obesidad
+673,Asma
+676,Dislipidemia
+676,Obesidad
+676,Enfermedad renal crónica
+676,Hiperplasia prostática benigna
+677,Obesidad
+680,Diabetes mellitus tipo 2
+680,Enfermedad pulmonar obstructiva crónica
+680,Hiperplasia prostática benigna
+681,Trastorno depresivo
+683,Enfermedad renal crónica
+686,Cardiopatía isquémica
+686,Trastorno depresivo
+691,Dislipidemia
+695,Dislipidemia
+697,Obesidad
+698,Diabetes mellitus tipo 2
+698,Hipertensión arterial sistémica
+702,Asma
+705,Enfermedad por reflujo gastroesofágico
+705,Migraña
+706,Dislipidemia
+709,Diabetes mellitus tipo 2
+709,Hipertensión arterial sistémica
+709,Dislipidemia
+709,Hiperplasia prostática benigna
+709,Insuficiencia venosa periférica
+713,Hipertensión arterial sistémica
+713,Artritis reumatoide
+714,Trastorno de ansiedad
+716,Obesidad
+718,Hipertensión arterial sistémica
+718,Enfermedad renal crónica
+718,Cardiopatía isquémica
+718,Insuficiencia cardíaca
+719,Diabetes mellitus tipo 2
+720,Hipertensión arterial sistémica
+720,Epilepsia
+721,Hipertensión arterial sistémica
+721,Cardiopatía isquémica
+721,Epilepsia
+721,Trastorno de ansiedad
+721,Hiperplasia prostática benigna
+721,Enfermedad por reflujo gastroesofágico
+724,Hipertensión arterial sistémica
+724,Osteoartrosis
+724,Fibrilación auricular
+725,Hipertensión arterial sistémica
+725,Obesidad
+729,Obesidad
+730,Hipertensión arterial sistémica
+730,Dislipidemia
+732,Diabetes mellitus tipo 2
+732,Osteoartrosis
+736,Obesidad
+736,Asma
+738,Obesidad
+738,Asma
+740,Hipertensión arterial sistémica
+743,Migraña
+744,Diabetes mellitus tipo 2
+744,Hipertensión arterial sistémica
+744,Dislipidemia
+745,Hipertensión arterial sistémica
+745,Dislipidemia
+746,Diabetes mellitus tipo 2
+746,Hipertensión arterial sistémica
+746,Obesidad
+746,Enfermedad pulmonar obstructiva crónica
+747,Obesidad
+747,Epilepsia
+748,Diabetes mellitus tipo 2
+748,Dislipidemia
+749,Dislipidemia
+749,Obesidad
+749,Enfermedad renal crónica
+750,Hipertensión arterial sistémica
+750,Psoriasis
+752,Dislipidemia
+752,Trastorno de ansiedad
+753,Dislipidemia
+753,Osteoartrosis
+754,Cardiopatía isquémica
+754,Psoriasis
+757,Obesidad
+757,Enfermedad pulmonar obstructiva crónica
+759,Hipertensión arterial sistémica
+760,Migraña
+762,Osteoartrosis
+762,Hiperplasia prostática benigna
+764,Hipertensión arterial sistémica
+764,Obesidad
+765,Obesidad
+766,Migraña
+768,Diabetes mellitus tipo 2
+768,Obesidad
+768,Hiperplasia prostática benigna
+768,Insuficiencia venosa periférica
+771,Hipertensión arterial sistémica
+771,Osteoartrosis
+771,Insuficiencia venosa periférica
+772,Diabetes mellitus tipo 2
+773,Diabetes mellitus tipo 2
+776,Hipertensión arterial sistémica
+777,Diabetes mellitus tipo 2
+777,Dislipidemia
+777,Enfermedad pulmonar obstructiva crónica
+777,Hipotiroidismo
+778,Obesidad
+778,Enfermedad pulmonar obstructiva crónica
+782,Diabetes mellitus tipo 2
+782,Hiperplasia prostática benigna
+782,Insuficiencia venosa periférica
+783,Dislipidemia
+783,Trastorno depresivo
+783,Enfermedad por reflujo gastroesofágico
+786,Diabetes mellitus tipo 2
+786,Hipertensión arterial sistémica
+787,Asma
+789,Obesidad
+790,Migraña
+796,Obesidad
+800,Dislipidemia
+800,Obesidad
+800,Hiperplasia prostática benigna
+801,Hipertensión arterial sistémica
+801,Trastorno de ansiedad
+801,Hiperplasia prostática benigna
+801,Insuficiencia venosa periférica
+803,Diabetes mellitus tipo 2
+803,Hipertensión arterial sistémica
+803,Osteoartrosis
+805,Obesidad
+806,Hipertensión arterial sistémica
+806,Migraña
+808,Diabetes mellitus tipo 2
+808,Hipertensión arterial sistémica
+808,Dislipidemia
+808,Osteoartrosis
+808,Insuficiencia venosa periférica
+809,Diabetes mellitus tipo 2
+809,Osteoartrosis
+809,Hiperplasia prostática benigna
+810,Obesidad
+811,Diabetes mellitus tipo 2
+811,Hipertensión arterial sistémica
+811,Migraña
+812,Dislipidemia
+812,Asma
+813,Diabetes mellitus tipo 2
+813,Dislipidemia
+814,Dislipidemia
+815,Asma
+815,Hipotiroidismo
+816,Insuficiencia venosa periférica
+817,Diabetes mellitus tipo 2
+817,Osteoartrosis
+818,Osteoartrosis
+819,Hipertensión arterial sistémica
+820,Osteoartrosis
+821,Migraña
+822,Diabetes mellitus tipo 2
+822,Obesidad
+825,Diabetes mellitus tipo 2
+825,Osteoartrosis
+825,Insuficiencia cardíaca
+826,Obesidad
+827,Asma
+828,Dislipidemia
+828,Obesidad
+829,Asma
+829,Osteoartrosis
+832,Obesidad
+832,Psoriasis
+833,Dislipidemia
+833,Obesidad
+836,Obesidad
+837,Migraña
+838,Osteoartrosis
+843,Obesidad
+844,Migraña
+845,Osteoartrosis
+849,Hipotiroidismo
+853,Diabetes mellitus tipo 2
+853,Osteoartrosis
+854,Insuficiencia venosa periférica
+855,Obesidad
+856,Diabetes mellitus tipo 2
+856,Obesidad
+856,Osteoartrosis
+860,Hipertensión arterial sistémica
+861,Hipertensión arterial sistémica
+862,Diabetes mellitus tipo 2
+862,Obesidad
+864,Trastorno depresivo
+867,Hipotiroidismo
+868,Hipertensión arterial sistémica
+868,Insuficiencia cardíaca
+869,Hiperplasia prostática benigna
+869,Enfermedad por reflujo gastroesofágico
+870,Enfermedad por reflujo gastroesofágico
+873,Enfermedad pulmonar obstructiva crónica
+874,Enfermedad por reflujo gastroesofágico
+877,Diabetes mellitus tipo 2
+877,Insuficiencia cardíaca
+878,Diabetes mellitus tipo 2
+878,Dislipidemia
+879,Hipertensión arterial sistémica
+879,Dislipidemia
+879,Osteoartrosis
+879,Cardiopatía isquémica
+880,Hipertensión arterial sistémica
+880,Enfermedad renal crónica
+880,Insuficiencia venosa periférica
+880,Enfermedad por reflujo gastroesofágico
+885,Migraña
+886,Diabetes mellitus tipo 2
+887,Dislipidemia
+888,Diabetes mellitus tipo 2
+888,Hipertensión arterial sistémica
+890,Diabetes mellitus tipo 2
+890,Hipertensión arterial sistémica
+890,Osteoartrosis
+890,Trastorno depresivo
+890,Gota
+893,Obesidad
+895,Obesidad
+895,Trastorno de ansiedad
+896,Dislipidemia
+897,Diabetes mellitus tipo 2
+897,Hipertensión arterial sistémica
+897,Obesidad
+897,Trastorno depresivo
+903,Dislipidemia
+903,Enfermedad por reflujo gastroesofágico
+906,Diabetes mellitus tipo 2
+907,Dislipidemia
+907,Obesidad
+908,Hipertensión arterial sistémica
+908,Dislipidemia
+909,Psoriasis
+915,Obesidad
+916,Diabetes mellitus tipo 2
+921,Diabetes mellitus tipo 2
+921,Migraña
+922,Hipertensión arterial sistémica
+922,Migraña
+923,Hipertensión arterial sistémica
+923,Hiperplasia prostática benigna
+926,Migraña
+929,Hipertensión arterial sistémica
+930,Diabetes mellitus tipo 2
+930,Dislipidemia
+930,Hiperplasia prostática benigna
+931,Dislipidemia
+932,Hipertensión arterial sistémica
+933,Artritis reumatoide
+933,Osteoartrosis
+934,Insuficiencia venosa periférica
+935,Hipertensión arterial sistémica
+937,Hipertensión arterial sistémica
+937,Osteoartrosis
+938,Fibrilación auricular
+939,Asma
+941,Obesidad
+942,Hipertensión arterial sistémica
+943,Insuficiencia venosa periférica
+944,Hipertensión arterial sistémica
+944,Insuficiencia venosa periférica
+945,Diabetes mellitus tipo 2
+945,Dislipidemia
+945,Fibrilación auricular
+949,Obesidad
+949,Trastorno de ansiedad
+949,Enfermedad por reflujo gastroesofágico
+950,Migraña
+951,Diabetes mellitus tipo 2
+951,Hipertensión arterial sistémica
+951,Dislipidemia
+951,Obesidad
+951,Enfermedad pulmonar obstructiva crónica
+951,Osteoartrosis
+952,Enfermedad pulmonar obstructiva crónica
+953,Trastorno depresivo
+957,Asma
+960,Diabetes mellitus tipo 2
+960,Hipertensión arterial sistémica
+961,Obesidad
+961,Osteoartrosis
+962,Diabetes mellitus tipo 2
+962,Obesidad
+962,Osteoartrosis
+965,Diabetes mellitus tipo 2
+965,Hipertensión arterial sistémica
+965,Enfermedad pulmonar obstructiva crónica
+965,Osteoartrosis
+965,Insuficiencia venosa periférica
+965,Psoriasis
+966,Diabetes mellitus tipo 2
+966,Osteoartrosis
+967,Hipertensión arterial sistémica
+967,Obesidad
+967,Enfermedad por reflujo gastroesofágico
+968,Epilepsia
+973,Trastorno de ansiedad
+975,Diabetes mellitus tipo 2
+975,Migraña
+976,Diabetes mellitus tipo 2
+976,Enfermedad renal crónica
+976,Gota
+977,Insuficiencia venosa periférica
+977,Enfermedad por reflujo gastroesofágico
+979,Dislipidemia
+979,Osteoartrosis
+980,Hipertensión arterial sistémica
+981,Obesidad
+983,Asma
+986,Dislipidemia
+986,Enfermedad por reflujo gastroesofágico
+987,Obesidad
+987,Migraña
+988,Hipertensión arterial sistémica
+989,Trastorno de ansiedad
+989,Enfermedad por reflujo gastroesofágico
+992,Obesidad
+993,Diabetes mellitus tipo 2
+993,Dislipidemia
+994,Cardiopatía isquémica
+996,Hipertensión arterial sistémica
+996,Dislipidemia
+996,Epilepsia
+997,Hipertensión arterial sistémica
+999,Hipertensión arterial sistémica
+999,Migraña
+1000,Dislipidemia
+1005,Trastorno depresivo
+1005,Enfermedad por reflujo gastroesofágico
+1005,Migraña
+1006,Hipotiroidismo
+1009,Obesidad
+1010,Diabetes mellitus tipo 2
+1010,Hipertensión arterial sistémica
+1011,Hipertensión arterial sistémica
+1012,Hipertensión arterial sistémica
+1012,Migraña
+1013,Insuficiencia venosa periférica
+1015,Migraña
+1016,Dislipidemia
+1016,Hiperplasia prostática benigna
+1018,Hipertensión arterial sistémica
+1018,Obesidad
+1018,Osteoartrosis
+1018,Trastorno depresivo
+1018,Enfermedad por reflujo gastroesofágico
+1019,Asma
+1019,Migraña
+1021,Hipertensión arterial sistémica
+1021,Obesidad
+1021,Cardiopatía isquémica
+1021,Hiperplasia prostática benigna
+1022,Hipertensión arterial sistémica
+1023,Hipotiroidismo
+1023,Epilepsia
+1025,Dislipidemia
+1026,Hipertensión arterial sistémica
+1026,Osteoartrosis
+1026,Cirrosis hepática
+1027,Hiperplasia prostática benigna
+1029,Diabetes mellitus tipo 2
+1029,Hipertensión arterial sistémica
+1031,Dislipidemia
+1031,Obesidad
+1033,Dislipidemia
+1036,Enfermedad por reflujo gastroesofágico
+1039,Diabetes mellitus tipo 2
+1040,Hipertensión arterial sistémica
+1040,Dislipidemia
+1041,Hipertensión arterial sistémica
+1041,Obesidad
+1041,Enfermedad por reflujo gastroesofágico
+1042,Hipertensión arterial sistémica
+1044,Epilepsia
+1045,Hipertensión arterial sistémica
+1045,Dislipidemia
+1045,Obesidad
+1045,Migraña
+1046,Trastorno depresivo
+1049,Obesidad
+1049,Asma
+1049,Enfermedad por reflujo gastroesofágico
+1050,Obesidad
+1051,Obesidad
+1051,Trastorno de ansiedad
+1052,Insuficiencia venosa periférica
+1053,Dislipidemia
+1054,Hipertensión arterial sistémica
+1054,Obesidad
+1056,Hipertensión arterial sistémica
+1061,Enfermedad por reflujo gastroesofágico
+1062,Hipertensión arterial sistémica
+1062,Dislipidemia
+1062,Hiperplasia prostática benigna
+1062,Fibrilación auricular
+1063,Hipertensión arterial sistémica
+1063,Obesidad
+1065,Diabetes mellitus tipo 2
+1065,Artritis reumatoide
+1066,Diabetes mellitus tipo 2
+1066,Dislipidemia
+1067,Obesidad
+1072,Obesidad
+1072,Hipotiroidismo
+1073,Hipertensión arterial sistémica
+1073,Dislipidemia
+1074,Insuficiencia venosa periférica
+1075,Hipertensión arterial sistémica
+1075,Obesidad
+1075,Enfermedad por reflujo gastroesofágico
+1076,Insuficiencia venosa periférica
+1077,Diabetes mellitus tipo 2
+1077,Hipertensión arterial sistémica
+1080,Obesidad
+1081,Dislipidemia
+1081,Obesidad
+1082,Diabetes mellitus tipo 2
+1082,Obesidad
+1082,Hipotiroidismo
+1082,Insuficiencia venosa periférica
+1083,Hipertensión arterial sistémica
+1083,Obesidad
+1084,Obesidad
+1084,Enfermedad pulmonar obstructiva crónica
+1084,Osteoartrosis
+1084,Fibrilación auricular
+1085,Diabetes mellitus tipo 2
+1085,Dislipidemia
+1086,Obesidad
+1087,Dislipidemia
+1090,Hipertensión arterial sistémica
+1090,Dislipidemia
+1090,Obesidad
+1090,Psoriasis
+1091,Enfermedad por reflujo gastroesofágico
+1092,Obesidad
+1093,Insuficiencia venosa periférica
+1093,Enfermedad por reflujo gastroesofágico
+1094,Dislipidemia
+1095,Diabetes mellitus tipo 2
+1095,Enfermedad por reflujo gastroesofágico
+1096,Osteoartrosis
+1097,Trastorno de ansiedad
+1100,Hipertensión arterial sistémica
+1100,Enfermedad por reflujo gastroesofágico
+1101,Trastorno depresivo
+1102,Dislipidemia
+1102,Trastorno de ansiedad
+1103,Diabetes mellitus tipo 2
+1103,Hipertensión arterial sistémica
+1103,Obesidad
+1104,Dislipidemia
+1104,Obesidad
+1106,Diabetes mellitus tipo 2
+1106,Hipertensión arterial sistémica
+1107,Obesidad
+1109,Diabetes mellitus tipo 2
+1109,Hipotiroidismo
+1109,Osteoartrosis
+1110,Diabetes mellitus tipo 2
+1111,Obesidad
+1116,Hipertensión arterial sistémica
+1117,Diabetes mellitus tipo 2
+1117,Obesidad
+1117,Trastorno depresivo
+1117,Enfermedad por reflujo gastroesofágico
+1118,Hipertensión arterial sistémica
+1118,Dislipidemia
+1119,Hipertensión arterial sistémica
+1119,Dislipidemia
+1119,Osteoartrosis
+1119,Insuficiencia venosa periférica
+1120,Diabetes mellitus tipo 2
+1120,Dislipidemia
+1121,Diabetes mellitus tipo 2
+1121,Hipertensión arterial sistémica
+1121,Asma
+1124,Obesidad
+1124,Cirrosis hepática
+1125,Dislipidemia
+1125,Obesidad
+1126,Hipertensión arterial sistémica
+1126,Dislipidemia
+1126,Obesidad
+1131,Hipertensión arterial sistémica
+1131,Dislipidemia
+1131,Hiperplasia prostática benigna
+1132,Diabetes mellitus tipo 2
+1132,Obesidad
+1133,Dislipidemia
+1134,Diabetes mellitus tipo 2
+1134,Trastorno depresivo
+1135,Obesidad
+1136,Diabetes mellitus tipo 2
+1138,Hipertensión arterial sistémica
+1140,Diabetes mellitus tipo 2
+1140,Artritis reumatoide
+1140,Osteoartrosis
+1141,Hipertensión arterial sistémica
+1143,Obesidad
+1146,Hipertensión arterial sistémica
+1146,Osteoartrosis
+1147,Hipertensión arterial sistémica
+1147,Osteoartrosis
+1150,Hipertensión arterial sistémica
+1151,Asma
+1152,Trastorno de ansiedad
+1155,Hipertensión arterial sistémica
+1155,Insuficiencia venosa periférica
+1159,Hipertensión arterial sistémica
+1159,Obesidad
+1159,Enfermedad pulmonar obstructiva crónica
+1162,Hipertensión arterial sistémica
+1163,Migraña
+1168,Hipertensión arterial sistémica
+1171,Dislipidemia
+1174,Obesidad
+1174,Enfermedad por reflujo gastroesofágico
+1175,Hipertensión arterial sistémica
+1175,Migraña
+1178,Diabetes mellitus tipo 2
+1179,Diabetes mellitus tipo 2
+1180,Diabetes mellitus tipo 2
+1181,Hipertensión arterial sistémica
+1181,Dislipidemia
+1181,Osteoartrosis
+1183,Obesidad
+1184,Asma
+1186,Asma
+1188,Osteoartrosis
+1189,Diabetes mellitus tipo 2
+1189,Hipertensión arterial sistémica
+1189,Cardiopatía isquémica
+1190,Obesidad
+1191,Diabetes mellitus tipo 2
+1192,Hipertensión arterial sistémica
+1193,Obesidad
+1197,Hipertensión arterial sistémica
+1199,Obesidad
+1199,Epilepsia
+1199,Enfermedad por reflujo gastroesofágico
+1201,Diabetes mellitus tipo 2
+1202,Obesidad
+1202,Hiperplasia prostática benigna
+1203,Hipertensión arterial sistémica
+1203,Dislipidemia
+1203,Osteoartrosis
+1205,Hipertensión arterial sistémica
+1205,Dislipidemia
+1206,Obesidad
+1206,Insuficiencia venosa periférica
+1208,Migraña
+1209,Psoriasis
+1210,Trastorno depresivo
+1212,Asma
+1214,Enfermedad por reflujo gastroesofágico
+1215,Dislipidemia
+1215,Enfermedad por reflujo gastroesofágico
+1216,Hipertensión arterial sistémica
+1216,Obesidad
+1216,Osteoartrosis
+1218,Hipertensión arterial sistémica
+1218,Trastorno de ansiedad
+1219,Diabetes mellitus tipo 2
+1219,Asma
+1219,Enfermedad renal crónica
+1220,Dislipidemia
+1220,Insuficiencia venosa periférica
+1221,Enfermedad pulmonar obstructiva crónica
+1222,Dislipidemia
+1225,Diabetes mellitus tipo 2
+1225,Enfermedad pulmonar obstructiva crónica
+1225,Osteoartrosis
+1225,Enfermedad por reflujo gastroesofágico
+1226,Diabetes mellitus tipo 2
+1228,Obesidad
+1233,Hipertensión arterial sistémica
+1235,Obesidad
+1237,Obesidad
+1238,Dislipidemia
+1239,Trastorno de ansiedad
+1240,Diabetes mellitus tipo 2
+1240,Obesidad
+1240,Trastorno depresivo
+1241,Dislipidemia
+1241,Obesidad
+1243,Obesidad
+1245,Obesidad
+1247,Hipertensión arterial sistémica
+1247,Enfermedad por reflujo gastroesofágico
+1251,Diabetes mellitus tipo 2
+1251,Dislipidemia
+1251,Enfermedad pulmonar obstructiva crónica
+1251,Hipotiroidismo
+1251,Cirrosis hepática
+1252,Hipertensión arterial sistémica
+1252,Dislipidemia
+1252,Trastorno de ansiedad
+1259,Enfermedad por reflujo gastroesofágico
+1259,Migraña
+1261,Hipertensión arterial sistémica
+1261,Dislipidemia
+1261,Obesidad
+1261,Enfermedad pulmonar obstructiva crónica
+1261,Enfermedad renal crónica
+1262,Obesidad
+1262,Trastorno depresivo
+1263,Hipertensión arterial sistémica
+1263,Obesidad
+1263,Trastorno de ansiedad
+1266,Hipotiroidismo
+1269,Obesidad
+1269,Osteoartrosis
+1272,Hipertensión arterial sistémica
+1273,Hipertensión arterial sistémica
+1273,Insuficiencia venosa periférica
+1275,Hipertensión arterial sistémica
+1275,Obesidad
+1275,Insuficiencia venosa periférica
+1276,Diabetes mellitus tipo 2
+1276,Osteoartrosis
+1276,Insuficiencia venosa periférica
+1276,Enfermedad por reflujo gastroesofágico
+1277,Obesidad
+1277,Migraña
+1277,Psoriasis
+1278,Osteoartrosis
+1278,Hiperplasia prostática benigna
+1279,Hipertensión arterial sistémica
+1280,Obesidad
+1284,Diabetes mellitus tipo 2
+1285,Diabetes mellitus tipo 2
+1285,Dislipidemia
+1285,Hipotiroidismo
+1286,Obesidad
+1290,Hipertensión arterial sistémica
+1291,Dislipidemia
+1294,Diabetes mellitus tipo 2
+1294,Dislipidemia
+1294,Osteoartrosis
+1296,Dislipidemia
+1298,Obesidad
+1300,Asma
+1301,Diabetes mellitus tipo 2
+1301,Osteoartrosis
+1302,Hipertensión arterial sistémica
+1302,Osteoartrosis
+1303,Obesidad
+1304,Enfermedad por reflujo gastroesofágico
+1308,Trastorno de ansiedad
+1309,Obesidad
+1310,Diabetes mellitus tipo 2
+1310,Dislipidemia
+1310,Osteoartrosis
+1311,Diabetes mellitus tipo 2
+1311,Hipertensión arterial sistémica
+1314,Trastorno de ansiedad
+1314,Hiperplasia prostática benigna
+1316,Hipertensión arterial sistémica
+1317,Hipertensión arterial sistémica
+1317,Obesidad
+1317,Osteoartrosis
+1319,Cardiopatía isquémica
+1320,Enfermedad por reflujo gastroesofágico
+1322,Hipertensión arterial sistémica
+1322,Insuficiencia venosa periférica
+1322,Fibrilación auricular
+1323,Diabetes mellitus tipo 2
+1323,Hipertensión arterial sistémica
+1323,Insuficiencia venosa periférica
+1324,Diabetes mellitus tipo 2
+1324,Hipertensión arterial sistémica
+1326,Cardiopatía isquémica
+1326,Trastorno depresivo
+1328,Obesidad
+1329,Hipertensión arterial sistémica
+1330,Obesidad
+1332,Obesidad
+1334,Diabetes mellitus tipo 2
+1334,Dislipidemia
+1335,Hipertensión arterial sistémica
+1335,Dislipidemia
+1335,Enfermedad renal crónica
+1335,Hiperplasia prostática benigna
+1337,Enfermedad por reflujo gastroesofágico
+1339,Enfermedad por reflujo gastroesofágico
+1340,Cardiopatía isquémica
+1341,Asma
+1343,Migraña
+1344,Dislipidemia
+1344,Asma
+1345,Hipertensión arterial sistémica
+1345,Obesidad
+1345,Enfermedad por reflujo gastroesofágico
+1349,Obesidad
+1352,Hipertensión arterial sistémica
+1352,Obesidad
+1353,Enfermedad por reflujo gastroesofágico
+1355,Osteoartrosis
+1363,Dislipidemia
+1363,Trastorno de ansiedad
+1363,Enfermedad por reflujo gastroesofágico
+1363,Migraña
+1364,Diabetes mellitus tipo 2
+1364,Hipertensión arterial sistémica
+1364,Dislipidemia
+1365,Obesidad
+1366,Epilepsia
+1366,Trastorno de ansiedad
+1367,Osteoartrosis
+1369,Osteoartrosis
+1370,Obesidad
+1371,Obesidad
+1372,Epilepsia
+1373,Obesidad
+1373,Enfermedad por reflujo gastroesofágico
+1374,Diabetes mellitus tipo 2
+1374,Enfermedad por reflujo gastroesofágico
+1377,Diabetes mellitus tipo 2
+1377,Obesidad
+1378,Obesidad
+1379,Dislipidemia
+1380,Diabetes mellitus tipo 2
+1380,Hipertensión arterial sistémica
+1380,Obesidad
+1380,Asma
+1381,Diabetes mellitus tipo 2
+1382,Obesidad
+1382,Enfermedad por reflujo gastroesofágico
+1386,Hipertensión arterial sistémica
+1386,Hiperplasia prostática benigna
+1388,Diabetes mellitus tipo 2
+1388,Hipertensión arterial sistémica
+1388,Dislipidemia
+1388,Osteoartrosis
+1390,Hipertensión arterial sistémica
+1391,Diabetes mellitus tipo 2
+1393,Obesidad
+1394,Enfermedad pulmonar obstructiva crónica
+1394,Osteoartrosis
+1395,Dislipidemia
+1396,Obesidad
+1399,Gota
+1400,Enfermedad renal crónica
+1401,Obesidad
+1401,Cardiopatía isquémica
+1403,Hipertensión arterial sistémica
+1405,Hiperplasia prostática benigna
+1406,Dislipidemia
+1407,Dislipidemia
+1407,Obesidad
+1408,Diabetes mellitus tipo 2
+1408,Hipertensión arterial sistémica
+1410,Hipotiroidismo
+1410,Trastorno de ansiedad
+1411,Diabetes mellitus tipo 2
+1411,Hipertensión arterial sistémica
+1411,Trastorno depresivo
+1412,Osteoartrosis
+1412,Cardiopatía isquémica
+1414,Hipertensión arterial sistémica
+1414,Osteoartrosis
+1415,Insuficiencia cardíaca
+1420,Cirrosis hepática
+1421,Hipertensión arterial sistémica
+1421,Dislipidemia
+1425,Osteoartrosis
+1426,Diabetes mellitus tipo 2
+1427,Diabetes mellitus tipo 2
+1427,Obesidad
+1427,Trastorno de ansiedad
+1429,Hipertensión arterial sistémica
+1429,Obesidad
+1431,Diabetes mellitus tipo 2
+1431,Osteoartrosis
+1432,Obesidad
+1437,Gota
+1438,Hipotiroidismo
+1438,Osteoartrosis
+1438,Trastorno depresivo
+1439,Obesidad
+1439,Enfermedad por reflujo gastroesofágico
+1440,Diabetes mellitus tipo 2
+1440,Hipertensión arterial sistémica
+1446,Obesidad
+1446,Hiperplasia prostática benigna
+1446,Insuficiencia venosa periférica
+1447,Dislipidemia
+1447,Obesidad
+1447,Enfermedad pulmonar obstructiva crónica
+1447,Osteoartrosis
+1454,Diabetes mellitus tipo 2
+1454,Hipertensión arterial sistémica
+1454,Osteoartrosis
+1456,Obesidad
+1457,Hipertensión arterial sistémica
+1458,Trastorno depresivo
+1459,Obesidad
+1460,Obesidad
+1462,Psoriasis
+1464,Trastorno de ansiedad
+1465,Diabetes mellitus tipo 2
+1465,Hipertensión arterial sistémica
+1466,Cardiopatía isquémica
+1466,Trastorno de ansiedad
+1466,Hipertiroidismo
+1470,Hipertensión arterial sistémica
+1470,Osteoartrosis
+1470,Hiperplasia prostática benigna
+1473,Asma
+1474,Hipertensión arterial sistémica
+1474,Osteoartrosis
+1475,Obesidad
+1475,Hipotiroidismo
+1478,Obesidad
+1478,Trastorno depresivo
+1479,Osteoartrosis
+1480,Trastorno depresivo
+1482,Hipertensión arterial sistémica
+1482,Dislipidemia
+1483,Obesidad
+1485,Hipertensión arterial sistémica
+1485,Hipotiroidismo
+1487,Osteoartrosis
+1487,Insuficiencia venosa periférica
+1491,Hipertensión arterial sistémica
+1494,Hipertensión arterial sistémica
+1495,Obesidad
+1498,Migraña
+1499,Hipotiroidismo
+1500,Hipertensión arterial sistémica
+1501,Hiperplasia prostática benigna
+1502,Obesidad
+1503,Hipertensión arterial sistémica
+1503,Dislipidemia
+1503,Obesidad
+1503,Osteoartrosis
+1503,Trastorno depresivo
+1504,Trastorno de ansiedad
+1505,Obesidad
+1506,Migraña
+1507,Diabetes mellitus tipo 2
+1507,Hipertensión arterial sistémica
+1507,Enfermedad pulmonar obstructiva crónica
+1507,Hiperplasia prostática benigna
+1507,Insuficiencia venosa periférica
+1507,Migraña
+1508,Obesidad
+1508,Insuficiencia cardíaca
+1510,Obesidad
+1510,Migraña
+1511,Diabetes mellitus tipo 2
+1512,Dislipidemia
+1512,Obesidad
+1513,Asma
+1514,Obesidad
+1514,Epilepsia
+1519,Obesidad
+1524,Hipertensión arterial sistémica
+1524,Cardiopatía isquémica
+1525,Diabetes mellitus tipo 2
+1526,Asma
+1528,Osteoartrosis
+1528,Insuficiencia cardíaca
+1529,Obesidad
+1530,Diabetes mellitus tipo 2
+1530,Dislipidemia
+1531,Obesidad
+1531,Psoriasis
+1533,Dislipidemia
+1534,Obesidad
+1535,Trastorno depresivo
+1535,Enfermedad por reflujo gastroesofágico
+1536,Hipertensión arterial sistémica
+1537,Cardiopatía isquémica
+1537,Trastorno de ansiedad
+1537,Hiperplasia prostática benigna
+1538,Enfermedad pulmonar obstructiva crónica
+1538,Cardiopatía isquémica
+1540,Obesidad
+1542,Hipertensión arterial sistémica
+1545,Hipertensión arterial sistémica
+1545,Insuficiencia venosa periférica
+1549,Hipertensión arterial sistémica
+1549,Obesidad
+1549,Gota
+1550,Hipertensión arterial sistémica
+1550,Enfermedad pulmonar obstructiva crónica
+1550,Osteoartrosis
+1554,Dislipidemia
+1554,Hiperplasia prostática benigna
+1554,Insuficiencia venosa periférica
+1555,Trastorno de ansiedad
+1561,Artritis reumatoide
+1561,Migraña
+1563,Obesidad
+1566,Diabetes mellitus tipo 2
+1566,Hipertensión arterial sistémica
+1568,Hipotiroidismo
+1568,Migraña
+1570,Obesidad
+1570,Insuficiencia venosa periférica
+1570,Enfermedad por reflujo gastroesofágico
+1574,Migraña
+1575,Hipertensión arterial sistémica
+1576,Dislipidemia
+1576,Osteoartrosis
+1577,Dislipidemia
+1577,Osteoartrosis
+1578,Migraña
+1580,Asma
+1582,Asma
+1583,Hipertensión arterial sistémica
+1583,Trastorno depresivo
+1584,Dislipidemia
+1584,Obesidad
+1587,Hipertensión arterial sistémica
+1587,Obesidad
+1588,Hipertensión arterial sistémica
+1588,Obesidad
+1588,Osteoartrosis
+1593,Obesidad
+1594,Obesidad
+1597,Trastorno depresivo
+1598,Hipertensión arterial sistémica
+1600,Migraña
+1602,Diabetes mellitus tipo 2
+1602,Hipertensión arterial sistémica
+1602,Osteoartrosis
+1603,Hipertensión arterial sistémica
+1603,Osteoartrosis
+1607,Enfermedad por reflujo gastroesofágico
+1608,Diabetes mellitus tipo 2
+1608,Dislipidemia
+1608,Hipotiroidismo
+1610,Hipertensión arterial sistémica
+1612,Obesidad
+1613,Diabetes mellitus tipo 2
+1613,Hipertensión arterial sistémica
+1614,Obesidad
+1616,Hipertensión arterial sistémica
+1616,Obesidad
+1616,Fibrilación auricular
+1617,Hipertensión arterial sistémica
+1618,Trastorno de ansiedad
+1620,Trastorno de ansiedad
+1621,Asma
+1622,Osteoartrosis
+1622,Trastorno de ansiedad
+1623,Cardiopatía isquémica
+1626,Obesidad
+1630,Diabetes mellitus tipo 2
+1630,Dislipidemia
+1631,Hipertensión arterial sistémica
+1631,Enfermedad renal crónica
+1634,Obesidad
+1634,Trastorno depresivo
+1635,Enfermedad por reflujo gastroesofágico
+1636,Hipertensión arterial sistémica
+1637,Insuficiencia venosa periférica
+1639,Trastorno depresivo
+1639,Trastorno de ansiedad
+1641,Obesidad
+1642,Diabetes mellitus tipo 2
+1642,Enfermedad pulmonar obstructiva crónica
+1642,Trastorno de ansiedad
+1643,Obesidad
+1643,Enfermedad pulmonar obstructiva crónica
+1643,Insuficiencia venosa periférica
+1644,Migraña
+1645,Obesidad
+1647,Dislipidemia
+1648,Hipertensión arterial sistémica
+1648,Trastorno depresivo
+1651,Hipertensión arterial sistémica
+1652,Obesidad
+1653,Hipertensión arterial sistémica
+1653,Obesidad
+1655,Epilepsia
+1656,Obesidad
+1660,Obesidad
+1663,Osteoartrosis
+1663,Cirrosis hepática
+1664,Osteoartrosis
+1671,Hipertensión arterial sistémica
+1672,Epilepsia
+1674,Hipertensión arterial sistémica
+1674,Obesidad
+1674,Gota
+1675,Dislipidemia
+1675,Enfermedad renal crónica
+1675,Osteoartrosis
+1676,Obesidad
+1677,Obesidad
+1677,Asma
+1680,Asma
+1681,Hipertensión arterial sistémica
+1682,Hiperplasia prostática benigna
+1683,Diabetes mellitus tipo 2
+1685,Obesidad
+1686,Diabetes mellitus tipo 2
+1688,Insuficiencia venosa periférica
+1688,Enfermedad por reflujo gastroesofágico
+1689,Dislipidemia
+1690,Obesidad
+1692,Obesidad
+1693,Obesidad
+1694,Diabetes mellitus tipo 2
+1694,Obesidad
+1695,Diabetes mellitus tipo 2
+1695,Obesidad
+1698,Insuficiencia venosa periférica
+1705,Asma
+1705,Hipotiroidismo
+1706,Obesidad
+1708,Migraña
+1712,Hipertiroidismo
+1716,Hipertensión arterial sistémica
+1716,Dislipidemia
+1716,Fibrilación auricular
+1717,Obesidad
+1718,Asma
+1720,Hipertensión arterial sistémica
+1720,Dislipidemia
+1721,Osteoartrosis
+1721,Hipertiroidismo
+1722,Obesidad
+1723,Hiperplasia prostática benigna
+1724,Obesidad
+1724,Enfermedad por reflujo gastroesofágico
+1724,Migraña
+1726,Hipertensión arterial sistémica
+1727,Diabetes mellitus tipo 2
+1727,Dislipidemia
+1728,Enfermedad por reflujo gastroesofágico
+1729,Diabetes mellitus tipo 2
+1729,Dislipidemia
+1729,Trastorno depresivo
+1730,Diabetes mellitus tipo 2
+1732,Diabetes mellitus tipo 2
+1733,Obesidad
+1737,Osteoartrosis
+1738,Dislipidemia
+1738,Osteoartrosis
+1738,Cirrosis hepática
+1739,Hipertensión arterial sistémica
+1739,Insuficiencia venosa periférica
+1741,Obesidad
+1744,Obesidad
+1745,Dislipidemia
+1745,Trastorno de ansiedad
+1747,Hipertensión arterial sistémica
+1747,Dislipidemia
+1747,Insuficiencia venosa periférica
+1748,Obesidad
+1751,Obesidad
+1752,Trastorno depresivo
+1752,Hiperplasia prostática benigna
+1753,Hipertensión arterial sistémica
+1753,Dislipidemia
+1753,Osteoartrosis
+1754,Insuficiencia venosa periférica
+1758,Hipertensión arterial sistémica
+1758,Asma
+1758,Osteoartrosis
+1759,Dislipidemia
+1759,Enfermedad por reflujo gastroesofágico
+1760,Trastorno depresivo
+1760,Migraña
+1761,Migraña
+1764,Epilepsia
+1766,Hipertensión arterial sistémica
+1766,Dislipidemia
+1767,Diabetes mellitus tipo 2
+1767,Dislipidemia
+1767,Obesidad
+1768,Migraña
+1768,Hipertiroidismo
+1769,Enfermedad por reflujo gastroesofágico
+1770,Insuficiencia venosa periférica
+1771,Epilepsia
+1773,Enfermedad por reflujo gastroesofágico
+1775,Hipertensión arterial sistémica
+1776,Obesidad
+1777,Migraña
+1778,Obesidad
+1778,Asma
+1779,Insuficiencia venosa periférica
+1780,Dislipidemia
+1780,Obesidad
+1780,Trastorno de ansiedad
+1780,Migraña
+1781,Trastorno depresivo
+1782,Dislipidemia
+1782,Hiperplasia prostática benigna
+1783,Diabetes mellitus tipo 2
+1783,Enfermedad pulmonar obstructiva crónica
+1784,Hipertensión arterial sistémica
+1784,Osteoartrosis
+1784,Insuficiencia venosa periférica
+1785,Enfermedad renal crónica
+1786,Migraña
+1787,Diabetes mellitus tipo 2
+1787,Enfermedad por reflujo gastroesofágico
+1789,Hipertensión arterial sistémica
+1789,Osteoartrosis
+1789,Hiperplasia prostática benigna
+1789,Gota
+1791,Hipertensión arterial sistémica
+1792,Diabetes mellitus tipo 2
+1792,Hipertensión arterial sistémica
+1794,Dislipidemia
+1800,Diabetes mellitus tipo 2
+1800,Hipertensión arterial sistémica
+1800,Osteoartrosis
+1801,Hipertensión arterial sistémica
+1801,Obesidad
+1801,Enfermedad renal crónica
+1801,Osteoartrosis
+1801,Trastorno depresivo
+1801,Enfermedad por reflujo gastroesofágico
+1804,Enfermedad por reflujo gastroesofágico
+1805,Dislipidemia
+1806,Hipertensión arterial sistémica
+1806,Hiperplasia prostática benigna
+1807,Obesidad
+1809,Obesidad
+1810,Trastorno de ansiedad
+1811,Osteoartrosis
+1811,Hiperplasia prostática benigna
+1813,Obesidad
+1814,Hipertensión arterial sistémica
+1814,Obesidad
+1814,Osteoartrosis
+1814,Trastorno depresivo
+1814,Insuficiencia venosa periférica
+1816,Hipertensión arterial sistémica
+1816,Enfermedad por reflujo gastroesofágico
+1818,Dislipidemia
+1818,Osteoartrosis
+1818,Enfermedad por reflujo gastroesofágico
+1819,Dislipidemia
+1819,Asma
+1820,Migraña
+1822,Enfermedad pulmonar obstructiva crónica
+1823,Diabetes mellitus tipo 2
+1823,Cardiopatía isquémica
+1823,Hiperplasia prostática benigna
+1824,Osteoartrosis
+1824,Trastorno depresivo
+1824,Migraña
+1827,Psoriasis
+1828,Diabetes mellitus tipo 2
+1828,Obesidad
+1828,Osteoartrosis
+1832,Hipertensión arterial sistémica
+1832,Asma
+1834,Artritis reumatoide
+1835,Dislipidemia
+1836,Diabetes mellitus tipo 2
+1836,Hipertensión arterial sistémica
+1836,Dislipidemia
+1836,Insuficiencia venosa periférica
+1837,Diabetes mellitus tipo 2
+1837,Hipertensión arterial sistémica
+1837,Osteoartrosis
+1837,Gota
+1838,Hipertensión arterial sistémica
+1839,Cardiopatía isquémica
+1840,Dislipidemia
+1840,Trastorno depresivo
+1841,Hipertensión arterial sistémica
+1841,Insuficiencia cardíaca
+1842,Hiperplasia prostática benigna
+1845,Dislipidemia
+1845,Obesidad
+1846,Hipertensión arterial sistémica
+1846,Psoriasis
+1847,Osteoartrosis
+1847,Hiperplasia prostática benigna
+1848,Enfermedad por reflujo gastroesofágico
+1849,Obesidad
+1849,Migraña
+1851,Epilepsia
+1852,Diabetes mellitus tipo 2
+1852,Obesidad
+1855,Diabetes mellitus tipo 2
+1855,Obesidad
+1856,Trastorno de ansiedad
+1858,Diabetes mellitus tipo 2
+1859,Diabetes mellitus tipo 2
+1861,Dislipidemia
+1861,Epilepsia
+1869,Obesidad
+1869,Trastorno depresivo
+1869,Gota
+1870,Obesidad
+1871,Obesidad
+1871,Trastorno de ansiedad
+1871,Insuficiencia venosa periférica
+1872,Dislipidemia
+1872,Osteoartrosis
+1873,Obesidad
+1873,Migraña
+1874,Trastorno de ansiedad
+1876,Obesidad
+1877,Diabetes mellitus tipo 2
+1877,Enfermedad por reflujo gastroesofágico
+1877,Migraña
+1881,Obesidad
+1883,Hipertensión arterial sistémica
+1884,Obesidad
+1884,Enfermedad por reflujo gastroesofágico
+1886,Hipertensión arterial sistémica
+1888,Asma
+1888,Migraña
+1889,Obesidad
+1891,Hipertensión arterial sistémica
+1891,Obesidad
+1892,Hipertensión arterial sistémica
+1892,Insuficiencia venosa periférica
+1894,Migraña
+1895,Dislipidemia
+1896,Obesidad
+1897,Hipertensión arterial sistémica
+1897,Enfermedad renal crónica
+1897,Trastorno depresivo
+1899,Cardiopatía isquémica
+1899,Hiperplasia prostática benigna
+1901,Trastorno de ansiedad
+1903,Dislipidemia
+1904,Trastorno depresivo
+1905,Asma
+1907,Osteoartrosis
+1908,Hipertensión arterial sistémica
+1911,Dislipidemia
+1913,Trastorno depresivo
+1913,Migraña
+1915,Obesidad
+1915,Enfermedad por reflujo gastroesofágico
+1917,Hipertensión arterial sistémica
+1917,Obesidad
+1918,Diabetes mellitus tipo 2
+1921,Obesidad
+1926,Enfermedad por reflujo gastroesofágico
+1927,Enfermedad pulmonar obstructiva crónica
+1928,Hipertensión arterial sistémica
+1928,Insuficiencia venosa periférica
+1930,Dislipidemia
+1930,Obesidad
+1933,Asma
+1934,Obesidad
+1934,Hiperplasia prostática benigna
+1935,Obesidad
+1936,Obesidad
+1937,Diabetes mellitus tipo 2
+1937,Osteoartrosis
+1937,Hiperplasia prostática benigna
+1938,Hipertensión arterial sistémica
+1939,Enfermedad por reflujo gastroesofágico
+1940,Asma
+1940,Osteoartrosis
+1941,Diabetes mellitus tipo 2
+1942,Hipertensión arterial sistémica
+1942,Dislipidemia
+1942,Obesidad
+1942,Hipotiroidismo
+1943,Dislipidemia
+1944,Diabetes mellitus tipo 2
+1944,Hipertensión arterial sistémica
+1944,Obesidad
+1947,Hipertensión arterial sistémica
+1948,Enfermedad renal crónica
+1950,Diabetes mellitus tipo 2
+1950,Hipertensión arterial sistémica
+1950,Enfermedad pulmonar obstructiva crónica
+1951,Hipotiroidismo
+1952,Dislipidemia
+1955,Obesidad
+1955,Trastorno depresivo
+1957,Diabetes mellitus tipo 2
+1957,Hipertensión arterial sistémica
+1957,Cardiopatía isquémica
+1958,Obesidad
+1958,Enfermedad pulmonar obstructiva crónica
+1958,Hiperplasia prostática benigna
+1960,Hipertensión arterial sistémica
+1960,Dislipidemia
+1960,Obesidad
+1961,Trastorno depresivo
+1962,Hipertensión arterial sistémica
+1962,Dislipidemia
+1965,Obesidad
+1967,Diabetes mellitus tipo 2
+1967,Hipertensión arterial sistémica
+1967,Insuficiencia venosa periférica
+1968,Hipertensión arterial sistémica
+1969,Obesidad
+1969,Migraña
+1974,Hipertensión arterial sistémica
+1974,Obesidad
+1974,Insuficiencia venosa periférica
+1978,Obesidad
+1981,Hipertensión arterial sistémica
+1981,Insuficiencia cardíaca
+1982,Diabetes mellitus tipo 2
+1982,Dislipidemia
+1982,Trastorno depresivo
+1983,Dislipidemia
+1983,Hiperplasia prostática benigna
+1985,Diabetes mellitus tipo 2
+1994,Obesidad
+1997,Asma
+2000,Diabetes mellitus tipo 2
+2000,Hipertensión arterial sistémica
+2000,Dislipidemia
+2001,Obesidad
+2002,Hipertensión arterial sistémica
+2002,Hiperplasia prostática benigna
+2004,Obesidad
+2005,Diabetes mellitus tipo 2
+2005,Dislipidemia
+2006,Hipertensión arterial sistémica
+2006,Obesidad
+2009,Diabetes mellitus tipo 2
+2009,Cardiopatía isquémica
+2010,Dislipidemia
+2010,Trastorno de ansiedad
+2013,Hipertensión arterial sistémica
+2014,Dislipidemia
+2014,Osteoartrosis
+2014,Trastorno de ansiedad
+2015,Hipertensión arterial sistémica
+2015,Asma
+2016,Epilepsia
+2019,Migraña
+2021,Dislipidemia
+2021,Obesidad
+2021,Trastorno depresivo
+2021,Hiperplasia prostática benigna
+2021,Enfermedad por reflujo gastroesofágico
+2021,Fibrilación auricular
+2022,Insuficiencia venosa periférica
+2023,Enfermedad pulmonar obstructiva crónica
+2023,Insuficiencia venosa periférica
+2024,Obesidad
+2025,Dislipidemia
+2027,Hipertensión arterial sistémica
+2027,Trastorno depresivo
+2027,Enfermedad por reflujo gastroesofágico
+2029,Hipertensión arterial sistémica
+2029,Obesidad
+2030,Asma
+2030,Trastorno de ansiedad
+2031,Obesidad
+2032,Dislipidemia
+2036,Enfermedad por reflujo gastroesofágico
+2038,Dislipidemia
+2042,Migraña
+2046,Obesidad
+2047,Diabetes mellitus tipo 2
+2048,Diabetes mellitus tipo 2
+2049,Enfermedad por reflujo gastroesofágico
+2049,Migraña
+2053,Asma
+2055,Obesidad
+2057,Enfermedad por reflujo gastroesofágico
+2058,Dislipidemia
+2058,Enfermedad por reflujo gastroesofágico
+2060,Obesidad
+2063,Hipertensión arterial sistémica
+2067,Diabetes mellitus tipo 2
+2067,Hipertensión arterial sistémica
+2069,Trastorno depresivo
+2070,Obesidad
+2070,Enfermedad renal crónica
+2072,Asma
+2074,Diabetes mellitus tipo 2
+2074,Hipertensión arterial sistémica
+2074,Enfermedad pulmonar obstructiva crónica
+2074,Enfermedad renal crónica
+2075,Diabetes mellitus tipo 2
+2075,Dislipidemia
+2081,Diabetes mellitus tipo 2
+2084,Hipertensión arterial sistémica
+2084,Migraña
+2088,Obesidad
+2088,Hiperplasia prostática benigna
+2088,Insuficiencia venosa periférica
+2089,Dislipidemia
+2089,Hiperplasia prostática benigna
+2096,Obesidad
+2097,Obesidad
+2097,Epilepsia
+2098,Insuficiencia venosa periférica
+2099,Hipertensión arterial sistémica
+2099,Obesidad
+2100,Enfermedad por reflujo gastroesofágico
+2100,Migraña
+2101,Asma
+2103,Asma
+2104,Migraña
+2107,Obesidad
+2107,Trastorno depresivo
+2107,Insuficiencia venosa periférica
+2109,Hipertensión arterial sistémica
+2109,Dislipidemia
+2109,Enfermedad por reflujo gastroesofágico
+2117,Hipertensión arterial sistémica
+2117,Obesidad
+2117,Trastorno depresivo
+2117,Fibrilación auricular
+2119,Hipertensión arterial sistémica
+2119,Dislipidemia
+2120,Obesidad
+2121,Hipertensión arterial sistémica
+2121,Obesidad
+2121,Enfermedad por reflujo gastroesofágico
+2122,Obesidad
+2123,Obesidad
+2131,Diabetes mellitus tipo 2
+2131,Insuficiencia venosa periférica
+2132,Hipertensión arterial sistémica
+2132,Obesidad
+2134,Diabetes mellitus tipo 2
+2134,Obesidad
+2134,Enfermedad renal crónica
+2134,Enfermedad por reflujo gastroesofágico
+2135,Dislipidemia
+2135,Obesidad
+2136,Hipertensión arterial sistémica
+2136,Dislipidemia
+2136,Trastorno depresivo
+2138,Dislipidemia
+2139,Hipertensión arterial sistémica
+2139,Dislipidemia
+2139,Trastorno depresivo
+2141,Obesidad
+2141,Asma
+2141,Insuficiencia venosa periférica
+2142,Migraña
+2143,Migraña
+2144,Obesidad
+2144,Cardiopatía isquémica
+2145,Diabetes mellitus tipo 2
+2145,Enfermedad por reflujo gastroesofágico
+2147,Obesidad
+2150,Obesidad
+2150,Hiperplasia prostática benigna
+2151,Obesidad
+2152,Dislipidemia
+2152,Obesidad
+2153,Obesidad
+2153,Asma
+2153,Enfermedad por reflujo gastroesofágico
+2155,Obesidad
+2156,Obesidad
+2157,Trastorno depresivo
+2158,Dislipidemia
+2158,Obesidad
+2159,Migraña
+2164,Trastorno depresivo
+2168,Hipertensión arterial sistémica
+2168,Enfermedad por reflujo gastroesofágico
+2169,Cardiopatía isquémica
+2170,Hipertensión arterial sistémica
+2170,Obesidad
+2171,Diabetes mellitus tipo 2
+2171,Obesidad
+2174,Obesidad
+2176,Diabetes mellitus tipo 2
+2177,Obesidad
+2178,Obesidad
+2179,Diabetes mellitus tipo 2
+2179,Dislipidemia
+2179,Obesidad
+2179,Insuficiencia venosa periférica
+2179,Migraña
+2181,Diabetes mellitus tipo 2
+2181,Migraña
+2182,Diabetes mellitus tipo 2
+2182,Obesidad
+2182,Hiperplasia prostática benigna
+2185,Obesidad
+2187,Hipertensión arterial sistémica
+2187,Dislipidemia
+2191,Asma
+2195,Hipertensión arterial sistémica
+2195,Dislipidemia
+2195,Hiperplasia prostática benigna
+2196,Diabetes mellitus tipo 2
+2197,Dislipidemia
+2197,Obesidad
+2200,Diabetes mellitus tipo 2
+2200,Hipertensión arterial sistémica
+2200,Osteoartrosis
+2200,Cardiopatía isquémica
+2201,Obesidad
+2202,Dislipidemia
+2203,Obesidad
+2204,Obesidad
+2205,Artritis reumatoide
+2205,Osteoartrosis
+2205,Hiperplasia prostática benigna
+2206,Hipotiroidismo
+2211,Dislipidemia
+2211,Obesidad
+2212,Hipertensión arterial sistémica
+2212,Enfermedad pulmonar obstructiva crónica
+2213,Diabetes mellitus tipo 2
+2213,Osteoartrosis
+2213,Enfermedad por reflujo gastroesofágico
+2214,Dislipidemia
+2214,Enfermedad renal crónica
+2215,Obesidad
+2215,Cardiopatía isquémica
+2216,Dislipidemia
+2216,Trastorno depresivo
+2217,Dislipidemia
+2219,Trastorno de ansiedad
+2220,Dislipidemia
+2220,Obesidad
+2220,Asma
+2221,Hipertensión arterial sistémica
+2221,Dislipidemia
+2222,Asma
+2222,Trastorno depresivo
+2223,Asma
+2223,Osteoartrosis
+2224,Migraña
+2225,Asma
+2227,Diabetes mellitus tipo 2
+2227,Hipertensión arterial sistémica
+2228,Hipertensión arterial sistémica
+2228,Enfermedad pulmonar obstructiva crónica
+2228,Hiperplasia prostática benigna
+2229,Hipotiroidismo
+2230,Hipertensión arterial sistémica
+2230,Hiperplasia prostática benigna
+2231,Dislipidemia
+2231,Obesidad
+2232,Dislipidemia
+2233,Insuficiencia venosa periférica
+2236,Enfermedad por reflujo gastroesofágico
+2237,Dislipidemia
+2239,Diabetes mellitus tipo 2
+2240,Hipertensión arterial sistémica
+2240,Obesidad
+2241,Hipertensión arterial sistémica
+2241,Asma
+2241,Hiperplasia prostática benigna
+2242,Hipertensión arterial sistémica
+2242,Trastorno depresivo
+2243,Trastorno de ansiedad
+2246,Dislipidemia
+2246,Hiperplasia prostática benigna
+2247,Diabetes mellitus tipo 2
+2247,Hipertensión arterial sistémica
+2247,Osteoartrosis
+2248,Obesidad
+2249,Migraña
+2250,Hipertensión arterial sistémica
+2250,Osteoartrosis
+2250,Trastorno de ansiedad
+2251,Hipertensión arterial sistémica
+2251,Obesidad
+2257,Obesidad
+2257,Enfermedad renal crónica
+2257,Migraña
+2258,Obesidad
+2258,Insuficiencia venosa periférica
+2258,Enfermedad por reflujo gastroesofágico
+2261,Hipertensión arterial sistémica
+2261,Dislipidemia
+2263,Obesidad
+2263,Migraña
+2265,Diabetes mellitus tipo 2
+2265,Dislipidemia
+2265,Osteoartrosis
+2265,Psoriasis
+2267,Hipertensión arterial sistémica
+2269,Dislipidemia
+2270,Hipertensión arterial sistémica
+2271,Trastorno de ansiedad
+2273,Hipotiroidismo
+2273,Trastorno depresivo
+2276,Hipertensión arterial sistémica
+2277,Hipertensión arterial sistémica
+2277,Dislipidemia
+2279,Diabetes mellitus tipo 2
+2279,Hipertensión arterial sistémica
+2279,Dislipidemia
+2280,Dislipidemia
+2282,Diabetes mellitus tipo 2
+2282,Obesidad
+2284,Dislipidemia
+2285,Hipertensión arterial sistémica
+2285,Obesidad
+2287,Trastorno depresivo
+2288,Obesidad
+2290,Diabetes mellitus tipo 2
+2290,Dislipidemia
+2290,Hiperplasia prostática benigna
+2291,Dislipidemia
+2292,Dislipidemia
+2292,Osteoartrosis
+2293,Hipertensión arterial sistémica
+2293,Cardiopatía isquémica
+2294,Diabetes mellitus tipo 2
+2294,Dislipidemia
+2295,Trastorno de ansiedad
+2295,Migraña
+2296,Psoriasis
+2297,Obesidad
+2298,Trastorno de ansiedad
+2303,Diabetes mellitus tipo 2
+2305,Obesidad
+2305,Osteoartrosis
+2306,Diabetes mellitus tipo 2
+2307,Obesidad
+2307,Artritis reumatoide
+2308,Obesidad
+2309,Fibrilación auricular
+2311,Obesidad
+2311,Osteoartrosis
+2314,Diabetes mellitus tipo 2
+2314,Trastorno de ansiedad
+2315,Osteoartrosis
+2315,Trastorno depresivo
+2318,Diabetes mellitus tipo 2
+2318,Cirrosis hepática
+2321,Dislipidemia
+2325,Diabetes mellitus tipo 2
+2325,Enfermedad renal crónica
+2326,Diabetes mellitus tipo 2
+2326,Hiperplasia prostática benigna
+2326,Insuficiencia venosa periférica
+2328,Obesidad
+2329,Osteoartrosis
+2331,Migraña
+2332,Hipertensión arterial sistémica
+2332,Trastorno depresivo
+2333,Migraña
+2334,Diabetes mellitus tipo 2
+2334,Enfermedad por reflujo gastroesofágico
+2335,Dislipidemia
+2335,Trastorno depresivo
+2338,Hipertensión arterial sistémica
+2338,Osteoartrosis
+2339,Insuficiencia venosa periférica
+2341,Dislipidemia
+2344,Hipertensión arterial sistémica
+2344,Hiperplasia prostática benigna
+2345,Dislipidemia
+2345,Insuficiencia venosa periférica
+2346,Dislipidemia
+2347,Enfermedad pulmonar obstructiva crónica
+2347,Insuficiencia venosa periférica
+2348,Obesidad
+2348,Enfermedad renal crónica
+2350,Obesidad
+2350,Asma
+2351,Diabetes mellitus tipo 2
+2351,Obesidad
+2354,Diabetes mellitus tipo 2
+2355,Dislipidemia
+2355,Enfermedad renal crónica
+2357,Enfermedad por reflujo gastroesofágico
+2360,Diabetes mellitus tipo 2
+2361,Obesidad
+2364,Enfermedad renal crónica
+2364,Insuficiencia venosa periférica
+2365,Obesidad
+2365,Cardiopatía isquémica
+2367,Dislipidemia
+2367,Obesidad
+2370,Hipertensión arterial sistémica
+2370,Dislipidemia
+2371,Migraña
+2373,Diabetes mellitus tipo 2
+2373,Hipertensión arterial sistémica
+2373,Obesidad
+2373,Hiperplasia prostática benigna
+2374,Hipertensión arterial sistémica
+2374,Migraña
+2375,Trastorno depresivo
+2376,Enfermedad por reflujo gastroesofágico
+2376,Migraña
+2377,Diabetes mellitus tipo 2
+2377,Obesidad
+2377,Enfermedad renal crónica
+2377,Trastorno de ansiedad
+2378,Diabetes mellitus tipo 2
+2378,Dislipidemia
+2381,Epilepsia
+2383,Hipertensión arterial sistémica
+2383,Obesidad
+2383,Osteoartrosis
+2383,Epilepsia
+2383,Insuficiencia venosa periférica
+2383,Enfermedad por reflujo gastroesofágico
+2384,Dislipidemia
+2384,Fibrilación auricular
+2386,Obesidad
+2388,Hipertensión arterial sistémica
+2388,Obesidad
+2388,Hiperplasia prostática benigna
+2388,Fibrilación auricular
+2389,Obesidad
+2391,Obesidad
+2392,Trastorno de ansiedad
+2392,Hipertiroidismo
+2393,Trastorno de ansiedad
+2397,Trastorno depresivo
+2399,Migraña
+2401,Hipertensión arterial sistémica
+2401,Dislipidemia
+2401,Hiperplasia prostática benigna
+2403,Trastorno depresivo
+2404,Diabetes mellitus tipo 2
+2407,Dislipidemia
+2407,Trastorno depresivo
+2408,Trastorno de ansiedad
+2412,Diabetes mellitus tipo 2
+2412,Hipertensión arterial sistémica
+2412,Osteoartrosis
+2413,Dislipidemia
+2413,Insuficiencia venosa periférica
+2414,Obesidad
+2416,Hipertensión arterial sistémica
+2416,Dislipidemia
+2416,Hiperplasia prostática benigna
+2418,Asma
+2418,Migraña
+2419,Trastorno de ansiedad
+2421,Diabetes mellitus tipo 2
+2422,Hipertensión arterial sistémica
+2422,Cirrosis hepática
+2423,Hipertensión arterial sistémica
+2423,Trastorno depresivo
+2424,Asma
+2425,Diabetes mellitus tipo 2
+2425,Hipertensión arterial sistémica
+2428,Diabetes mellitus tipo 2
+2429,Obesidad
+2433,Diabetes mellitus tipo 2
+2437,Hipertensión arterial sistémica
+2437,Insuficiencia venosa periférica
+2440,Diabetes mellitus tipo 2
+2440,Osteoartrosis
+2442,Obesidad
+2445,Obesidad
+2447,Enfermedad renal crónica
+2448,Diabetes mellitus tipo 2
+2449,Obesidad
+2451,Diabetes mellitus tipo 2
+2451,Hipertensión arterial sistémica
+2451,Dislipidemia
+2451,Insuficiencia venosa periférica
+2452,Obesidad
+2452,Trastorno de ansiedad
+2459,Obesidad
+2459,Asma
+2460,Obesidad
+2461,Obesidad
+2461,Insuficiencia venosa periférica
+2465,Obesidad
+2465,Cardiopatía isquémica
+2468,Diabetes mellitus tipo 2
+2468,Trastorno de ansiedad
+2469,Obesidad
+2471,Gota
+2472,Diabetes mellitus tipo 2
+2472,Obesidad
+2472,Insuficiencia venosa periférica
+2473,Epilepsia
+2475,Asma
+2476,Hipertensión arterial sistémica
+2477,Diabetes mellitus tipo 2
+2477,Hiperplasia prostática benigna
+2478,Obesidad
+2478,Enfermedad por reflujo gastroesofágico
+2479,Hipertensión arterial sistémica
+2482,Enfermedad por reflujo gastroesofágico
+2482,Cirrosis hepática
+2483,Obesidad
+2485,Diabetes mellitus tipo 2
+2485,Hipertensión arterial sistémica
+2491,Asma
+2492,Migraña
+2493,Obesidad
+2498,Obesidad
+2501,Diabetes mellitus tipo 2
+2501,Obesidad
+2501,Artritis reumatoide
+2502,Hipertensión arterial sistémica
+2502,Asma
+2504,Enfermedad por reflujo gastroesofágico
+2505,Diabetes mellitus tipo 2
+2507,Obesidad
+2508,Obesidad
+2511,Migraña
+2513,Obesidad
+2517,Obesidad
+2517,Gota
+2519,Hipertensión arterial sistémica
+2519,Osteoartrosis
+2520,Hipertensión arterial sistémica
+2520,Obesidad
+2520,Insuficiencia venosa periférica
+2522,Obesidad
+2522,Trastorno depresivo
+2523,Hipertensión arterial sistémica
+2523,Dislipidemia
+2524,Asma
+2525,Asma
+2526,Hipertensión arterial sistémica
+2526,Obesidad
+2530,Dislipidemia
+2534,Hipertensión arterial sistémica
+2534,Hipotiroidismo
+2538,Obesidad
+2538,Hipotiroidismo
+2538,Cardiopatía isquémica
+2541,Trastorno depresivo
+2543,Diabetes mellitus tipo 2
+2543,Hipertensión arterial sistémica
+2543,Obesidad
+2543,Insuficiencia venosa periférica
+2544,Hipertensión arterial sistémica
+2544,Osteoartrosis
+2545,Dislipidemia
+2548,Obesidad
+2549,Diabetes mellitus tipo 2
+2549,Dislipidemia
+2549,Osteoartrosis
+2549,Trastorno de ansiedad
+2551,Hipertensión arterial sistémica
+2551,Enfermedad pulmonar obstructiva crónica
+2551,Epilepsia
+2551,Enfermedad por reflujo gastroesofágico
+2552,Hipertensión arterial sistémica
+2552,Insuficiencia venosa periférica
+2552,Enfermedad por reflujo gastroesofágico
+2553,Diabetes mellitus tipo 2
+2555,Hipertensión arterial sistémica
+2555,Migraña
+2556,Hipertensión arterial sistémica
+2559,Diabetes mellitus tipo 2
+2559,Hipertensión arterial sistémica
+2559,Dislipidemia
+2560,Migraña
+2562,Hipertensión arterial sistémica
+2562,Obesidad
+2564,Obesidad
+2565,Hipotiroidismo
+2568,Trastorno de ansiedad
+2569,Hipertensión arterial sistémica
+2569,Enfermedad pulmonar obstructiva crónica
+2570,Diabetes mellitus tipo 2
+2570,Hipertensión arterial sistémica
+2570,Obesidad
+2571,Diabetes mellitus tipo 2
+2572,Obesidad
+2572,Trastorno depresivo
+2575,Diabetes mellitus tipo 2
+2576,Obesidad
+2576,Osteoartrosis
+2576,Trastorno de ansiedad
+2576,Hiperplasia prostática benigna
+2577,Enfermedad pulmonar obstructiva crónica
+2577,Enfermedad renal crónica
+2578,Hipertensión arterial sistémica
+2579,Diabetes mellitus tipo 2
+2579,Obesidad
+2581,Hipertensión arterial sistémica
+2582,Hipotiroidismo
+2584,Diabetes mellitus tipo 2
+2584,Dislipidemia
+2585,Diabetes mellitus tipo 2
+2585,Dislipidemia
+2585,Migraña
+2588,Dislipidemia
+2588,Osteoartrosis
+2588,Trastorno depresivo
+2589,Hipertensión arterial sistémica
+2589,Dislipidemia
+2592,Diabetes mellitus tipo 2
+2592,Hipertensión arterial sistémica
+2592,Trastorno depresivo
+2592,Insuficiencia venosa periférica
+2595,Hipotiroidismo
+2595,Insuficiencia venosa periférica
+2596,Hipertensión arterial sistémica
+2596,Insuficiencia cardíaca
+2596,Hiperplasia prostática benigna
+2597,Hipertensión arterial sistémica
+2600,Migraña
+2602,Insuficiencia venosa periférica
+2603,Trastorno de ansiedad
+2606,Asma
+2607,Diabetes mellitus tipo 2
+2607,Dislipidemia
+2607,Enfermedad renal crónica
+2608,Dislipidemia
+2608,Obesidad
+2608,Migraña
+2609,Obesidad
+2609,Osteoartrosis
+2609,Gota
+2610,Osteoartrosis
+2610,Trastorno de ansiedad
+2611,Diabetes mellitus tipo 2
+2611,Obesidad
+2611,Cardiopatía isquémica
+2614,Asma
+2615,Dislipidemia
+2615,Enfermedad por reflujo gastroesofágico
+2617,Migraña
+2618,Dislipidemia
+2618,Osteoartrosis
+2618,Cardiopatía isquémica
+2619,Hipertensión arterial sistémica
+2619,Obesidad
+2619,Insuficiencia venosa periférica
+2621,Dislipidemia
+2625,Diabetes mellitus tipo 2
+2625,Hipertensión arterial sistémica
+2626,Insuficiencia venosa periférica
+2627,Hipertensión arterial sistémica
+2628,Migraña
+2630,Hipertensión arterial sistémica
+2630,Enfermedad renal crónica
+2636,Osteoartrosis
+2636,Fibrilación auricular
+2638,Epilepsia
+2638,Trastorno de ansiedad
+2639,Hipertensión arterial sistémica
+2640,Obesidad
+2640,Trastorno depresivo
+2644,Migraña
+2646,Obesidad
+2648,Hipertensión arterial sistémica
+2648,Trastorno depresivo
+2650,Obesidad
+2651,Diabetes mellitus tipo 2
+2651,Obesidad
+2658,Obesidad
+2659,Hipotiroidismo
+2659,Osteoartrosis
+2659,Cardiopatía isquémica
+2660,Psoriasis
+2662,Hipertensión arterial sistémica
+2664,Obesidad
+2664,Osteoartrosis
+2664,Hiperplasia prostática benigna
+2669,Obesidad
+2671,Dislipidemia
+2673,Insuficiencia venosa periférica
+2674,Hipertensión arterial sistémica
+2674,Dislipidemia
+2674,Insuficiencia venosa periférica
+2675,Hipertensión arterial sistémica
+2678,Enfermedad por reflujo gastroesofágico
+2679,Obesidad
+2680,Enfermedad por reflujo gastroesofágico
+2682,Enfermedad por reflujo gastroesofágico
+2684,Hipertensión arterial sistémica
+2684,Insuficiencia venosa periférica
+2685,Dislipidemia
+2687,Obesidad
+2688,Hiperplasia prostática benigna
+2694,Artritis reumatoide
+2697,Dislipidemia
+2697,Hiperplasia prostática benigna
+2699,Diabetes mellitus tipo 2
+2699,Hipertensión arterial sistémica
+2700,Diabetes mellitus tipo 2
+2700,Dislipidemia
+2700,Enfermedad renal crónica
+2700,Insuficiencia venosa periférica
+2702,Hipertensión arterial sistémica
+2702,Enfermedad por reflujo gastroesofágico
+2703,Obesidad
+2706,Obesidad
+2707,Diabetes mellitus tipo 2
+2707,Hipertensión arterial sistémica
+2707,Obesidad
+2709,Enfermedad renal crónica
+2711,Epilepsia
+2712,Trastorno de ansiedad
+2713,Diabetes mellitus tipo 2
+2713,Obesidad
+2713,Enfermedad pulmonar obstructiva crónica
+2713,Cardiopatía isquémica
+2713,Insuficiencia cardíaca
+2713,Trastorno depresivo
+2713,Migraña
+2714,Insuficiencia venosa periférica
+2715,Obesidad
+2716,Hipertensión arterial sistémica
+2716,Trastorno depresivo
+2716,Psoriasis
+2717,Hipertensión arterial sistémica
+2717,Trastorno depresivo
+2717,Enfermedad por reflujo gastroesofágico
+2718,Diabetes mellitus tipo 2
+2718,Dislipidemia
+2718,Enfermedad renal crónica
+2719,Dislipidemia
+2720,Insuficiencia venosa periférica
+2721,Hipertensión arterial sistémica
+2721,Asma
+2721,Trastorno de ansiedad
+2722,Enfermedad por reflujo gastroesofágico
+2723,Hipertensión arterial sistémica
+2723,Osteoartrosis
+2725,Hipotiroidismo
+2726,Hipertensión arterial sistémica
+2726,Osteoartrosis
+2726,Cardiopatía isquémica
+2727,Hipertensión arterial sistémica
+2728,Osteoartrosis
+2728,Enfermedad por reflujo gastroesofágico
+2731,Trastorno de ansiedad
+2732,Enfermedad por reflujo gastroesofágico
+2735,Hipertensión arterial sistémica
+2735,Obesidad
+2735,Enfermedad pulmonar obstructiva crónica
+2735,Osteoartrosis
+2735,Cardiopatía isquémica
+2735,Hiperplasia prostática benigna
+2736,Diabetes mellitus tipo 2
+2736,Hipertensión arterial sistémica
+2736,Dislipidemia
+2736,Osteoartrosis
+2736,Insuficiencia cardíaca
+2736,Trastorno depresivo
+2737,Diabetes mellitus tipo 2
+2737,Hipertensión arterial sistémica
+2737,Cardiopatía isquémica
+2738,Diabetes mellitus tipo 2
+2739,Migraña
+2741,Hipertensión arterial sistémica
+2741,Cardiopatía isquémica
+2743,Trastorno depresivo
+2748,Hipertensión arterial sistémica
+2748,Dislipidemia
+2748,Hiperplasia prostática benigna
+2749,Diabetes mellitus tipo 2
+2749,Obesidad
+2749,Enfermedad pulmonar obstructiva crónica
+2749,Osteoartrosis
+2750,Dislipidemia
+2750,Migraña
+2751,Diabetes mellitus tipo 2
+2751,Obesidad
+2752,Dislipidemia
+2752,Obesidad
+2753,Hipertensión arterial sistémica
+2754,Enfermedad pulmonar obstructiva crónica
+2756,Obesidad
+2756,Enfermedad pulmonar obstructiva crónica
+2757,Hipertensión arterial sistémica
+2757,Artritis reumatoide
+2759,Obesidad
+2759,Osteoartrosis
+2760,Hipertensión arterial sistémica
+2760,Enfermedad por reflujo gastroesofágico
+2761,Osteoartrosis
+2763,Hipertensión arterial sistémica
+2763,Dislipidemia
+2763,Psoriasis
+2767,Dislipidemia
+2768,Dislipidemia
+2769,Hipertensión arterial sistémica
+2770,Dislipidemia
+2770,Psoriasis
+2771,Cardiopatía isquémica
+2771,Hiperplasia prostática benigna
+2772,Obesidad
+2772,Enfermedad por reflujo gastroesofágico
+2776,Dislipidemia
+2776,Enfermedad por reflujo gastroesofágico
+2777,Obesidad
+2777,Osteoartrosis
+2778,Hipertensión arterial sistémica
+2778,Cirrosis hepática
+2780,Diabetes mellitus tipo 2
+2780,Hipertensión arterial sistémica
+2780,Enfermedad pulmonar obstructiva crónica
+2780,Trastorno depresivo
+2781,Diabetes mellitus tipo 2
+2781,Trastorno depresivo
+2783,Hipertensión arterial sistémica
+2783,Gota
+2784,Dislipidemia
+2784,Trastorno de ansiedad
+2785,Dislipidemia
+2786,Diabetes mellitus tipo 2
+2788,Gota
+2790,Hipertensión arterial sistémica
+2790,Obesidad
+2790,Insuficiencia cardíaca
+2790,Enfermedad por reflujo gastroesofágico
+2791,Hipertensión arterial sistémica
+2791,Enfermedad pulmonar obstructiva crónica
+2791,Enfermedad renal crónica
+2798,Hipertensión arterial sistémica
+2798,Enfermedad renal crónica
+2800,Obesidad
+2806,Osteoartrosis
+2806,Cardiopatía isquémica
+2806,Psoriasis
+2807,Migraña
+2808,Artritis reumatoide
+2808,Epilepsia
+2809,Diabetes mellitus tipo 2
+2809,Enfermedad por reflujo gastroesofágico
+2810,Hipertensión arterial sistémica
+2810,Obesidad
+2811,Obesidad
+2811,Trastorno de ansiedad
+2812,Hipotiroidismo
+2813,Hipertensión arterial sistémica
+2813,Dislipidemia
+2814,Obesidad
+2815,Diabetes mellitus tipo 2
+2815,Enfermedad por reflujo gastroesofágico
+2819,Hipertensión arterial sistémica
+2819,Cardiopatía isquémica
+2822,Enfermedad por reflujo gastroesofágico
+2827,Trastorno de ansiedad
+2832,Hipertensión arterial sistémica
+2832,Dislipidemia
+2832,Osteoartrosis
+2833,Hipertensión arterial sistémica
+2833,Trastorno depresivo
+2841,Obesidad
+2842,Obesidad
+2843,Hipertensión arterial sistémica
+2844,Diabetes mellitus tipo 2
+2844,Insuficiencia cardíaca
+2844,Trastorno de ansiedad
+2844,Hiperplasia prostática benigna
+2844,Insuficiencia venosa periférica
+2844,Enfermedad por reflujo gastroesofágico
+2847,Insuficiencia cardíaca
+2847,Trastorno depresivo
+2847,Insuficiencia venosa periférica
+2848,Diabetes mellitus tipo 2
+2848,Hipertensión arterial sistémica
+2848,Enfermedad renal crónica
+2848,Osteoartrosis
+2848,Insuficiencia venosa periférica
+2850,Diabetes mellitus tipo 2
+2850,Insuficiencia venosa periférica
+2851,Dislipidemia
+2851,Epilepsia
+2851,Migraña
+2852,Dislipidemia
+2853,Obesidad
+2854,Obesidad
+2855,Hipertensión arterial sistémica
+2855,Dislipidemia
+2855,Osteoartrosis
+2856,Obesidad
+2856,Hipotiroidismo
+2857,Obesidad
+2858,Obesidad
+2858,Migraña
+2859,Diabetes mellitus tipo 2
+2859,Hipertensión arterial sistémica
+2862,Diabetes mellitus tipo 2
+2862,Hipertensión arterial sistémica
+2862,Osteoartrosis
+2864,Epilepsia
+2866,Hipertensión arterial sistémica
+2866,Obesidad
+2870,Trastorno de ansiedad
+2875,Artritis reumatoide
+2875,Trastorno depresivo
+2877,Osteoartrosis
+2877,Insuficiencia cardíaca
+2878,Hipertensión arterial sistémica
+2878,Dislipidemia
+2879,Diabetes mellitus tipo 2
+2879,Hipertensión arterial sistémica
+2879,Dislipidemia
+2880,Hipertensión arterial sistémica
+2881,Enfermedad renal crónica
+2881,Trastorno de ansiedad
+2882,Diabetes mellitus tipo 2
+2882,Hipertensión arterial sistémica
+2882,Dislipidemia
+2883,Trastorno depresivo
+2883,Trastorno de ansiedad
+2886,Insuficiencia venosa periférica
+2887,Asma
+2891,Obesidad
+2894,Trastorno de ansiedad
+2895,Osteoartrosis
+2895,Migraña
+2897,Obesidad
+2897,Migraña
+2898,Migraña
+2899,Hipertensión arterial sistémica
+2900,Insuficiencia venosa periférica
+2901,Hipertensión arterial sistémica
+2901,Obesidad
+2901,Insuficiencia venosa periférica
+2901,Migraña
+2906,Asma
+2913,Osteoartrosis
+2914,Enfermedad por reflujo gastroesofágico
+2915,Osteoartrosis
+2918,Hipertensión arterial sistémica
+2918,Hiperplasia prostática benigna
+2919,Hipertensión arterial sistémica
+2919,Asma
+2922,Diabetes mellitus tipo 2
+2922,Hipertensión arterial sistémica
+2923,Hipertensión arterial sistémica
+2923,Dislipidemia
+2924,Dislipidemia
+2924,Obesidad
+2924,Enfermedad por reflujo gastroesofágico
+2925,Migraña
+2926,Obesidad
+2927,Diabetes mellitus tipo 2
+2928,Obesidad
+2930,Obesidad
+2931,Obesidad
+2933,Hipertensión arterial sistémica
+2933,Dislipidemia
+2934,Hipertensión arterial sistémica
+2935,Dislipidemia
+2935,Obesidad
+2935,Osteoartrosis
+2936,Hipertensión arterial sistémica
+2936,Insuficiencia venosa periférica
+2937,Hipertensión arterial sistémica
+2938,Obesidad
+2939,Insuficiencia venosa periférica
+2940,Diabetes mellitus tipo 2
+2940,Hipertensión arterial sistémica
+2940,Artritis reumatoide
+2940,Osteoartrosis
+2943,Trastorno de ansiedad
+2943,Enfermedad por reflujo gastroesofágico
+2944,Osteoartrosis
+2945,Dislipidemia
+2946,Diabetes mellitus tipo 2
+2946,Dislipidemia
+2946,Asma
+2947,Obesidad
+2949,Dislipidemia
+2950,Diabetes mellitus tipo 2
+2953,Obesidad
+2955,Dislipidemia
+2956,Dislipidemia
+2957,Asma
+2959,Obesidad
+2961,Obesidad
+2965,Obesidad
+2965,Osteoartrosis
+2969,Obesidad
+2969,Trastorno depresivo
+2972,Migraña
+2975,Diabetes mellitus tipo 2
+2976,Dislipidemia
+2976,Psoriasis
+2982,Enfermedad renal crónica
+2982,Hiperplasia prostática benigna
+2983,Hipertensión arterial sistémica
+2983,Insuficiencia cardíaca
+2983,Trastorno depresivo
+2984,Migraña
+2985,Hipertensión arterial sistémica
+2986,Dislipidemia
+2986,Obesidad
+2988,Obesidad
+2989,Hipertensión arterial sistémica
+2989,Osteoartrosis
+2989,Hiperplasia prostática benigna
+2989,Psoriasis
+2989,Fibrilación auricular
+2993,Enfermedad renal crónica
+2993,Osteoartrosis
+2993,Enfermedad por reflujo gastroesofágico
+2995,Asma
+2995,Hipotiroidismo
+2996,Obesidad
+2999,Hipertensión arterial sistémica
+3000,Dislipidemia
+3004,Diabetes mellitus tipo 2
+3004,Dislipidemia
+3004,Enfermedad pulmonar obstructiva crónica
+3005,Hipertensión arterial sistémica
+3006,Hiperplasia prostática benigna
+3007,Migraña
+3009,Hipertensión arterial sistémica
+3009,Enfermedad por reflujo gastroesofágico
+3010,Diabetes mellitus tipo 2
+3010,Dislipidemia
+3012,Asma
+3013,Osteoartrosis
+3013,Trastorno de ansiedad
+3014,Hipertensión arterial sistémica
+3014,Osteoartrosis
+3017,Diabetes mellitus tipo 2
+3017,Cardiopatía isquémica
+3017,Hiperplasia prostática benigna
+3020,Hiperplasia prostática benigna
+3020,Gota
+3021,Diabetes mellitus tipo 2
+3021,Hipertensión arterial sistémica
+3022,Trastorno depresivo
+3027,Trastorno de ansiedad
+3028,Hipertensión arterial sistémica
+3031,Diabetes mellitus tipo 2
+3031,Hipertensión arterial sistémica
+3031,Obesidad
+3031,Insuficiencia venosa periférica
+3032,Dislipidemia
+3032,Enfermedad renal crónica
+3033,Trastorno depresivo
+3033,Migraña
+3034,Dislipidemia
+3034,Enfermedad renal crónica
+3034,Insuficiencia venosa periférica
+3035,Obesidad
+3036,Asma
+3037,Obesidad
+3039,Migraña
+3042,Enfermedad pulmonar obstructiva crónica
+3043,Hipertensión arterial sistémica
+3043,Obesidad
+3044,Dislipidemia
+3044,Migraña
+3045,Obesidad
+3046,Obesidad
+3047,Hipertensión arterial sistémica
+3047,Obesidad
+3049,Obesidad
+3050,Dislipidemia
+3051,Hipertensión arterial sistémica
+3051,Insuficiencia venosa periférica
+3052,Dislipidemia
+3052,Osteoartrosis
+3055,Hipertensión arterial sistémica
+3055,Dislipidemia
+3056,Dislipidemia
+3056,Obesidad
+3056,Hipotiroidismo
+3056,Enfermedad renal crónica
+3058,Hipertensión arterial sistémica
+3058,Dislipidemia
+3058,Obesidad
+3059,Diabetes mellitus tipo 2
+3059,Hipertensión arterial sistémica
+3059,Hiperplasia prostática benigna
+3059,Enfermedad por reflujo gastroesofágico
+3061,Dislipidemia
+3063,Obesidad
+3064,Dislipidemia
+3065,Obesidad
+3066,Obesidad
+3068,Obesidad
+3069,Insuficiencia venosa periférica
+3070,Dislipidemia
+3071,Enfermedad por reflujo gastroesofágico
+3072,Dislipidemia
+3072,Obesidad
+3072,Enfermedad pulmonar obstructiva crónica
+3072,Enfermedad renal crónica
+3073,Asma
+3084,Obesidad
+3085,Diabetes mellitus tipo 2
+3085,Hipertensión arterial sistémica
+3086,Dislipidemia
+3087,Insuficiencia venosa periférica
+3088,Diabetes mellitus tipo 2
+3088,Hipertensión arterial sistémica
+3088,Cardiopatía isquémica
+3088,Trastorno de ansiedad
+3089,Obesidad
+3099,Obesidad
+3100,Psoriasis
+3101,Obesidad
+3105,Hipertensión arterial sistémica
+3108,Diabetes mellitus tipo 2
+3108,Hipertensión arterial sistémica
+3108,Obesidad
+3108,Hiperplasia prostática benigna
+3111,Hipertensión arterial sistémica
+3113,Hipertensión arterial sistémica
+3113,Obesidad
+3113,Trastorno depresivo
+3116,Enfermedad por reflujo gastroesofágico
+3119,Trastorno depresivo
+3119,Migraña
+3121,Hipertensión arterial sistémica
+3121,Obesidad
+3123,Diabetes mellitus tipo 2
+3123,Hipertensión arterial sistémica
+3123,Insuficiencia cardíaca
+3124,Dislipidemia
+3124,Enfermedad renal crónica
+3125,Dislipidemia
+3126,Asma
+3127,Osteoartrosis
+3128,Obesidad
+3128,Enfermedad renal crónica
+3128,Enfermedad por reflujo gastroesofágico
+3131,Hipertensión arterial sistémica
+3131,Dislipidemia
+3131,Osteoartrosis
+3131,Trastorno de ansiedad
+3132,Psoriasis
+3133,Obesidad
+3133,Fibrilación auricular
+3135,Diabetes mellitus tipo 2
+3135,Dislipidemia
+3136,Obesidad
+3136,Osteoartrosis
+3138,Trastorno de ansiedad
+3139,Dislipidemia
+3139,Obesidad
+3139,Artritis reumatoide
+3141,Obesidad
+3143,Trastorno de ansiedad
+3144,Obesidad
+3144,Trastorno de ansiedad
+3145,Obesidad
+3145,Trastorno de ansiedad
+3145,Hiperplasia prostática benigna
+3146,Diabetes mellitus tipo 2
+3149,Diabetes mellitus tipo 2
+3149,Hipertensión arterial sistémica
+3149,Osteoartrosis
+3151,Migraña
+3152,Hipertensión arterial sistémica
+3153,Hipertensión arterial sistémica
+3155,Obesidad
+3155,Artritis reumatoide
+3156,Osteoartrosis
+3158,Hipertensión arterial sistémica
+3158,Trastorno depresivo
+3159,Diabetes mellitus tipo 2
+3159,Hipertensión arterial sistémica
+3159,Obesidad
+3160,Diabetes mellitus tipo 2
+3162,Obesidad
+3164,Trastorno de ansiedad
+3164,Migraña
+3165,Osteoartrosis
+3166,Diabetes mellitus tipo 2
+3169,Dislipidemia
+3174,Enfermedad por reflujo gastroesofágico
+3175,Diabetes mellitus tipo 2
+3175,Dislipidemia
+3175,Obesidad
+3175,Osteoartrosis
+3178,Dislipidemia
+3178,Asma
+3180,Osteoartrosis
+3181,Osteoartrosis
+3181,Trastorno depresivo
+3181,Insuficiencia venosa periférica
+3182,Hipertensión arterial sistémica
+3182,Obesidad
+3182,Insuficiencia venosa periférica
+3183,Osteoartrosis
+3184,Obesidad
+3184,Cardiopatía isquémica
+3184,Enfermedad por reflujo gastroesofágico
+3185,Diabetes mellitus tipo 2
+3185,Hipertensión arterial sistémica
+3186,Dislipidemia
+3190,Enfermedad por reflujo gastroesofágico
+3193,Asma
+3193,Enfermedad por reflujo gastroesofágico
+3194,Dislipidemia
+3194,Trastorno depresivo
+3198,Hipertensión arterial sistémica
+3198,Osteoartrosis
+3198,Trastorno de ansiedad
+3198,Migraña
+3199,Diabetes mellitus tipo 2
+3200,Hipertensión arterial sistémica
+3200,Enfermedad por reflujo gastroesofágico
+3206,Dislipidemia
+3206,Asma
+3207,Obesidad
+3208,Obesidad
+3209,Asma
+3213,Trastorno depresivo
+3214,Obesidad
+3214,Insuficiencia venosa periférica
+3215,Insuficiencia venosa periférica
+3216,Enfermedad por reflujo gastroesofágico
+3217,Hipertensión arterial sistémica
+3217,Dislipidemia
+3217,Obesidad
+3217,Trastorno depresivo
+3217,Enfermedad por reflujo gastroesofágico
+3219,Obesidad
+3220,Obesidad
+3220,Osteoartrosis
+3221,Enfermedad pulmonar obstructiva crónica
+3221,Hiperplasia prostática benigna
+3222,Enfermedad por reflujo gastroesofágico
+3224,Obesidad
+3225,Dislipidemia
+3225,Trastorno depresivo
+3226,Hipertensión arterial sistémica
+3226,Enfermedad por reflujo gastroesofágico
+3226,Migraña
+3227,Obesidad
+3228,Migraña
+3229,Enfermedad por reflujo gastroesofágico
+3232,Diabetes mellitus tipo 2
+3232,Hipertensión arterial sistémica
+3233,Hipertensión arterial sistémica
+3233,Obesidad
+3233,Enfermedad pulmonar obstructiva crónica
+3235,Hipertensión arterial sistémica
+3237,Hipertensión arterial sistémica
+3237,Osteoartrosis
+3238,Hipertensión arterial sistémica
+3238,Cardiopatía isquémica
+3239,Hipertensión arterial sistémica
+3239,Asma
+3239,Osteoartrosis
+3244,Obesidad
+3246,Trastorno de ansiedad
+3247,Obesidad
+3247,Asma
+3247,Cardiopatía isquémica
+3247,Enfermedad por reflujo gastroesofágico
+3250,Trastorno depresivo
+3251,Asma
+3251,Trastorno depresivo
+3252,Trastorno de ansiedad
+3253,Dislipidemia
+3255,Asma
+3257,Hipertensión arterial sistémica
+3257,Dislipidemia
+3258,Diabetes mellitus tipo 2
+3258,Insuficiencia venosa periférica
+3258,Migraña
+3259,Diabetes mellitus tipo 2
+3261,Hipertensión arterial sistémica
+3261,Dislipidemia
+3261,Insuficiencia cardíaca
+3262,Diabetes mellitus tipo 2
+3263,Hipertensión arterial sistémica
+3263,Obesidad
+3266,Dislipidemia
+3267,Obesidad
+3268,Diabetes mellitus tipo 2
+3268,Hipertensión arterial sistémica
+3268,Insuficiencia venosa periférica
+3271,Obesidad
+3272,Hipertensión arterial sistémica
+3272,Insuficiencia venosa periférica
+3273,Hipertensión arterial sistémica
+3273,Asma
+3273,Insuficiencia cardíaca
+3275,Hipertensión arterial sistémica
+3275,Dislipidemia
+3275,Enfermedad renal crónica
+3275,Osteoartrosis
+3275,Insuficiencia venosa periférica
+3276,Diabetes mellitus tipo 2
+3276,Hipertensión arterial sistémica
+3276,Dislipidemia
+3276,Hiperplasia prostática benigna
+3278,Obesidad
+3279,Dislipidemia
+3279,Obesidad
+3282,Enfermedad por reflujo gastroesofágico
+3285,Diabetes mellitus tipo 2
+3285,Obesidad
+3285,Enfermedad pulmonar obstructiva crónica
+3285,Hipotiroidismo
+3286,Hipertensión arterial sistémica
+3292,Obesidad
+3293,Diabetes mellitus tipo 2
+3293,Dislipidemia
+3293,Osteoartrosis
+3294,Gota
+3299,Enfermedad por reflujo gastroesofágico
+3301,Dislipidemia
+3301,Insuficiencia venosa periférica
+3302,Obesidad
+3306,Obesidad
+3307,Diabetes mellitus tipo 2
+3309,Trastorno depresivo
+3310,Hipertensión arterial sistémica
+3313,Trastorno de ansiedad
+3314,Asma
+3315,Trastorno depresivo
+3316,Dislipidemia
+3316,Obesidad
+3319,Dislipidemia
+3321,Obesidad
+3323,Obesidad
+3323,Migraña
+3327,Obesidad
+3328,Hipertensión arterial sistémica
+3329,Hipertensión arterial sistémica
+3330,Obesidad
+3331,Asma
+3331,Enfermedad por reflujo gastroesofágico
+3332,Dislipidemia
+3332,Insuficiencia venosa periférica
+3335,Hipertensión arterial sistémica
+3336,Obesidad
+3337,Hipertensión arterial sistémica
+3339,Diabetes mellitus tipo 2
+3339,Dislipidemia
+3339,Epilepsia
+3340,Diabetes mellitus tipo 2
+3340,Hipertensión arterial sistémica
+3340,Osteoartrosis
+3340,Hiperplasia prostática benigna
+3341,Migraña
+3343,Obesidad
+3343,Enfermedad por reflujo gastroesofágico
+3344,Trastorno depresivo
+3344,Migraña
+3345,Obesidad
+3345,Trastorno de ansiedad
+3347,Dislipidemia
+3347,Osteoartrosis
+3347,Enfermedad por reflujo gastroesofágico
+3348,Hipertensión arterial sistémica
+3348,Hiperplasia prostática benigna
+3348,Insuficiencia venosa periférica
+3349,Diabetes mellitus tipo 2
+3349,Enfermedad por reflujo gastroesofágico
+3351,Asma
+3353,Trastorno de ansiedad
+3354,Obesidad
+3354,Cardiopatía isquémica
+3354,Psoriasis
+3356,Diabetes mellitus tipo 2
+3357,Hipertensión arterial sistémica
+3358,Obesidad
+3358,Insuficiencia venosa periférica
+3359,Dislipidemia
+3361,Dislipidemia
+3361,Insuficiencia venosa periférica
+3364,Enfermedad por reflujo gastroesofágico
+3366,Diabetes mellitus tipo 2
+3366,Hipertensión arterial sistémica
+3366,Obesidad
+3366,Enfermedad renal crónica
+3369,Diabetes mellitus tipo 2
+3369,Hipertensión arterial sistémica
+3370,Osteoartrosis
+3371,Hipertensión arterial sistémica
+3371,Dislipidemia
+3373,Dislipidemia
+3374,Diabetes mellitus tipo 2
+3378,Cardiopatía isquémica
+3379,Obesidad
+3380,Dislipidemia
+3380,Osteoartrosis
+3381,Insuficiencia venosa periférica
+3383,Trastorno depresivo
+3384,Obesidad
+3384,Osteoartrosis
+3386,Artritis reumatoide
+3387,Hipertensión arterial sistémica
+3387,Enfermedad pulmonar obstructiva crónica
+3387,Trastorno depresivo
+3389,Hipertensión arterial sistémica
+3389,Trastorno depresivo
+3391,Diabetes mellitus tipo 2
+3391,Hipertensión arterial sistémica
+3392,Psoriasis
+3393,Migraña
+3394,Dislipidemia
+3394,Insuficiencia venosa periférica
+3396,Obesidad
+3398,Hipertensión arterial sistémica
+3398,Enfermedad pulmonar obstructiva crónica
+3399,Obesidad
+3401,Trastorno depresivo
+3405,Hipotiroidismo
+3412,Migraña
+3414,Gota
+3415,Hipertensión arterial sistémica
+3415,Dislipidemia
+3416,Asma
+3418,Obesidad
+3419,Diabetes mellitus tipo 2
+3420,Obesidad
+3420,Asma
+3421,Enfermedad por reflujo gastroesofágico
+3421,Migraña
+3423,Enfermedad renal crónica
+3423,Fibrilación auricular
+3424,Obesidad
+3424,Osteoartrosis
+3426,Obesidad
+3427,Obesidad
+3428,Hipertensión arterial sistémica
+3428,Dislipidemia
+3428,Osteoartrosis
+3429,Obesidad
+3430,Dislipidemia
+3430,Enfermedad por reflujo gastroesofágico
+3431,Diabetes mellitus tipo 2
+3431,Hipertensión arterial sistémica
+3431,Dislipidemia
+3431,Enfermedad renal crónica
+3431,Insuficiencia venosa periférica
+3432,Diabetes mellitus tipo 2
+3432,Hipertensión arterial sistémica
+3433,Hipotiroidismo
+3434,Hipotiroidismo
+3435,Asma
+3436,Enfermedad renal crónica
+3437,Diabetes mellitus tipo 2
+3440,Obesidad
+3443,Obesidad
+3444,Dislipidemia
+3444,Obesidad
+3445,Asma
+3446,Asma
+3447,Diabetes mellitus tipo 2
+3447,Osteoartrosis
+3447,Hipertiroidismo
+3449,Obesidad
+3451,Insuficiencia venosa periférica
+3452,Hipertensión arterial sistémica
+3452,Enfermedad renal crónica
+3455,Diabetes mellitus tipo 2
+3455,Hipertensión arterial sistémica
+3455,Trastorno de ansiedad
+3456,Diabetes mellitus tipo 2
+3456,Dislipidemia
+3457,Hipertensión arterial sistémica
+3461,Obesidad
+3461,Asma
+3463,Dislipidemia
+3464,Dislipidemia
+3464,Obesidad
+3464,Osteoartrosis
+3465,Diabetes mellitus tipo 2
+3466,Enfermedad por reflujo gastroesofágico
+3467,Diabetes mellitus tipo 2
+3467,Hipertensión arterial sistémica
+3467,Dislipidemia
+3468,Hipertensión arterial sistémica
+3468,Insuficiencia cardíaca
+3470,Diabetes mellitus tipo 2
+3470,Trastorno depresivo
+3471,Dislipidemia
+3471,Enfermedad por reflujo gastroesofágico
+3472,Diabetes mellitus tipo 2
+3472,Dislipidemia
+3472,Osteoartrosis
+3472,Epilepsia
+3472,Insuficiencia venosa periférica
+3473,Enfermedad renal crónica
+3474,Diabetes mellitus tipo 2
+3474,Enfermedad por reflujo gastroesofágico
+3475,Enfermedad por reflujo gastroesofágico
+3476,Hipertensión arterial sistémica
+3476,Obesidad
+3476,Hiperplasia prostática benigna
+3477,Hipertensión arterial sistémica
+3477,Obesidad
+3478,Hipertensión arterial sistémica
+3480,Cirrosis hepática
+3481,Hipertensión arterial sistémica
+3481,Osteoartrosis
+3483,Obesidad
+3483,Trastorno depresivo
+3484,Diabetes mellitus tipo 2
+3484,Hipertensión arterial sistémica
+3487,Diabetes mellitus tipo 2
+3490,Diabetes mellitus tipo 2
+3490,Hipertensión arterial sistémica
+3491,Obesidad
+3492,Diabetes mellitus tipo 2
+3492,Artritis reumatoide
+3493,Obesidad
+3493,Epilepsia
+3494,Migraña
+3495,Obesidad
+3498,Diabetes mellitus tipo 2
+3503,Diabetes mellitus tipo 2
+3503,Enfermedad por reflujo gastroesofágico
+3507,Trastorno depresivo
+3508,Obesidad
+3508,Osteoartrosis
+3509,Hipertensión arterial sistémica
+3509,Obesidad
+3510,Diabetes mellitus tipo 2
+3510,Hipertensión arterial sistémica
+3510,Osteoartrosis
+3510,Insuficiencia venosa periférica
+3510,Enfermedad por reflujo gastroesofágico
+3512,Obesidad
+3514,Diabetes mellitus tipo 2
+3514,Hipertensión arterial sistémica
+3514,Dislipidemia
+3515,Diabetes mellitus tipo 2
+3515,Trastorno de ansiedad
+3515,Hiperplasia prostática benigna
+3516,Diabetes mellitus tipo 2
+3516,Dislipidemia
+3517,Dislipidemia
+3517,Migraña
+3520,Obesidad
+3521,Psoriasis
+3522,Hipertensión arterial sistémica
+3523,Hipertensión arterial sistémica
+3523,Asma
+3526,Diabetes mellitus tipo 2
+3529,Hipertensión arterial sistémica
+3529,Dislipidemia
+3530,Hipertensión arterial sistémica
+3530,Enfermedad pulmonar obstructiva crónica
+3531,Dislipidemia
+3532,Obesidad
+3533,Obesidad
+3533,Enfermedad renal crónica
+3533,Trastorno depresivo
+3534,Diabetes mellitus tipo 2
+3534,Dislipidemia
+3534,Hipotiroidismo
+3536,Hipertensión arterial sistémica
+3536,Obesidad
+3536,Insuficiencia venosa periférica
+3538,Hipertensión arterial sistémica
+3538,Dislipidemia
+3538,Cardiopatía isquémica
+3538,Epilepsia
+3539,Diabetes mellitus tipo 2
+3539,Hipertensión arterial sistémica
+3540,Obesidad
+3541,Hipertensión arterial sistémica
+3542,Obesidad
+3543,Hipertensión arterial sistémica
+3545,Obesidad
+3546,Hipertensión arterial sistémica
+3546,Artritis reumatoide
+3548,Diabetes mellitus tipo 2
+3548,Enfermedad renal crónica
+3550,Cardiopatía isquémica
+3550,Insuficiencia venosa periférica
+3550,Enfermedad por reflujo gastroesofágico
+3551,Osteoartrosis
+3554,Hipertensión arterial sistémica
+3559,Obesidad
+3565,Asma
+3566,Obesidad
+3568,Diabetes mellitus tipo 2
+3568,Dislipidemia
+3570,Hipertensión arterial sistémica
+3571,Hipertensión arterial sistémica
+3573,Obesidad
+3573,Insuficiencia venosa periférica
+3576,Osteoartrosis
+3576,Hiperplasia prostática benigna
+3577,Hipertiroidismo
+3578,Diabetes mellitus tipo 2
+3578,Hiperplasia prostática benigna
+3579,Diabetes mellitus tipo 2
+3579,Hipertensión arterial sistémica
+3579,Obesidad
+3579,Cardiopatía isquémica
+3580,Hipertensión arterial sistémica
+3580,Obesidad
+3585,Diabetes mellitus tipo 2
+3587,Migraña
+3588,Diabetes mellitus tipo 2
+3588,Dislipidemia
+3590,Obesidad
+3591,Enfermedad pulmonar obstructiva crónica
+3592,Dislipidemia
+3592,Obesidad
+3592,Migraña
+3593,Diabetes mellitus tipo 2
+3593,Hipertensión arterial sistémica
+3593,Cardiopatía isquémica
+3593,Insuficiencia cardíaca
+3593,Enfermedad por reflujo gastroesofágico
+3595,Obesidad
+3596,Trastorno depresivo
+3597,Obesidad
+3598,Diabetes mellitus tipo 2
+3598,Dislipidemia
+3598,Obesidad
+3599,Obesidad
+3599,Trastorno de ansiedad
+3600,Diabetes mellitus tipo 2
+3600,Osteoartrosis
+3600,Insuficiencia venosa periférica
+3601,Dislipidemia
+3602,Obesidad
+3604,Obesidad
+3604,Trastorno depresivo
+3604,Migraña
+3605,Obesidad
+3605,Migraña
+3607,Hipertensión arterial sistémica
+3607,Dislipidemia
+3608,Obesidad
+3610,Obesidad
+3610,Trastorno depresivo
+3612,Dislipidemia
+3612,Asma
+3616,Enfermedad renal crónica
+3616,Osteoartrosis
+3616,Fibrilación auricular
+3617,Cardiopatía isquémica
+3618,Obesidad
+3618,Migraña
+3620,Hipertensión arterial sistémica
+3620,Obesidad
+3621,Hipertensión arterial sistémica
+3621,Enfermedad renal crónica
+3622,Hipotiroidismo
+3623,Trastorno de ansiedad
+3623,Enfermedad por reflujo gastroesofágico
+3624,Hipertensión arterial sistémica
+3625,Enfermedad por reflujo gastroesofágico
+3626,Asma
+3627,Obesidad
+3628,Obesidad
+3629,Diabetes mellitus tipo 2
+3629,Obesidad
+3631,Obesidad
+3633,Insuficiencia venosa periférica
+3633,Migraña
+3634,Obesidad
+3634,Hipertiroidismo
+3635,Epilepsia
+3640,Asma
+3641,Trastorno depresivo
+3643,Obesidad
+3643,Enfermedad por reflujo gastroesofágico
+3644,Dislipidemia
+3644,Trastorno de ansiedad
+3648,Diabetes mellitus tipo 2
+3648,Hipertensión arterial sistémica
+3648,Fibrilación auricular
+3649,Obesidad
+3650,Obesidad
+3653,Dislipidemia
+3653,Hiperplasia prostática benigna
+3655,Hipertensión arterial sistémica
+3655,Osteoartrosis
+3655,Psoriasis
+3656,Diabetes mellitus tipo 2
+3656,Hipertensión arterial sistémica
+3656,Asma
+3657,Insuficiencia venosa periférica
+3658,Diabetes mellitus tipo 2
+3659,Diabetes mellitus tipo 2
+3659,Obesidad
+3659,Insuficiencia venosa periférica
+3660,Dislipidemia
+3661,Dislipidemia
+3665,Trastorno depresivo
+3666,Dislipidemia
+3668,Hipertensión arterial sistémica
+3668,Dislipidemia
+3671,Cardiopatía isquémica
+3673,Diabetes mellitus tipo 2
+3673,Hipertensión arterial sistémica
+3673,Obesidad
+3674,Asma
+3675,Diabetes mellitus tipo 2
+3675,Hipertensión arterial sistémica
+3675,Obesidad
+3675,Cardiopatía isquémica
+3676,Enfermedad renal crónica
+3677,Osteoartrosis
+3677,Insuficiencia venosa periférica
+3678,Obesidad
+3678,Osteoartrosis
+3681,Hipertensión arterial sistémica
+3681,Dislipidemia
+3682,Insuficiencia venosa periférica
+3683,Hipertensión arterial sistémica
+3683,Dislipidemia
+3683,Obesidad
+3684,Obesidad
+3685,Obesidad
+3685,Enfermedad por reflujo gastroesofágico
+3686,Obesidad
+3688,Asma
+3691,Osteoartrosis
+3692,Diabetes mellitus tipo 2
+3692,Obesidad
+3692,Fibrilación auricular
+3693,Migraña
+3694,Obesidad
+3694,Asma
+3695,Trastorno de ansiedad
+3696,Hipertensión arterial sistémica
+3696,Cardiopatía isquémica
+3697,Hipertensión arterial sistémica
+3697,Obesidad
+3697,Trastorno de ansiedad
+3697,Migraña
+3698,Diabetes mellitus tipo 2
+3698,Hipertensión arterial sistémica
+3701,Obesidad
+3702,Dislipidemia
+3702,Obesidad
+3704,Asma
+3705,Diabetes mellitus tipo 2
+3705,Enfermedad por reflujo gastroesofágico
+3708,Asma
+3708,Cardiopatía isquémica
+3709,Asma
+3710,Obesidad
+3711,Migraña
+3712,Diabetes mellitus tipo 2
+3712,Hipertensión arterial sistémica
+3712,Enfermedad pulmonar obstructiva crónica
+3712,Insuficiencia cardíaca
+3713,Diabetes mellitus tipo 2
+3713,Hipertensión arterial sistémica
+3713,Dislipidemia
+3714,Diabetes mellitus tipo 2
+3714,Hipertensión arterial sistémica
+3715,Diabetes mellitus tipo 2
+3715,Obesidad
+3720,Obesidad
+3721,Diabetes mellitus tipo 2
+3721,Obesidad
+3721,Hipotiroidismo
+3724,Dislipidemia
+3724,Enfermedad renal crónica
+3724,Trastorno de ansiedad
+3725,Hipertensión arterial sistémica
+3726,Hipertensión arterial sistémica
+3726,Enfermedad pulmonar obstructiva crónica
+3726,Osteoartrosis
+3726,Cirrosis hepática
+3727,Dislipidemia
+3728,Artritis reumatoide
+3729,Hipertensión arterial sistémica
+3729,Obesidad
+3730,Hipertensión arterial sistémica
+3730,Obesidad
+3738,Dislipidemia
+3738,Obesidad
+3738,Osteoartrosis
+3740,Dislipidemia
+3740,Obesidad
+3740,Enfermedad por reflujo gastroesofágico
+3741,Obesidad
+3743,Obesidad
+3744,Diabetes mellitus tipo 2
+3745,Hiperplasia prostática benigna
+3747,Insuficiencia venosa periférica
+3748,Obesidad
+3752,Asma
+3753,Diabetes mellitus tipo 2
+3753,Hipertensión arterial sistémica
+3753,Obesidad
+3754,Hipertensión arterial sistémica
+3754,Dislipidemia
+3754,Osteoartrosis
+3754,Hiperplasia prostática benigna
+3756,Hipertensión arterial sistémica
+3758,Hipertensión arterial sistémica
+3758,Asma
+3758,Osteoartrosis
+3758,Hiperplasia prostática benigna
+3758,Gota
+3759,Osteoartrosis
+3760,Obesidad
+3763,Diabetes mellitus tipo 2
+3763,Osteoartrosis
+3763,Hiperplasia prostática benigna
+3764,Dislipidemia
+3766,Asma
+3768,Hipertensión arterial sistémica
+3768,Asma
+3768,Migraña
+3773,Hipertensión arterial sistémica
+3774,Asma
+3775,Asma
+3779,Hipertensión arterial sistémica
+3780,Diabetes mellitus tipo 2
+3780,Hipotiroidismo
+3780,Insuficiencia cardíaca
+3781,Hipertensión arterial sistémica
+3781,Dislipidemia
+3781,Obesidad
+3781,Enfermedad renal crónica
+3782,Obesidad
+3783,Obesidad
+3785,Hipertensión arterial sistémica
+3785,Artritis reumatoide
+3785,Trastorno de ansiedad
+3786,Diabetes mellitus tipo 2
+3790,Hipertensión arterial sistémica
+3790,Enfermedad renal crónica
+3790,Insuficiencia venosa periférica
+3791,Obesidad
+3792,Hipertensión arterial sistémica
+3792,Enfermedad por reflujo gastroesofágico
+3795,Hipertensión arterial sistémica
+3795,Dislipidemia
+3795,Trastorno de ansiedad
+3795,Hiperplasia prostática benigna
+3798,Diabetes mellitus tipo 2
+3798,Dislipidemia
+3798,Trastorno de ansiedad
+3799,Trastorno de ansiedad
+3800,Dislipidemia
+3800,Osteoartrosis
+3802,Obesidad
+3802,Trastorno depresivo
+3808,Dislipidemia
+3808,Obesidad
+3813,Hipertensión arterial sistémica
+3813,Osteoartrosis
+3813,Hiperplasia prostática benigna
+3814,Hipertensión arterial sistémica
+3815,Trastorno de ansiedad
+3818,Asma
+3822,Migraña
+3824,Dislipidemia
+3827,Trastorno depresivo
+3828,Trastorno de ansiedad
+3829,Obesidad
+3830,Hipertensión arterial sistémica
+3830,Obesidad
+3830,Enfermedad por reflujo gastroesofágico
+3831,Migraña
+3833,Obesidad
+3833,Hiperplasia prostática benigna
+3833,Enfermedad por reflujo gastroesofágico
+3835,Obesidad
+3836,Hipertensión arterial sistémica
+3839,Hiperplasia prostática benigna
+3843,Obesidad
+3844,Hipertensión arterial sistémica
+3844,Osteoartrosis
+3845,Enfermedad por reflujo gastroesofágico
+3846,Hipertensión arterial sistémica
+3846,Obesidad
+3846,Psoriasis
+3848,Osteoartrosis
+3849,Diabetes mellitus tipo 2
+3849,Obesidad
+3849,Enfermedad por reflujo gastroesofágico
+3851,Dislipidemia
+3852,Trastorno depresivo
+3854,Diabetes mellitus tipo 2
+3854,Hipertensión arterial sistémica
+3854,Dislipidemia
+3857,Enfermedad renal crónica
+3857,Trastorno depresivo
+3858,Hipertensión arterial sistémica
+3858,Obesidad
+3858,Hipotiroidismo
+3861,Hipertensión arterial sistémica
+3862,Diabetes mellitus tipo 2
+3863,Hipertensión arterial sistémica
+3863,Osteoartrosis
+3865,Obesidad
+3866,Enfermedad por reflujo gastroesofágico
+3867,Diabetes mellitus tipo 2
+3867,Obesidad
+3868,Diabetes mellitus tipo 2
+3868,Hipertensión arterial sistémica
+3868,Obesidad
+3868,Trastorno depresivo
+3868,Psoriasis
+3869,Dislipidemia
+3869,Obesidad
+3870,Hipertensión arterial sistémica
+3872,Obesidad
+3873,Trastorno depresivo
+3875,Hipertensión arterial sistémica
+3875,Osteoartrosis
+3876,Dislipidemia
+3876,Trastorno de ansiedad
+3877,Hipertensión arterial sistémica
+3877,Dislipidemia
+3879,Diabetes mellitus tipo 2
+3879,Enfermedad renal crónica
+3879,Enfermedad por reflujo gastroesofágico
+3880,Obesidad
+3880,Asma
+3882,Diabetes mellitus tipo 2
+3883,Hipertensión arterial sistémica
+3891,Trastorno depresivo
+3892,Diabetes mellitus tipo 2
+3892,Hipertensión arterial sistémica
+3892,Dislipidemia
+3893,Hipertensión arterial sistémica
+3896,Psoriasis
+3897,Obesidad
+3899,Migraña
+3902,Hipertensión arterial sistémica
+3902,Hipotiroidismo
+3902,Trastorno de ansiedad
+3902,Insuficiencia venosa periférica
+3903,Migraña
+3906,Hipertensión arterial sistémica
+3911,Dislipidemia
+3912,Dislipidemia
+3913,Trastorno depresivo
+3914,Obesidad
+3916,Hipertensión arterial sistémica
+3916,Trastorno depresivo
+3918,Migraña
+3920,Hipertensión arterial sistémica
+3923,Trastorno de ansiedad
+3923,Insuficiencia venosa periférica
+3924,Diabetes mellitus tipo 2
+3925,Hipertensión arterial sistémica
+3925,Dislipidemia
+3925,Trastorno depresivo
+3926,Obesidad
+3930,Hipertensión arterial sistémica
+3933,Dislipidemia
+3933,Hiperplasia prostática benigna
+3934,Asma
+3936,Trastorno de ansiedad
+3937,Cardiopatía isquémica
+3937,Enfermedad por reflujo gastroesofágico
+3939,Enfermedad por reflujo gastroesofágico
+3940,Hipertensión arterial sistémica
+3940,Osteoartrosis
+3941,Insuficiencia cardíaca
+3943,Enfermedad por reflujo gastroesofágico
+3944,Diabetes mellitus tipo 2
+3944,Hipertensión arterial sistémica
+3944,Obesidad
+3945,Obesidad
+3946,Hipertensión arterial sistémica
+3947,Diabetes mellitus tipo 2
+3947,Cardiopatía isquémica
+3947,Trastorno depresivo
+3948,Insuficiencia venosa periférica
+3951,Diabetes mellitus tipo 2
+3951,Obesidad
+3951,Enfermedad por reflujo gastroesofágico
+3952,Hipertensión arterial sistémica
+3952,Migraña
+3954,Dislipidemia
+3955,Diabetes mellitus tipo 2
+3956,Enfermedad pulmonar obstructiva crónica
+3956,Osteoartrosis
+3957,Diabetes mellitus tipo 2
+3960,Hipertensión arterial sistémica
+3960,Dislipidemia
+3961,Fibrilación auricular
+3963,Diabetes mellitus tipo 2
+3963,Trastorno depresivo
+3964,Obesidad
+3965,Obesidad
+3968,Diabetes mellitus tipo 2
+3968,Dislipidemia
+3969,Epilepsia
+3975,Psoriasis
+3978,Obesidad
+3978,Insuficiencia venosa periférica
+3979,Obesidad
+3979,Trastorno de ansiedad
+3979,Migraña
+3982,Trastorno depresivo
+3986,Hipertensión arterial sistémica
+3986,Osteoartrosis
+3986,Insuficiencia venosa periférica
+3987,Diabetes mellitus tipo 2
+3988,Obesidad
+3989,Obesidad
+3989,Enfermedad por reflujo gastroesofágico
+3991,Dislipidemia
+3995,Hiperplasia prostática benigna
+3999,Obesidad
+4001,Hipertensión arterial sistémica
+4003,Hipertensión arterial sistémica
+4003,Obesidad
+4003,Insuficiencia cardíaca
+4003,Insuficiencia venosa periférica
+4004,Hipertensión arterial sistémica
+4004,Hiperplasia prostática benigna
+4010,Insuficiencia cardíaca
+4010,Trastorno depresivo
+4010,Insuficiencia venosa periférica
+4010,Enfermedad por reflujo gastroesofágico
+4010,Fibrilación auricular
+4011,Diabetes mellitus tipo 2
+4011,Hipertensión arterial sistémica
+4012,Enfermedad renal crónica
+4012,Artritis reumatoide
+4012,Hiperplasia prostática benigna
+4013,Enfermedad pulmonar obstructiva crónica
+4013,Enfermedad renal crónica
+4013,Cardiopatía isquémica
+4015,Obesidad
+4016,Obesidad
+4016,Trastorno depresivo
+4017,Diabetes mellitus tipo 2
+4017,Osteoartrosis
+4020,Obesidad
+4020,Fibrilación auricular
+4021,Trastorno depresivo
+4024,Diabetes mellitus tipo 2
+4024,Insuficiencia venosa periférica
+4025,Dislipidemia
+4026,Migraña
+4031,Trastorno depresivo
+4032,Hipertensión arterial sistémica
+4033,Hipertensión arterial sistémica
+4033,Obesidad
+4034,Hipertensión arterial sistémica
+4034,Dislipidemia
+4034,Enfermedad pulmonar obstructiva crónica
+4034,Trastorno depresivo
+4037,Diabetes mellitus tipo 2
+4037,Hipertensión arterial sistémica
+4037,Dislipidemia
+4040,Dislipidemia
+4041,Hipertensión arterial sistémica
+4041,Dislipidemia
+4041,Hiperplasia prostática benigna
+4041,Insuficiencia venosa periférica
+4043,Dislipidemia
+4043,Obesidad
+4043,Osteoartrosis
+4043,Trastorno depresivo
+4045,Diabetes mellitus tipo 2
+4045,Osteoartrosis
+4048,Trastorno depresivo
+4052,Trastorno depresivo
+4053,Asma
+4058,Diabetes mellitus tipo 2
+4061,Diabetes mellitus tipo 2
+4061,Hipertensión arterial sistémica
+4061,Dislipidemia
+4062,Insuficiencia venosa periférica
+4065,Asma
+4067,Diabetes mellitus tipo 2
+4067,Hipertensión arterial sistémica
+4067,Trastorno depresivo
+4068,Hiperplasia prostática benigna
+4068,Enfermedad por reflujo gastroesofágico
+4069,Obesidad
+4069,Migraña
+4071,Diabetes mellitus tipo 2
+4071,Hipertensión arterial sistémica
+4071,Osteoartrosis
+4071,Trastorno de ansiedad
+4073,Asma
+4073,Psoriasis
+4077,Hipertensión arterial sistémica
+4077,Hipotiroidismo
+4078,Dislipidemia
+4078,Enfermedad pulmonar obstructiva crónica
+4078,Enfermedad renal crónica
+4079,Enfermedad por reflujo gastroesofágico
+4082,Diabetes mellitus tipo 2
+4082,Hipertensión arterial sistémica
+4082,Osteoartrosis
+4083,Diabetes mellitus tipo 2
+4083,Obesidad
+4085,Diabetes mellitus tipo 2
+4085,Migraña
+4086,Hipertensión arterial sistémica
+4086,Dislipidemia
+4086,Obesidad
+4090,Obesidad
+4090,Enfermedad renal crónica
+4092,Dislipidemia
+4095,Diabetes mellitus tipo 2
+4096,Obesidad
+4098,Obesidad
+4099,Dislipidemia
+4104,Migraña
+4106,Hipertensión arterial sistémica
+4106,Obesidad
+4106,Enfermedad por reflujo gastroesofágico
+4107,Dislipidemia
+4108,Obesidad
+4110,Dislipidemia
+4111,Diabetes mellitus tipo 2
+4112,Diabetes mellitus tipo 2
+4113,Diabetes mellitus tipo 2
+4113,Obesidad
+4114,Hipertensión arterial sistémica
+4114,Trastorno depresivo
+4115,Enfermedad pulmonar obstructiva crónica
+4116,Obesidad
+4117,Enfermedad pulmonar obstructiva crónica
+4118,Enfermedad renal crónica
+4119,Dislipidemia
+4119,Trastorno depresivo
+4120,Hipertensión arterial sistémica
+4120,Migraña
+4122,Hipertensión arterial sistémica
+4123,Obesidad
+4124,Asma
+4128,Hipertensión arterial sistémica
+4138,Asma
+4141,Obesidad
+4143,Hipertensión arterial sistémica
+4144,Trastorno de ansiedad
+4146,Diabetes mellitus tipo 2
+4146,Hipertensión arterial sistémica
+4146,Dislipidemia
+4147,Obesidad
+4149,Hipertensión arterial sistémica
+4149,Obesidad
+4149,Trastorno depresivo
+4149,Enfermedad por reflujo gastroesofágico
+4151,Asma
+4152,Dislipidemia
+4152,Obesidad
+4155,Dislipidemia
+4155,Obesidad
+4155,Psoriasis
+4156,Obesidad
+4157,Diabetes mellitus tipo 2
+4158,Hipertensión arterial sistémica
+4158,Obesidad
+4162,Obesidad
+4162,Cardiopatía isquémica
+4163,Hipertensión arterial sistémica
+4163,Dislipidemia
+4163,Obesidad
+4163,Enfermedad renal crónica
+4164,Hipertensión arterial sistémica
+4164,Obesidad
+4168,Obesidad
+4171,Obesidad
+4173,Dislipidemia
+4175,Diabetes mellitus tipo 2
+4175,Enfermedad pulmonar obstructiva crónica
+4175,Insuficiencia venosa periférica
+4177,Obesidad
+4178,Dislipidemia
+4179,Obesidad
+4180,Diabetes mellitus tipo 2
+4180,Hipertensión arterial sistémica
+4181,Insuficiencia venosa periférica
+4182,Trastorno de ansiedad
+4183,Dislipidemia
+4185,Enfermedad por reflujo gastroesofágico
+4187,Obesidad
+4187,Trastorno de ansiedad
+4190,Dislipidemia
+4190,Obesidad
+4190,Insuficiencia venosa periférica
+4193,Obesidad
+4193,Enfermedad renal crónica
+4193,Osteoartrosis
+4194,Hiperplasia prostática benigna
+4197,Trastorno depresivo
+4199,Enfermedad por reflujo gastroesofágico
+4200,Hipertensión arterial sistémica
+4201,Hipertensión arterial sistémica
+4201,Osteoartrosis
+4204,Diabetes mellitus tipo 2
+4204,Insuficiencia venosa periférica
+4204,Hipertiroidismo
+4205,Obesidad
+4208,Obesidad
+4209,Dislipidemia
+4209,Enfermedad renal crónica
+4209,Cardiopatía isquémica
+4211,Dislipidemia
+4211,Obesidad
+4211,Enfermedad por reflujo gastroesofágico
+4215,Trastorno de ansiedad
+4216,Diabetes mellitus tipo 2
+4216,Obesidad
+4216,Trastorno depresivo
+4216,Trastorno de ansiedad
+4217,Obesidad
+4217,Insuficiencia venosa periférica
+4218,Dislipidemia
+4218,Hipotiroidismo
+4222,Dislipidemia
+4222,Hiperplasia prostática benigna
+4224,Osteoartrosis
+4224,Insuficiencia venosa periférica
+4225,Diabetes mellitus tipo 2
+4227,Dislipidemia
+4228,Dislipidemia
+4232,Obesidad
+4232,Migraña
+4233,Hipertensión arterial sistémica
+4233,Dislipidemia
+4233,Trastorno de ansiedad
+4234,Hipertensión arterial sistémica
+4234,Dislipidemia
+4234,Cardiopatía isquémica
+4234,Trastorno depresivo
+4234,Fibrilación auricular
+4235,Hipertensión arterial sistémica
+4236,Hipertensión arterial sistémica
+4239,Osteoartrosis
+4239,Enfermedad por reflujo gastroesofágico
+4240,Diabetes mellitus tipo 2
+4242,Diabetes mellitus tipo 2
+4243,Obesidad
+4243,Trastorno depresivo
+4244,Hipotiroidismo
+4245,Asma
+4248,Hipertensión arterial sistémica
+4248,Obesidad
+4248,Insuficiencia venosa periférica
+4249,Dislipidemia
+4249,Enfermedad por reflujo gastroesofágico
+4250,Diabetes mellitus tipo 2
+4250,Hipotiroidismo
+4251,Diabetes mellitus tipo 2
+4251,Hipertensión arterial sistémica
+4252,Diabetes mellitus tipo 2
+4253,Diabetes mellitus tipo 2
+4253,Hipertensión arterial sistémica
+4254,Trastorno depresivo
+4255,Diabetes mellitus tipo 2
+4255,Osteoartrosis
+4255,Enfermedad por reflujo gastroesofágico
+4258,Dislipidemia
+4258,Trastorno depresivo
+4261,Asma
+4261,Migraña
+4262,Hipotiroidismo
+4262,Osteoartrosis
+4263,Osteoartrosis
+4263,Trastorno de ansiedad
+4265,Hipertensión arterial sistémica
+4266,Dislipidemia
+4268,Diabetes mellitus tipo 2
+4268,Hipertensión arterial sistémica
+4268,Osteoartrosis
+4270,Cardiopatía isquémica
+4271,Obesidad
+4271,Migraña
+4272,Enfermedad por reflujo gastroesofágico
+4275,Trastorno de ansiedad
+4276,Osteoartrosis
+4276,Insuficiencia venosa periférica
+4277,Diabetes mellitus tipo 2
+4277,Hipertensión arterial sistémica
+4277,Dislipidemia
+4277,Enfermedad pulmonar obstructiva crónica
+4277,Hiperplasia prostática benigna
+4278,Trastorno depresivo
+4278,Insuficiencia venosa periférica
+4279,Dislipidemia
+4281,Hipotiroidismo
+4284,Asma
+4284,Insuficiencia venosa periférica
+4284,Enfermedad por reflujo gastroesofágico
+4286,Obesidad
+4286,Trastorno depresivo
+4286,Migraña
+4287,Diabetes mellitus tipo 2
+4287,Obesidad
+4287,Asma
+4293,Obesidad
+4294,Hipertensión arterial sistémica
+4294,Obesidad
+4296,Obesidad
+4297,Trastorno depresivo
+4298,Trastorno de ansiedad
+4302,Obesidad
+4304,Enfermedad renal crónica
+4305,Obesidad
+4308,Enfermedad por reflujo gastroesofágico
+4308,Migraña
+4309,Hipertensión arterial sistémica
+4309,Enfermedad por reflujo gastroesofágico
+4310,Hipertensión arterial sistémica
+4313,Diabetes mellitus tipo 2
+4317,Diabetes mellitus tipo 2
+4317,Dislipidemia
+4318,Insuficiencia venosa periférica
+4319,Obesidad
+4320,Diabetes mellitus tipo 2
+4320,Hipertensión arterial sistémica
+4321,Trastorno de ansiedad
+4322,Diabetes mellitus tipo 2
+4322,Dislipidemia
+4324,Trastorno depresivo
+4324,Trastorno de ansiedad
+4326,Hipertensión arterial sistémica
+4326,Osteoartrosis
+4329,Asma
+4329,Psoriasis
+4330,Obesidad
+4331,Hipertensión arterial sistémica
+4331,Osteoartrosis
+4332,Migraña
+4333,Dislipidemia
+4334,Asma
+4335,Hipertensión arterial sistémica
+4335,Psoriasis
+4336,Hipertensión arterial sistémica
+4336,Dislipidemia
+4336,Osteoartrosis
+4337,Diabetes mellitus tipo 2
+4337,Hipertensión arterial sistémica
+4337,Dislipidemia
+4337,Hipotiroidismo
+4338,Diabetes mellitus tipo 2
+4338,Hipertensión arterial sistémica
+4338,Osteoartrosis
+4338,Migraña
+4340,Diabetes mellitus tipo 2
+4340,Dislipidemia
+4341,Diabetes mellitus tipo 2
+4341,Hipertensión arterial sistémica
+4341,Obesidad
+4342,Hipertensión arterial sistémica
+4342,Asma
+4342,Trastorno depresivo
+4343,Cardiopatía isquémica
+4349,Dislipidemia
+4349,Asma
+4350,Hipertensión arterial sistémica
+4350,Trastorno depresivo
+4350,Trastorno de ansiedad
+4352,Obesidad
+4352,Insuficiencia venosa periférica
+4353,Diabetes mellitus tipo 2
+4353,Obesidad
+4353,Epilepsia
+4354,Hipertensión arterial sistémica
+4354,Enfermedad pulmonar obstructiva crónica
+4354,Cardiopatía isquémica
+4357,Obesidad
+4360,Asma
+4361,Hipertensión arterial sistémica
+4362,Dislipidemia
+4362,Osteoartrosis
+4362,Hiperplasia prostática benigna
+4364,Hipertensión arterial sistémica
+4365,Hipertensión arterial sistémica
+4365,Osteoartrosis
+4365,Cardiopatía isquémica
+4365,Hiperplasia prostática benigna
+4366,Diabetes mellitus tipo 2
+4366,Osteoartrosis
+4367,Diabetes mellitus tipo 2
+4369,Hipertensión arterial sistémica
+4369,Dislipidemia
+4369,Trastorno depresivo
+4371,Cardiopatía isquémica
+4372,Osteoartrosis
+4374,Dislipidemia
+4375,Asma
+4375,Enfermedad por reflujo gastroesofágico
+4376,Obesidad
+4377,Migraña
+4378,Diabetes mellitus tipo 2
+4379,Diabetes mellitus tipo 2
+4379,Osteoartrosis
+4380,Hipertensión arterial sistémica
+4381,Osteoartrosis
+4383,Psoriasis
+4384,Obesidad
+4385,Diabetes mellitus tipo 2
+4385,Hipertensión arterial sistémica
+4385,Dislipidemia
+4385,Osteoartrosis
+4386,Insuficiencia venosa periférica
+4387,Obesidad
+4393,Hipertensión arterial sistémica
+4393,Cardiopatía isquémica
+4395,Diabetes mellitus tipo 2
+4395,Trastorno depresivo
+4395,Insuficiencia venosa periférica
+4397,Artritis reumatoide
+4397,Enfermedad por reflujo gastroesofágico
+4398,Hipotiroidismo
+4400,Diabetes mellitus tipo 2
+4400,Cardiopatía isquémica
+4400,Insuficiencia venosa periférica
+4404,Migraña
+4405,Migraña
+4406,Diabetes mellitus tipo 2
+4406,Obesidad
+4406,Insuficiencia venosa periférica
+4406,Enfermedad por reflujo gastroesofágico
+4410,Obesidad
+4411,Diabetes mellitus tipo 2
+4411,Hipertensión arterial sistémica
+4411,Dislipidemia
+4411,Obesidad
+4412,Dislipidemia
+4415,Dislipidemia
+4416,Obesidad
+4417,Dislipidemia
+4418,Dislipidemia
+4420,Hipertiroidismo
+4423,Hipertensión arterial sistémica
+4423,Obesidad
+4424,Trastorno depresivo
+4425,Dislipidemia
+4425,Obesidad
+4425,Hiperplasia prostática benigna
+4425,Gota
+4426,Enfermedad pulmonar obstructiva crónica
+4427,Obesidad
+4429,Obesidad
+4429,Osteoartrosis
+4429,Hiperplasia prostática benigna
+4429,Insuficiencia venosa periférica
+4430,Diabetes mellitus tipo 2
+4430,Hipertensión arterial sistémica
+4432,Obesidad
+4433,Diabetes mellitus tipo 2
+4433,Dislipidemia
+4433,Enfermedad renal crónica
+4434,Hipertensión arterial sistémica
+4434,Insuficiencia cardíaca
+4434,Trastorno depresivo
+4434,Gota
+4437,Epilepsia
+4439,Obesidad
+4443,Migraña
+4444,Osteoartrosis
+4444,Trastorno de ansiedad
+4444,Insuficiencia venosa periférica
+4445,Obesidad
+4449,Hipertensión arterial sistémica
+4449,Enfermedad por reflujo gastroesofágico
+4452,Obesidad
+4455,Trastorno de ansiedad
+4458,Obesidad
+4460,Obesidad
+4460,Trastorno de ansiedad
+4460,Enfermedad por reflujo gastroesofágico
+4462,Trastorno de ansiedad
+4466,Obesidad
+4467,Enfermedad renal crónica
+4468,Diabetes mellitus tipo 2
+4468,Cardiopatía isquémica
+4468,Insuficiencia cardíaca
+4472,Obesidad
+4472,Enfermedad por reflujo gastroesofágico
+4473,Obesidad
+4474,Obesidad
+4477,Dislipidemia
+4477,Cirrosis hepática
+4481,Dislipidemia
+4481,Obesidad
+4481,Osteoartrosis
+4482,Dislipidemia
+4483,Dislipidemia
+4484,Dislipidemia
+4485,Obesidad
+4486,Migraña
+4487,Enfermedad por reflujo gastroesofágico
+4488,Obesidad
+4491,Obesidad
+4493,Obesidad
+4496,Obesidad
+4497,Obesidad
+4497,Hipotiroidismo
+4497,Enfermedad por reflujo gastroesofágico
+4503,Hipertensión arterial sistémica
+4504,Diabetes mellitus tipo 2
+4504,Hipertensión arterial sistémica
+4504,Osteoartrosis
+4505,Enfermedad por reflujo gastroesofágico
+4507,Dislipidemia
+4507,Trastorno de ansiedad
+4510,Diabetes mellitus tipo 2
+4510,Hipertensión arterial sistémica
+4511,Diabetes mellitus tipo 2
+4512,Asma
+4513,Hipertensión arterial sistémica
+4514,Hipertensión arterial sistémica
+4514,Obesidad
+4516,Artritis reumatoide
+4518,Hipertensión arterial sistémica
+4518,Enfermedad renal crónica
+4523,Obesidad
+4524,Trastorno de ansiedad
+4525,Asma
+4527,Obesidad
+4528,Asma
+4528,Trastorno depresivo
+4528,Enfermedad por reflujo gastroesofágico
+4531,Diabetes mellitus tipo 2
+4531,Obesidad
+4532,Hipertensión arterial sistémica
+4533,Enfermedad pulmonar obstructiva crónica
+4533,Enfermedad por reflujo gastroesofágico
+4533,Migraña
+4534,Trastorno depresivo
+4535,Obesidad
+4536,Hipertensión arterial sistémica
+4536,Trastorno depresivo
+4537,Hipertensión arterial sistémica
+4537,Dislipidemia
+4537,Insuficiencia venosa periférica
+4538,Diabetes mellitus tipo 2
+4538,Osteoartrosis
+4538,Migraña
+4539,Diabetes mellitus tipo 2
+4539,Hipertensión arterial sistémica
+4539,Cardiopatía isquémica
+4539,Hiperplasia prostática benigna
+4543,Migraña
+4547,Osteoartrosis
+4550,Fibrilación auricular
+4551,Hipertensión arterial sistémica
+4551,Trastorno depresivo
+4552,Hipertensión arterial sistémica
+4553,Obesidad
+4553,Trastorno de ansiedad
+4555,Enfermedad por reflujo gastroesofágico
+4555,Migraña
+4557,Obesidad
+4557,Enfermedad renal crónica
+4561,Migraña
+4564,Dislipidemia
+4564,Artritis reumatoide
+4564,Osteoartrosis
+4565,Diabetes mellitus tipo 2
+4565,Obesidad
+4566,Dislipidemia
+4567,Enfermedad por reflujo gastroesofágico
+4568,Enfermedad por reflujo gastroesofágico
+4571,Migraña
+4572,Diabetes mellitus tipo 2
+4572,Hipertensión arterial sistémica
+4572,Fibrilación auricular
+4574,Obesidad
+4574,Insuficiencia venosa periférica
+4580,Dislipidemia
+4580,Obesidad
+4580,Osteoartrosis
+4583,Hipertensión arterial sistémica
+4583,Dislipidemia
+4583,Insuficiencia venosa periférica
+4585,Obesidad
+4587,Hipertensión arterial sistémica
+4588,Enfermedad renal crónica
+4589,Diabetes mellitus tipo 2
+4589,Hipertensión arterial sistémica
+4589,Obesidad
+4589,Osteoartrosis
+4589,Insuficiencia venosa periférica
+4589,Migraña
+4590,Hipertensión arterial sistémica
+4591,Hipertensión arterial sistémica
+4592,Hipertensión arterial sistémica
+4592,Dislipidemia
+4592,Osteoartrosis
+4593,Obesidad
+4594,Hipertensión arterial sistémica
+4595,Dislipidemia
+4596,Hipertensión arterial sistémica
+4600,Obesidad
+4603,Diabetes mellitus tipo 2
+4604,Hipertensión arterial sistémica
+4604,Osteoartrosis
+4606,Hipertensión arterial sistémica
+4607,Obesidad
+4607,Osteoartrosis
+4608,Obesidad
+4608,Asma
+4611,Obesidad
+4617,Diabetes mellitus tipo 2
+4617,Dislipidemia
+4617,Obesidad
+4620,Obesidad
+4621,Diabetes mellitus tipo 2
+4621,Dislipidemia
+4624,Dislipidemia
+4624,Obesidad
+4625,Obesidad
+4627,Obesidad
+4628,Hipertensión arterial sistémica
+4628,Obesidad
+4628,Insuficiencia cardíaca
+4628,Hiperplasia prostática benigna
+4629,Dislipidemia
+4629,Trastorno depresivo
+4629,Migraña
+4630,Obesidad
+4633,Enfermedad por reflujo gastroesofágico
+4636,Dislipidemia
+4636,Enfermedad renal crónica
+4636,Gota
+4637,Obesidad
+4643,Hipertensión arterial sistémica
+4643,Enfermedad pulmonar obstructiva crónica
+4643,Osteoartrosis
+4645,Obesidad
+4645,Osteoartrosis
+4646,Obesidad
+4646,Trastorno de ansiedad
+4647,Trastorno depresivo
+4647,Gota
+4649,Dislipidemia
+4649,Epilepsia
+4650,Diabetes mellitus tipo 2
+4650,Hipertensión arterial sistémica
+4650,Obesidad
+4650,Osteoartrosis
+4651,Hipertensión arterial sistémica
+4651,Dislipidemia
+4651,Hipotiroidismo
+4652,Trastorno depresivo
+4652,Enfermedad por reflujo gastroesofágico
+4653,Dislipidemia
+4653,Asma
+4658,Enfermedad por reflujo gastroesofágico
+4659,Hipertensión arterial sistémica
+4659,Insuficiencia venosa periférica
+4659,Cirrosis hepática
+4663,Migraña
+4667,Obesidad
+4670,Obesidad
+4674,Migraña
+4676,Enfermedad por reflujo gastroesofágico
+4677,Diabetes mellitus tipo 2
+4677,Hipertensión arterial sistémica
+4677,Dislipidemia
+4679,Obesidad
+4680,Obesidad
+4680,Epilepsia
+4681,Cardiopatía isquémica
+4682,Hipertensión arterial sistémica
+4682,Dislipidemia
+4682,Obesidad
+4683,Hipertensión arterial sistémica
+4683,Dislipidemia
+4683,Enfermedad pulmonar obstructiva crónica
+4685,Hipertensión arterial sistémica
+4685,Obesidad
+4687,Asma
+4689,Osteoartrosis
+4692,Dislipidemia
+4692,Asma
+4692,Artritis reumatoide
+4695,Trastorno depresivo
+4695,Migraña
+4698,Enfermedad renal crónica
+4699,Osteoartrosis
+4702,Enfermedad por reflujo gastroesofágico
+4703,Dislipidemia
+4708,Hipertensión arterial sistémica
+4708,Cardiopatía isquémica
+4708,Trastorno depresivo
+4710,Trastorno de ansiedad
+4712,Hipertensión arterial sistémica
+4712,Obesidad
+4718,Diabetes mellitus tipo 2
+4718,Dislipidemia
+4718,Enfermedad pulmonar obstructiva crónica
+4721,Diabetes mellitus tipo 2
+4721,Osteoartrosis
+4722,Hipertensión arterial sistémica
+4722,Enfermedad por reflujo gastroesofágico
+4723,Diabetes mellitus tipo 2
+4723,Dislipidemia
+4723,Osteoartrosis
+4725,Dislipidemia
+4726,Diabetes mellitus tipo 2
+4726,Hipertensión arterial sistémica
+4726,Dislipidemia
+4726,Insuficiencia cardíaca
+4726,Trastorno de ansiedad
+4726,Enfermedad por reflujo gastroesofágico
+4727,Dislipidemia
+4729,Obesidad
+4730,Hipertensión arterial sistémica
+4730,Obesidad
+4731,Osteoartrosis
+4734,Obesidad
+4734,Asma
+4736,Migraña
+4737,Hipertensión arterial sistémica
+4737,Dislipidemia
+4737,Enfermedad renal crónica
+4738,Hipertensión arterial sistémica
+4738,Dislipidemia
+4738,Enfermedad renal crónica
+4738,Hiperplasia prostática benigna
+4739,Diabetes mellitus tipo 2
+4741,Obesidad
+4743,Enfermedad por reflujo gastroesofágico
+4746,Trastorno de ansiedad
+4749,Diabetes mellitus tipo 2
+4749,Obesidad
+4749,Artritis reumatoide
+4749,Enfermedad por reflujo gastroesofágico
+4753,Dislipidemia
+4753,Insuficiencia venosa periférica
+4754,Insuficiencia venosa periférica
+4755,Hipertensión arterial sistémica
+4756,Hipertensión arterial sistémica
+4759,Migraña
+4763,Enfermedad por reflujo gastroesofágico
+4763,Migraña
+4764,Artritis reumatoide
+4766,Dislipidemia
+4769,Hipertensión arterial sistémica
+4769,Osteoartrosis
+4769,Fibrilación auricular
+4770,Diabetes mellitus tipo 2
+4770,Hipertensión arterial sistémica
+4770,Dislipidemia
+4777,Trastorno depresivo
+4777,Enfermedad por reflujo gastroesofágico
+4782,Diabetes mellitus tipo 2
+4782,Hipertensión arterial sistémica
+4782,Insuficiencia cardíaca
+4783,Dislipidemia
+4783,Asma
+4783,Enfermedad pulmonar obstructiva crónica
+4786,Migraña
+4787,Obesidad
+4789,Dislipidemia
+4791,Hipertensión arterial sistémica
+4791,Dislipidemia
+4791,Insuficiencia venosa periférica
+4792,Diabetes mellitus tipo 2
+4793,Hipertensión arterial sistémica
+4793,Obesidad
+4793,Osteoartrosis
+4793,Cardiopatía isquémica
+4794,Diabetes mellitus tipo 2
+4794,Migraña
+4795,Hipertensión arterial sistémica
+4795,Hiperplasia prostática benigna
+4795,Enfermedad por reflujo gastroesofágico
+4796,Enfermedad por reflujo gastroesofágico
+4798,Dislipidemia
+4798,Enfermedad por reflujo gastroesofágico
+4800,Trastorno depresivo
+4801,Hipertensión arterial sistémica
+4801,Hiperplasia prostática benigna
+4801,Enfermedad por reflujo gastroesofágico
+4802,Diabetes mellitus tipo 2
+4803,Hipertensión arterial sistémica
+4804,Hipertensión arterial sistémica
+4806,Obesidad
+4808,Hipertensión arterial sistémica
+4808,Obesidad
+4810,Diabetes mellitus tipo 2
+4810,Hipertensión arterial sistémica
+4810,Dislipidemia
+4810,Insuficiencia venosa periférica
+4812,Enfermedad pulmonar obstructiva crónica
+4813,Hipertensión arterial sistémica
+4813,Dislipidemia
+4814,Enfermedad por reflujo gastroesofágico
+4816,Dislipidemia
+4817,Dislipidemia
+4817,Insuficiencia venosa periférica
+4818,Dislipidemia
+4818,Hipotiroidismo
+4819,Hipotiroidismo
+4819,Insuficiencia venosa periférica
+4823,Asma
+4824,Dislipidemia
+4824,Obesidad
+4824,Osteoartrosis
+4824,Trastorno depresivo
+4825,Hipertensión arterial sistémica
+4825,Trastorno de ansiedad
+4826,Diabetes mellitus tipo 2
+4827,Hipertensión arterial sistémica
+4828,Hipertensión arterial sistémica
+4833,Migraña
+4834,Obesidad
+4835,Dislipidemia
+4835,Obesidad
+4835,Enfermedad por reflujo gastroesofágico
+4836,Asma
+4837,Hipertensión arterial sistémica
+4837,Dislipidemia
+4837,Insuficiencia venosa periférica
+4838,Hipertensión arterial sistémica
+4841,Diabetes mellitus tipo 2
+4841,Hipertensión arterial sistémica
+4841,Obesidad
+4841,Trastorno depresivo
+4841,Insuficiencia venosa periférica
+4845,Trastorno de ansiedad
+4846,Asma
+4847,Obesidad
+4848,Obesidad
+4849,Osteoartrosis
+4849,Insuficiencia venosa periférica
+4851,Obesidad
+4853,Obesidad
+4854,Hipertensión arterial sistémica
+4854,Obesidad
+4858,Hipertensión arterial sistémica
+4859,Obesidad
+4860,Diabetes mellitus tipo 2
+4860,Hipertensión arterial sistémica
+4861,Hipertensión arterial sistémica
+4861,Osteoartrosis
+4862,Hipertensión arterial sistémica
+4863,Obesidad
+4867,Trastorno de ansiedad
+4867,Migraña
+4870,Diabetes mellitus tipo 2
+4870,Fibrilación auricular
+4871,Hipertensión arterial sistémica
+4871,Dislipidemia
+4871,Osteoartrosis
+4871,Migraña
+4872,Dislipidemia
+4872,Enfermedad renal crónica
+4872,Insuficiencia venosa periférica
+4873,Dislipidemia
+4873,Cardiopatía isquémica
+4874,Diabetes mellitus tipo 2
+4874,Enfermedad renal crónica
+4875,Hipertensión arterial sistémica
+4875,Insuficiencia venosa periférica
+4875,Enfermedad por reflujo gastroesofágico
+4876,Diabetes mellitus tipo 2
+4876,Hipertensión arterial sistémica
+4876,Obesidad
+4876,Enfermedad renal crónica
+4877,Hipertensión arterial sistémica
+4877,Dislipidemia
+4878,Osteoartrosis
+4878,Enfermedad por reflujo gastroesofágico
+4878,Migraña
+4880,Enfermedad por reflujo gastroesofágico
+4881,Hiperplasia prostática benigna
+4883,Dislipidemia
+4883,Enfermedad renal crónica
+4884,Dislipidemia
+4886,Obesidad
+4886,Enfermedad pulmonar obstructiva crónica
+4886,Osteoartrosis
+4887,Hipertensión arterial sistémica
+4888,Asma
+4889,Migraña
+4892,Asma
+4893,Hipertensión arterial sistémica
+4893,Enfermedad por reflujo gastroesofágico
+4894,Enfermedad renal crónica
+4894,Fibrilación auricular
+4898,Diabetes mellitus tipo 2
+4898,Obesidad
+4898,Insuficiencia venosa periférica
+4899,Asma
+4899,Enfermedad por reflujo gastroesofágico
+4901,Diabetes mellitus tipo 2
+4901,Hipertensión arterial sistémica
+4902,Insuficiencia venosa periférica
+4902,Enfermedad por reflujo gastroesofágico
+4903,Diabetes mellitus tipo 2
+4903,Migraña
+4905,Hipertensión arterial sistémica
+4907,Dislipidemia
+4908,Hipertensión arterial sistémica
+4909,Hipertensión arterial sistémica
+4909,Obesidad
+4910,Dislipidemia
+4913,Enfermedad por reflujo gastroesofágico
+4914,Dislipidemia
+4914,Obesidad
+4914,Asma
+4916,Hipertensión arterial sistémica
+4916,Asma
+4917,Hipertensión arterial sistémica
+4917,Enfermedad por reflujo gastroesofágico
+4917,Psoriasis
+4918,Diabetes mellitus tipo 2
+4918,Dislipidemia
+4918,Obesidad
+4919,Obesidad
+4920,Osteoartrosis
+4920,Cardiopatía isquémica
+4921,Dislipidemia
+4921,Osteoartrosis
+4921,Cardiopatía isquémica
+4921,Hiperplasia prostática benigna
+4922,Trastorno depresivo
+4923,Hipertensión arterial sistémica
+4923,Dislipidemia
+4925,Dislipidemia
+4926,Diabetes mellitus tipo 2
+4927,Insuficiencia venosa periférica
+4928,Asma
+4928,Enfermedad por reflujo gastroesofágico
+4931,Dislipidemia
+4931,Insuficiencia cardíaca
+4932,Obesidad
+4932,Trastorno depresivo
+4932,Insuficiencia venosa periférica
+4932,Enfermedad por reflujo gastroesofágico
+4933,Asma
+4934,Trastorno depresivo
+4935,Obesidad
+4939,Insuficiencia venosa periférica
+4940,Hipertensión arterial sistémica
+4940,Obesidad
+4941,Diabetes mellitus tipo 2
+4941,Dislipidemia
+4942,Epilepsia
+4944,Diabetes mellitus tipo 2
+4944,Hipertensión arterial sistémica
+4944,Epilepsia
+4945,Enfermedad por reflujo gastroesofágico
+4947,Diabetes mellitus tipo 2
+4948,Diabetes mellitus tipo 2
+4948,Hiperplasia prostática benigna
+4949,Fibrilación auricular
+4952,Dislipidemia
+4952,Obesidad
+4952,Osteoartrosis
+4955,Obesidad
+4958,Dislipidemia
+4958,Obesidad
+4960,Dislipidemia
+4962,Asma
+4963,Dislipidemia
+4963,Migraña
+4966,Obesidad
+4970,Obesidad
+4971,Asma
+4972,Diabetes mellitus tipo 2
+4972,Obesidad
+4972,Enfermedad por reflujo gastroesofágico
+4973,Obesidad
+4973,Enfermedad pulmonar obstructiva crónica
+4974,Obesidad
+4978,Trastorno depresivo
+4979,Migraña
+4980,Diabetes mellitus tipo 2
+4980,Hipertensión arterial sistémica
+4981,Hipertensión arterial sistémica
+4981,Enfermedad por reflujo gastroesofágico
+4983,Hipertensión arterial sistémica
+4983,Artritis reumatoide
+4983,Osteoartrosis
+4984,Enfermedad pulmonar obstructiva crónica
+4984,Enfermedad renal crónica
+4984,Cardiopatía isquémica
+4987,Diabetes mellitus tipo 2
+4987,Hipertensión arterial sistémica
+4989,Hipertensión arterial sistémica
+4989,Obesidad
+4989,Migraña
+4991,Dislipidemia
+4991,Trastorno depresivo
+4993,Hipertensión arterial sistémica
+4993,Obesidad
+4994,Hipertensión arterial sistémica
+4995,Dislipidemia
+4996,Insuficiencia venosa periférica
+4998,Hipertensión arterial sistémica
+4998,Dislipidemia
+4998,Osteoartrosis
+4998,Cardiopatía isquémica

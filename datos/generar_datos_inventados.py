@@ -1,51 +1,219 @@
 #!/usr/bin/env python3
-"""Genera datos FICTICIOS para las tablas que el zip no cubre.
+"""Genera datos FICTICIOS para las tablas que el zip de catálogos no cubre: derechohabientes con su historia de 2000
+a la fecha de corte (afiliaciones, citas, urgencias, hospitalizaciones, recetas, estudios, expediente, notas médicas
+e incapacidades). Dos cargas con las mismas reglas y la misma plantilla:
+  · básica:  5,000 derechohabientes (unas 240 mil filas). Se versiona en git y se carga fila por fila con todo activo.
+  · masiva:  1,000,000 (unos 46 millones de filas, 4 GB de CSV). Se carga como pg_restore (sql/14_carga_masiva.sql).
 
-Todo es reproducible (semilla fija) y reconocible como inventado:
-  CURP con entidad 'XX' (no existe) · NSS que inicia con '00' · matrícula 'F…' · folios 'FIC-…'
-  teléfonos que inician con '000'
-Los domicilios salen del catálogo geográfico del zip (direcciones reales asignadas al azar).
+Todo es reproducible (semilla fija por estado) y reconocible como inventado:
+  CURP con entidad 'XX' (no existe) · NSS de la subdelegación '00' · matrícula 'F…' · folios 'FIC-…'
+  teléfonos que inician con '000' (10 dígitos)
+Valores de la plantilla datos/plantilla.py (nombres por generación, apellidos, puestos, padecimientos, textos
+clínicos) y de los catálogos de apoyo del zip (direcciones, síntomas, diagnósticos, triage, gabinete).
 
-Salida: datos/csv_inventados/*.csv y sql/21_carga_datos_inventados.sql
-Uso:    python3 datos/generar_datos_inventados.py   (requiere haber cargado antes 20_carga_datos_zip.sql)
+Reglas (las cargas no confirman nada sin public.fn_exigir_reglas() y sql/30_verificacion.sql las vuelve a revisar):
+  · Edad de 1 a 99 años: todos nacieron entre 1928 y un año antes del corte.
+  · Población por estado proporcional a sus unidades de medicina familiar; cada persona se atiende en su estado.
+  · Personal por plazas: cada consultorio, laboratorio o puesto tiene una sucesión de titulares a lo largo de los
+    años, con una edad (la de su CURP) entre 27 y 65 mientras la ocupan. Cada hecho lo firma quien ocupaba la plaza.
+  · Trayectorias: empleos con cambios y huecos, jubilación (pensión), hijos que nacen, a los 16 pasan a estudiantes
+    y a veces se vuelven asegurados; parejas que se registran y a veces se separan. Cada parentesco en su rango:
+    HIJO hasta la víspera de los 16, HEST de los 16 a los 25 (nunca dos registros vigentes a la vez).
+  · Derecho a servicio: solo hay citas en días con afiliación vigente, propia o como beneficiario de un asegurado
+    vigente; ni médico ni paciente tienen dos citas a la vez.
+  · Defunciones planeadas (no de titulares con beneficiarios a su cargo): cierran afiliación, registro y
+    adscripción; algunas ocurren en urgencias o en el hospital; nunca hay citas posteriores. La baja por pérdida
+    del derecho también cierra adscripción y registros (como beneficiario y como titular).
+  · Cardinalidades: un expediente por derechohabiente; toda cita atendida con su nota, toda urgencia con triage,
+    toda receta con medicamentos, toda solicitud con estudios y todo estudio liberado con sus resultados; toda
+    estancia con médico tratante y cubierta por camas del ingreso al egreso; quien atiende es de la misma unidad.
+  · Coherencia clínica: el diagnóstico de cada cita es acorde a sexo y edad; el motivo y los síntomas son del mismo
+    sistema; la receta, los estudios, la especialidad y el área de hospitalización corresponden al diagnóstico;
+    los padecimientos crónicos del expediente generan sus consultas de control.
+  · Incapacidades en series: inicial, subsecuentes y recaída (solo de riesgo de trabajo, como dice el catálogo).
+
+Cada estado se genera en un proceso aparte con IDs locales; al final se renumeran en un solo juego de CSV, con IDs
+consecutivos desde 1 en cada tabla (sin huecos) y un expediente por derechohabiente (expediente_id = derechohabiente_id).
+Salida:  básica → datos/csv_basica/*.csv y sql/21_carga_basica.sql
+         masiva → datos/csv_masiva/*.csv y sql/22_carga_masiva.sql
+Uso:     python3 datos/generar_datos_inventados.py --carga basica|masiva [--derechohabientes N] [--procesos N]
 """
+import argparse
+import bisect
+import csv
+import math
+import multiprocessing
 import os
 import random
+import re
+import shutil
 import sys
+import time
 import unicodedata
 from collections import defaultdict
 from datetime import date, datetime, timedelta
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from comun import Carga, cp, entero, hoja, texto  # noqa: E402
+import plantilla as P  # noqa: E402
+from comun import RAIZ, cp, entero, hoja, texto  # noqa: E402
 
-R = random.Random(20261202)
-HOY = date(2026, 12, 2)
+SEMILLA = 20261204
+HOY = date(2026, 12, 2)                 # fecha de corte de los datos
 AHORA = datetime(2026, 12, 2)
-N_HOGARES = 1300
+INICIO = date(2000, 1, 1)               # primeros datos clínicos
+HORIZONTE = 180                         # días hacia adelante con citas programadas
+ESTABLE = 240                           # días después del corte sin vencimientos (el estatus guardado sigue valiendo)
+FIN_ABIERTO = HOY + timedelta(days=HORIZONTE + 1)
+NAC_MIN = date(1928, 1, 1)              # nadie llega a los 100 años (ni al corte ni durante 2027)
+NAC_MAX = date(2025, 12, 2)             # todos cumplieron al menos 1 año al corte
+# Dos cargas con las mismas reglas; solo cambian el volumen y la forma de insertar (ver escribir_sql)
+CARGAS = {
+    'basica': dict(derechohabientes=5_000, carpeta='csv_basica', script='21_carga_basica.sql'),
+    'masiva': dict(derechohabientes=1_000_000, carpeta='csv_masiva', script='22_carga_masiva.sql'),
+}
+PERSONAS_POR_UMF = 6_000               # derechohabientes (de toda la historia) por unidad de medicina familiar
+PERSONAS_POR_CONSULTORIO = 1_500
+PERSONAS_POR_HOSPITAL = 14_000
+N_ALTA = 12                             # hospitales de alta especialidad (UMAE) con pacientes
+ESCALA_CITAS = 0.1                      # multiplica las tasas anuales de consulta por edad (≈ 5 citas por persona)
+P_INCAPACIDAD = 0.08                    # probabilidad de que una cita atendida de un asegurado abra una incapacidad
+CARPETA = PARTES = None                 # las fija main() según la carga
 
-HOMBRES = ['José', 'Juan', 'Luis', 'Carlos', 'Miguel', 'Jorge', 'Pedro', 'Raúl', 'Héctor', 'Iván', 'Diego',
-           'Andrés', 'Fernando', 'Ricardo', 'Emilio', 'Mateo', 'Santiago', 'Óscar', 'Arturo', 'Saúl']
-MUJERES = ['María', 'Guadalupe', 'Ana', 'Laura', 'Sofía', 'Fernanda', 'Carmen', 'Patricia', 'Daniela',
-           'Valeria', 'Ximena', 'Rosa', 'Elena', 'Lucía', 'Adriana', 'Paola', 'Regina', 'Irma', 'Julia', 'Renata']
-APELLIDOS = ['Hernández', 'García', 'Martínez', 'López', 'González', 'Pérez', 'Rodríguez', 'Sánchez',
-             'Ramírez', 'Cruz', 'Flores', 'Gómez', 'Morales', 'Vázquez', 'Jiménez', 'Reyes', 'Díaz', 'Torres',
-             'Gutiérrez', 'Ruiz', 'Mendoza', 'Aguilar', 'Ortiz', 'Moreno', 'Castillo', 'Romero', 'Álvarez',
-             'Méndez', 'Chávez', 'Rivera', 'Juárez', 'Ramos', 'Domínguez', 'Herrera', 'Medina', 'Castro']
-PUESTOS = ['Auxiliar administrativo', 'Operador de producción', 'Vendedor', 'Docente', 'Chofer', 'Contador',
-           'Técnico de mantenimiento', 'Analista', 'Almacenista', 'Supervisor']
-
-CONSULTA_AREAS = {1: 'Medicina Familiar', 3: None, 8: 'Medicina de Urgencias', 9: 'Medicina de Urgencias',
-                  12: 'Medicina Interna', 14: 'Pediatría', 16: 'Ginecología y Obstetricia',
-                  17: 'Traumatología y Ortopedia', 18: 'Cardiología', 25: 'Nefrología', 26: 'Neumología',
-                  32: 'Dermatología', 33: 'Oftalmología'}
-APOYO_AREAS = {45: ('Químico clínico', 'Patología Clínica', 2),
-               46: ('Médico radiólogo', 'Imagenología Diagnóstica y Terapéutica', 1),
-               47: ('Médico patólogo', 'Anatomía Patológica', 1)}
-AREAS_ESTUDIO = (45, 46, 47, 18, 26)
+VALIDAR_DOMICILIO = (('calle', 120, True), ('colonia', 80, True), ('codigo_postal', 5, True), ('ciudad', 80, False),
+                     ('municipio', 80, True), ('estado', 40, True))
+# área médica con consultorio -> especialidad de su médico (None: médico general)
+CONSULTA_AREAS = {1: 'Medicina Familiar', 3: None, 9: 'Medicina de Urgencias', 12: 'Medicina Interna',
+                  14: 'Pediatría', 16: 'Ginecología y Obstetricia', 17: 'Traumatología y Ortopedia',
+                  18: 'Cardiología', 25: 'Nefrología', 26: 'Neumología', 32: 'Dermatología', 33: 'Oftalmología'}
 AREAS_HOSPITAL = (12, 13, 14, 16, 17, 18)
+# quién libera los estudios de cada área (la regla admite laboratorista, técnico radiólogo o químico)
+LIBERA = {45: ('quimico', 2), 47: ('laboratorista', 1), 48: ('quimico', 1), 51: ('quimico', 1),
+          46: ('tecnico_radiologo', 2), 50: ('tecnico_radiologo', 1), 52: ('tecnico_radiologo', 1),
+          53: ('tecnico_radiologo', 1), 54: ('tecnico_radiologo', 1)}
+# valor determinante de cada color según 03_catalogos_apoyo_poblado/triage_niveles.xlsx
+TRIAGE = {
+    'rojo': dict(glasgow=(3, 8), sat=[(75, 85)], fc=[(30, 39), (141, 170)], pas=[(60, 79), (220, 240)],
+                 temp=[(33.5, 34.9), (41.0, 41.8)], glu=[(30, 49), (450, 600)]),
+    'naranja': dict(glasgow=(9, 13), sat=[(86, 90)], fc=[(40, 50), (121, 140)], pas=[(80, 89), (180, 219)],
+                    temp=[(35.0, 35.4), (39.6, 40.9)], glu=[(50, 69), (350, 449)]),
+    'amarillo': dict(glasgow=(13, 15), sat=[(91, 94)], fc=[(51, 59), (101, 120)], pas=[(90, 99), (160, 179)],
+                     temp=[(38.5, 39.5)], glu=[(250, 349)]),
+    'verde': dict(glasgow=(15, 15), sat=[(95, 100)], fc=[(60, 100)], pas=[(100, 159)], temp=[(37.6, 38.4)], glu=[(140, 249)]),
+    'azul': dict(glasgow=(15, 15), sat=[(96, 100)], fc=[(60, 95)], pas=[(100, 139)], temp=[(36.0, 37.5)], glu=[(70, 139)]),
+}
+COLOR_POR_GRAVEDAD = {'Grave': ([15, 35, 40, 10, 0]), 'Moderada': ([2, 10, 43, 37, 8]), 'Leve': ([0, 3, 30, 52, 15])}
+COLORES = ['rojo', 'naranja', 'amarillo', 'verde', 'azul']
+
+DOMICILIO = 'calle numero_exterior numero_interior colonia codigo_postal ciudad municipio estado'
+VITALES = 'peso talla presion_arterial temperatura frecuencia_cardiaca glucosa saturacion_oxigeno'
+PLAN = [  # tabla, columnas, generada por estado (True) o una sola vez (False)
+    ('organizacion.consultorio', 'consultorio_id unidad_medica_id area_unidad_id numero', False),
+    ('personal.empleado', 'empleado_id area_unidad_id especialidad_id matricula curp nombres primer_apellido '
+                          'segundo_apellido puesto tipo_contrato cedula_profesional cedula_especialidad', False),
+    ('personal.telefono_empleado', 'empleado_id telefono', False),
+    ('derechohabiencia.derechohabiente', 'derechohabiente_id curp nombres primer_apellido segundo_apellido sexo '
+                                         'fecha_nacimiento lugar_nacimiento estatus ' + DOMICILIO, True),
+    ('derechohabiencia.telefono_derechohabiente', 'derechohabiente_id telefono', True),
+    ('derechohabiencia.asegurado', 'derechohabiente_id parentesco_id nss', True),
+    ('derechohabiencia.beneficiario', 'derechohabiente_id', True),
+    ('derechohabiencia.adscripcion', 'adscripcion_id derechohabiente_id consultorio_id turno fecha_inicio fecha_fin', True),
+    ('afiliacion.afiliacion', 'afiliacion_id asegurado_id registro_patronal_id modalidad_id puesto_trabajo '
+                              'fecha_inicio_vigencia fecha_fin_vigencia fecha_baja', True),
+    ('derechohabiencia.registro_beneficiario', 'registro_beneficiario_id asegurado_id beneficiario_id parentesco_id '
+                                               'fecha_alta fecha_fin_vigencia', True),
+    ('consulta.cita', 'cita_id derechohabiente_id area_unidad_id consultorio_id empleado_id fecha_hora tipo motivo estado', True),
+    ('consulta.urgencia', 'cita_id fecha_hora_egreso destino', True),
+    ('consulta.triage', 'triage_id cita_id fecha_hora_inicio fecha_hora_fin motivo_atencion color apertura_ocular '
+                        'respuesta_verbal respuesta_motora ' + VITALES, True),
+    ('farmacia.farmacia', 'farmacia_id unidad_medica_id nombre horario', False),
+    ('farmacia.almacena', 'farmacia_id medicamento_id', False),
+    ('farmacia.receta', 'receta_id cita_id farmacia_id folio fecha_expedicion horas_limite fecha_surtido', True),
+    ('farmacia.detalle_receta', 'detalle_receta_id receta_id medicamento_id dosis frecuencia duracion_dias cantidad '
+                                'cantidad_surtida', True),
+    ('laboratorio.solicitud_estudio', 'solicitud_estudio_id cita_id area_unidad_id empleado_captura_id folio_solicitud '
+                                      'fecha_orden tipo_solicitud diagnostico_presuntivo complemento_diagnostico '
+                                      'fecha_hora_admision fecha_hora_entrega estado', True),
+    ('laboratorio.detalle_solicitud', 'detalle_solicitud_id solicitud_estudio_id estudio_id area_unidad_id '
+                                      'empleado_libera_id metodo fecha_hora_resultado', True),
+    ('laboratorio.detalle_laboratorio', 'detalle_solicitud_id', True),
+    ('laboratorio.detalle_gabinete', 'detalle_solicitud_id interpretacion archivo', True),
+    ('laboratorio.resultado', 'resultado_id detalle_solicitud_id detalle_estudio_id valor_numerico valor_texto', True),
+    ('hospitalizacion.cama', 'cama_id area_unidad_id numero ubicacion censable estado_operativo', True),
+    ('hospitalizacion.ingreso', 'ingreso_id cita_id fecha_hora_ingreso via_procedencia motivo_ingreso diagnostico_ingreso', True),
+    ('hospitalizacion.asigna', 'asigna_id ingreso_id cama_id fecha_hora_inicio fecha_hora_fin motivo_cambio', True),
+    ('hospitalizacion.medico_trata', 'medico_trata_id ingreso_id empleado_id rol fecha_hora_inicio fecha_hora_fin', True),
+    ('hospitalizacion.egreso', 'egreso_id ingreso_id fecha_hora tipo_egreso diagnostico_egreso condicion_clinica '
+                               'indicaciones persona_recibe', True),
+    ('expediente.expediente', 'expediente_id derechohabiente_id fecha_apertura tipo_sangre', True),
+    ('expediente.alergia_expediente', 'expediente_id alergia', True),
+    ('expediente.padecimiento_expediente', 'expediente_id padecimiento', True),
+    ('expediente.nota_medica', 'nota_medica_id expediente_id tipo_nota_id empleado_id fecha_hora sintomas diagnostico '
+                               'pronostico recomendaciones', True),
+    ('expediente.nota_consulta', 'nota_medica_id cita_id ' + VITALES, True),
+    ('expediente.nota_urgencia', 'nota_medica_id cita_id', True),
+    ('incapacidad.incapacidad', 'incapacidad_id cita_id empleado_autoriza_id ramo_seguro_id tipo_incapacidad_id '
+                                'serie_folio fecha_expedicion fecha_inicio dias_autorizados documento_identificacion '
+                                'numero_identificacion', True),
+    ('incapacidad.cubre_empleo', 'incapacidad_id afiliacion_id', True),
+]
+# Columnas con IDs generados por estado: al unir se les suma lo que ocupan los estados anteriores.
+DESPLAZA = {
+    'derechohabiencia.derechohabiente': {'derechohabiente_id': 'P'},
+    'derechohabiencia.telefono_derechohabiente': {'derechohabiente_id': 'P'},
+    'derechohabiencia.asegurado': {'derechohabiente_id': 'P'},
+    'derechohabiencia.beneficiario': {'derechohabiente_id': 'P'},
+    'derechohabiencia.adscripcion': {'adscripcion_id': 'adscripcion', 'derechohabiente_id': 'P'},
+    'afiliacion.afiliacion': {'afiliacion_id': 'afiliacion', 'asegurado_id': 'P'},
+    'derechohabiencia.registro_beneficiario': {'registro_beneficiario_id': 'registro_beneficiario',
+                                               'asegurado_id': 'P', 'beneficiario_id': 'P'},
+    'consulta.cita': {'cita_id': 'cita', 'derechohabiente_id': 'P'},
+    'consulta.urgencia': {'cita_id': 'cita'},
+    'consulta.triage': {'triage_id': 'triage', 'cita_id': 'cita'},
+    'farmacia.receta': {'receta_id': 'receta', 'cita_id': 'cita'},
+    'farmacia.detalle_receta': {'detalle_receta_id': 'detalle_receta', 'receta_id': 'receta'},
+    'laboratorio.solicitud_estudio': {'solicitud_estudio_id': 'solicitud_estudio', 'cita_id': 'cita'},
+    'laboratorio.detalle_solicitud': {'detalle_solicitud_id': 'detalle_solicitud',
+                                      'solicitud_estudio_id': 'solicitud_estudio'},
+    'laboratorio.detalle_laboratorio': {'detalle_solicitud_id': 'detalle_solicitud'},
+    'laboratorio.detalle_gabinete': {'detalle_solicitud_id': 'detalle_solicitud'},
+    'laboratorio.resultado': {'resultado_id': 'resultado', 'detalle_solicitud_id': 'detalle_solicitud'},
+    'hospitalizacion.cama': {'cama_id': 'cama'},
+    'hospitalizacion.ingreso': {'ingreso_id': 'ingreso', 'cita_id': 'cita'},
+    'hospitalizacion.asigna': {'asigna_id': 'asigna', 'ingreso_id': 'ingreso', 'cama_id': 'cama'},
+    'hospitalizacion.medico_trata': {'medico_trata_id': 'medico_trata', 'ingreso_id': 'ingreso'},
+    'hospitalizacion.egreso': {'egreso_id': 'egreso', 'ingreso_id': 'ingreso'},
+    'expediente.expediente': {'expediente_id': 'P', 'derechohabiente_id': 'P'},
+    'expediente.alergia_expediente': {'expediente_id': 'P'},
+    'expediente.padecimiento_expediente': {'expediente_id': 'P'},
+    'expediente.nota_medica': {'nota_medica_id': 'nota_medica', 'expediente_id': 'P'},
+    'expediente.nota_consulta': {'nota_medica_id': 'nota_medica', 'cita_id': 'cita'},
+    'expediente.nota_urgencia': {'nota_medica_id': 'nota_medica', 'cita_id': 'cita'},
+    'incapacidad.incapacidad': {'incapacidad_id': 'incapacidad', 'cita_id': 'cita'},
+    'incapacidad.cubre_empleo': {'incapacidad_id': 'incapacidad', 'afiliacion_id': 'afiliacion'},
+}
+ENTIDADES = sorted({e for cols in DESPLAZA.values() for e in cols.values()} - {'P'})   # = nombre de su tabla
+IDENTIDADES = [  # secuencias que hay que avanzar después de insertar con IDs explícitos
+    ('organizacion.consultorio', 'consultorio_id'), ('personal.empleado', 'empleado_id'),
+    ('derechohabiencia.derechohabiente', 'derechohabiente_id'), ('afiliacion.afiliacion', 'afiliacion_id'),
+    ('derechohabiencia.registro_beneficiario', 'registro_beneficiario_id'), ('consulta.cita', 'cita_id'),
+    ('farmacia.farmacia', 'farmacia_id'), ('farmacia.receta', 'receta_id'),
+    ('farmacia.detalle_receta', 'detalle_receta_id'), ('derechohabiencia.adscripcion', 'adscripcion_id'),
+    ('consulta.triage', 'triage_id'), ('hospitalizacion.asigna', 'asigna_id'),
+    ('hospitalizacion.medico_trata', 'medico_trata_id'), ('laboratorio.solicitud_estudio', 'solicitud_estudio_id'),
+    ('laboratorio.detalle_solicitud', 'detalle_solicitud_id'), ('laboratorio.resultado', 'resultado_id'),
+    ('hospitalizacion.cama', 'cama_id'), ('hospitalizacion.ingreso', 'ingreso_id'),
+    ('hospitalizacion.egreso', 'egreso_id'), ('expediente.expediente', 'expediente_id'),
+    ('expediente.nota_medica', 'nota_medica_id'), ('incapacidad.incapacidad', 'incapacidad_id'),
+]
+
+R = random.Random(SEMILLA)              # cada proceso lo reemplaza por el generador de su estado
 
 
+class G:
+    """Catálogos y organización compartidos: se arman una vez y los procesos de cada estado los heredan."""
+
+
+# ---------------------------------------------------------------------------------------------- utilidades
 def plano(s):
     s = s.upper().replace('Ñ', 'X')
     return unicodedata.normalize('NFKD', s).encode('ascii', 'ignore').decode()
@@ -59,33 +227,55 @@ def consonante(s):
     return next((c for c in s[1:] if c.isalpha() and c not in 'AEIOU'), 'X')
 
 
-class Unicos:
-    def __init__(self):
-        self.vistos = set()
-
-    def __call__(self, fabrica):
-        while True:
-            v = fabrica()
-            if v not in self.vistos:
-                self.vistos.add(v)
-                return v
+PARTICULAS = {'DE', 'DEL', 'LA', 'LAS', 'LOS', 'Y', 'MC', 'MAC', 'VAN', 'VON', 'DA', 'DI'}
+ALTISONANTES = set("""BACA BAKA BUEI BUEY CACA CACO CAGA CAGO CAKA CAKO COGE COGI COJA COJE COJI COJO COLA CULO FALO
+FETO GETA GUEI GUEY JETA JOTO KACA KACO KAGA KAGO KAKA KAKO KOGE KOGI KOJA KOJE KOJI KOJO KOLA KULO LILO LOCA LOCO
+LOKA LOKO MAME MAMO MEAR MEAS MEON MIAR MION MOCO MOKO MULA MULO NACA NACO PEDA PEDO PENE PIPI PITO POPO PUTA PUTO
+QULO RATA ROBA ROBE ROBO RUIN SENO TETA VACA VAGA VAGO VAKA VUEI VUEY WUEI WUEY""".split())
+DICC_CURP = '0123456789ABCDEFGHIJKLMNÑOPQRSTUVWXYZ'
 
 
-unico_curp, unico_nss = Unicos(), Unicos()
+def _palabra(s):
+    partes = [x for x in plano(s).replace('.', ' ').split() if x not in PARTICULAS]
+    return partes[0] if partes else plano(s).split()[0]
 
 
-def curp(nombre, ap1, ap2, nacimiento, sexo):
-    n, a, b = plano(nombre), plano(ap1), plano(ap2)
-    base = f'{a[0]}{vocal(a)}{b[0]}{n[0]}{nacimiento:%y%m%d}{sexo}XX{consonante(a)}{consonante(b)}{consonante(n)}'
-    return unico_curp(lambda: base + R.choice('ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789') + str(R.randrange(10)))
+def curp_base(nombres, ap1, ap2, nac, sexo):
+    """Los 16 primeros caracteres de la CURP (sin homoclave ni dígito), con las reglas de RENAPO."""
+    ns = [x for x in plano(nombres).split() if x not in PARTICULAS]
+    n = ns[1] if len(ns) > 1 and ns[0] in ('MARIA', 'MA', 'JOSE', 'J') else ns[0]
+    a = _palabra(ap1)
+    b = _palabra(ap2) if ap2 else 'X'
+    inicial = a[0] + vocal(a) + b[0] + n[0]
+    if inicial in ALTISONANTES:
+        inicial = inicial[0] + 'X' + inicial[2:]
+    return f'{inicial}{nac:%y%m%d}{sexo}XX{consonante(a)}{consonante(b)}{consonante(n)}'
 
 
-def nss():
-    return unico_nss(lambda: f'00{R.randrange(10**9):09d}')
+def curp_completa(base, nacimiento_anio, usados, rnd):
+    """Agrega homoclave (dígito antes de 2000, letra después) única y el dígito verificador."""
+    for opciones in (('0123456789', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ') if nacimiento_anio < 2000
+                     else ('ABCDEFGHIJKLMNOPQRSTUVWXYZ', '0123456789')):
+        inicio = rnd.randrange(len(opciones))
+        for k in range(len(opciones)):
+            c17 = base + opciones[(inicio + k) % len(opciones)]
+            if c17 not in usados:
+                usados.add(c17)
+                suma = sum(DICC_CURP.index(ch) * (18 - i) for i, ch in enumerate(c17))
+                return c17 + str((10 - suma % 10) % 10)
+    raise RuntimeError(f'Sin homoclave libre para {base}')
+
+
+def digito_luhn(n10):
+    total = 0
+    for i, ch in enumerate(n10):
+        d = int(ch) * (2 if i % 2 else 1)
+        total += d // 10 + d % 10
+    return str((10 - total % 10) % 10)
 
 
 def telefono():
-    return f'000 {R.randrange(1000):03d} {R.randrange(10000):04d}'
+    return f'000{R.randrange(10**7):07d}'
 
 
 def fecha_entre(a, b):
@@ -106,347 +296,1157 @@ def edad(nac, en=HOY):
 
 
 def nacimiento_con_edad(lo, hi):
-    return fecha_entre(anios(HOY, -hi - 1) + timedelta(days=1), anios(HOY, -lo))
+    return min(max(fecha_entre(anios(HOY, -hi - 1) + timedelta(days=1), anios(HOY, -lo)), NAC_MIN), NAC_MAX)
 
 
-def main():
-    # ------------------------------------------------------------------ catálogos del zip
-    tipos = {entero(r['tipo_unidad_medica_id']): (texto(r['clave']), entero(r['nivel_atencion']))
-             for r in hoja('tipo_unidad_medica.xlsx')}
-    unidades = {entero(r['unidad_medica_id']): r for r in hoja('unidad_medica_niveles_completos.xlsx')}
-    areas = defaultdict(dict)                                   # unidad -> {area_medica: area_unidad}
-    for r in hoja('servicio_unidad.xlsx'):
-        areas[entero(r['unidad_medica_id'])][entero(r['servicio_id'])] = entero(r['servicio_unidad_id'])
-    ooad_de_sub = {entero(r['subdelegacion_id']): entero(r['ooad_id']) for r in hoja('subdelegacion.xlsx')}
-    estado_ooad = {entero(r['ooad_id']): texto(r['estado_ubicacion']) for r in hoja('ooad.xlsx')}
-    registros = hoja('703 registros_patronales.xlsx')
-    especialidad = {texto(r['nombre']): entero(r['especialidad_id']) for r in hoja('especialidad.xlsx')}
-    medicamentos = {entero(r['medicamento_id']): texto(r['presentacion']) for r in hoja('medicamentos.xlsx')}
-    estudios = {entero(r['estudio_id']): r for r in hoja('estudio.xlsx')}
-    from preparar_datos_zip import AREA_DE_ESTUDIO, AREA_LABORATORIO, AREAS_GABINETE
-    area_estudio = {i: AREA_DE_ESTUDIO.get(texto(e['area']), AREA_LABORATORIO) for i, e in estudios.items()}
-    parametros = {entero(r['parametro_id']): r for r in hoja('parametro.xlsx')}
-    renglones = defaultdict(list)                               # estudio -> [(detalle_estudio_id, parametro)]
-    for r in hoja('detalle_estudio.xlsx'):
-        renglones[entero(r['estudio_id'])].append((entero(r['detalle_estudio_id']), parametros[entero(r['parametro_id'])]))
-    direcciones = defaultdict(list)
-    for r in hoja('38,333 direcciones.xlsx'):
-        direcciones[texto(r['estado'])].append(r)
-    todas_direcciones = [d for v in direcciones.values() for d in v]
-    sintomas = hoja('1,000 sintomas.xlsx')
-    por_gravedad = defaultdict(list)
-    for s in sintomas:
-        por_gravedad[texto(s['gravedad_tipica'])].append(texto(s['descripcion']))
-    diagnosticos = [f"{texto(d['clave_cie10'])} {texto(d['descripcion'])}" for d in hoja('1,000 diagnosticos.xlsx')]
-    estados = sorted(v for v in set(estado_ooad.values()) if v)
+def acotar_nacimiento(f):
+    return min(max(f, NAC_MIN), NAC_MAX)
 
-    filas = defaultdict(list)
 
-    # ------------------------------------------------------------------ unidades "activas"
+def poisson(lam):
+    limite, k, p = math.exp(-lam), 0, 1.0
+    while True:
+        p *= R.random()
+        if p <= limite:
+            return k
+        k += 1
+
+
+def unir(intervalos):
+    """Une intervalos [ini, fin] (fechas inclusivas) que se tocan o se enciman."""
+    salida = []
+    for a, b in sorted(x for x in intervalos if x[0] <= x[1]):
+        if salida and a <= salida[-1][1] + timedelta(days=1):
+            salida[-1][1] = max(salida[-1][1], b)
+        else:
+            salida.append([a, b])
+    return salida
+
+
+def cruzar(xs, ys):
+    salida = []
+    for a, b in xs:
+        for c, d in ys:
+            if max(a, c) <= min(b, d):
+                salida.append([max(a, c), min(b, d)])
+    return unir(salida)
+
+
+def fuera_de_ventana(f):
+    """¿La fecha cae en los días posteriores al corte en que no debe vencer nada?"""
+    return f is not None and HOY <= f <= HOY + timedelta(days=ESTABLE)
+
+
+def elegir(lista, acumulados):
+    return lista[bisect.bisect(acumulados, R.random() * acumulados[-1])]
+
+
+def acumular(pesos):
+    total, salida = 0, []
+    for w in pesos:
+        total += w
+        salida.append(total)
+    return salida
+
+
+def quien(pl, d):
+    return next(eid for ini, fin, eid in pl if ini <= d and (fin is None or d <= fin))
+
+
+def nombre_para(sexo, nac):
+    """Nombre de pila según la generación: más tradicionales antes de 1965, más actuales después de 2000."""
+    actual = min(0.85, max(0.0, (nac.year - 1978) / 32))      # los nombres «de moda» llegan con los nacidos en los 90
+    if sexo == 'H':
+        trad, act, primero, segundo = G.n_h_trad, G.n_h_act, P.PRIMERO_COMPUESTO_H, P.SEGUNDO_H
+        compuesto = 0.3 - 0.18 * actual
+    else:
+        trad, act, primero, segundo = G.n_m_trad, G.n_m_act, P.PRIMERO_COMPUESTO_M, P.SEGUNDO_M
+        compuesto = 0.4 - 0.25 * actual
+    if R.random() < compuesto:
+        a = R.choice(primero)
+        b = R.choice(segundo)
+        return f'{a} {b}' if b != a else a
+    lista, acum = act if R.random() < actual else trad
+    return elegir(lista, acum)
+
+
+def apellido():
+    return elegir(P.APELLIDOS, G.ap_acum)
+
+
+# ---------------------------------------------------------------------------------------------- preparación
+def preparar(n_total):
+    """Catálogos del zip, unidades activas, personal, farmacias y población objetivo por estado."""
+    def h(n):
+        return hoja(n, carpeta='01_carga_directa_postgresql')
+
+    def apoyo(n):
+        return hoja(n, carpeta='03_catalogos_apoyo_poblado')
+
+    G.n_h_trad = (P.HOMBRES_TRADICIONALES, acumular(P.pesos_por_rango(P.HOMBRES_TRADICIONALES)))
+    G.n_h_act = (P.HOMBRES_ACTUALES, acumular(P.pesos_por_rango(P.HOMBRES_ACTUALES, s=0.5)))
+    G.n_m_trad = (P.MUJERES_TRADICIONALES, acumular(P.pesos_por_rango(P.MUJERES_TRADICIONALES)))
+    G.n_m_act = (P.MUJERES_ACTUALES, acumular(P.pesos_por_rango(P.MUJERES_ACTUALES, s=0.5)))
+    G.ap_acum = acumular(P.pesos_por_rango(P.APELLIDOS, s=1.0, desfase=6))
+    G.puestos_acum = acumular(P.pesos_por_rango(P.PUESTOS, s=0.7))
+    G.alergias_acum = acumular(P.pesos_por_rango(P.ALERGIAS, s=0.8, desfase=2))
+
+    G.tipos = {entero(r['tipo_unidad_medica_id']): (texto(r['clave']), entero(r['nivel_atencion'])) for r in h('02_tipo_unidad_medica.xlsx')}
+    G.unidades = {entero(r['unidad_medica_id']): r for r in h('16_unidad_medica.xlsx')}
+    G.areas = defaultdict(dict)                                 # unidad -> {area_medica: area_unidad}
+    for r in h('19_area_unidad.xlsx'):
+        G.areas[entero(r['unidad_medica_id'])][entero(r['area_medica_id'])] = entero(r['area_unidad_id'])
+    umaes = {entero(r['organo_id']) for r in h('14_umae.xlsx')}
+    G.estado_ooad = {entero(r['organo_id']): texto(r['estado_ubicacion']) for r in h('15_ooad.xlsx')}
+    ooad_de_sub = {entero(r['subdelegacion_id']): entero(r['ooad_id']) for r in h('18_subdelegacion.xlsx')}
+    G.especialidad = {texto(r['nombre']): entero(r['especialidad_id']) for r in h('10_especialidad.xlsx')}
+    G.med = {entero(r['medicamento_id']): (texto(r['nombre']), texto(r['presentacion']), texto(r['via_administracion']))
+             for r in h('09_medicamento.xlsx')}
+    G.estudios = {entero(r['estudio_id']): (entero(r['area_medica_id']), texto(r['tipo'])) for r in h('17_estudio.xlsx')}
+    parametros = {entero(r['parametro_id']): r for r in h('05_parametro.xlsx')}
+    G.renglones = defaultdict(list)                             # estudio -> [(detalle_estudio_id, parametro)]
+    for r in h('20_detalle_estudio.xlsx'):
+        G.renglones[entero(r['estudio_id'])].append((entero(r['detalle_estudio_id']), parametros[entero(r['parametro_id'])]))
+    G.plantillas = {entero(r['estudio_id']): r for r in apoyo('estudios_gabinete_plantillas.xlsx')}
+    G.tipo_nota = {texto(r['nombre']): entero(r['tipo_nota_id']) for r in h('11_tipo_nota.xlsx')}
+    G.tipo_inc = {texto(r['clave']): entero(r['tipo_incapacidad_id']) for r in h('13_tipo_incapacidad.xlsx')}
+    G.ramo_id = {texto(r['clave']): entero(r['ramo_seguro_id']) for r in h('12_ramo_seguro.xlsx')}
+    G.modalidad = {texto(r['clave']): entero(r['modalidad_id']) for r in h('07_modalidad.xlsx')}
+    G.obligatorias = {entero(r['modalidad_id']) for r in h('07_modalidad.xlsx') if texto(r['regimen']).lower() == 'obligatorio'}
+    G.parentesco = {texto(r['clave']): entero(r['parentesco_id']) for r in h('08_parentesco.xlsx')}
+
+    # domicilios: calle, colonia, CP y municipio del catálogo; el número se sortea por hogar
+    G.dir_estado, G.dir_muni = defaultdict(list), defaultdict(list)
+    vistos = set()
+    for r in apoyo('direcciones.xlsx'):
+        valores = {k: (cp(r[k]) if k == 'codigo_postal' else texto(r[k])) for k, _, _ in VALIDAR_DOMICILIO}
+        if any(len(valores[k] or '') > n or (obligatorio and not valores[k]) for k, n, obligatorio in VALIDAR_DOMICILIO):
+            continue
+        if valores['codigo_postal'] in ('99999', '00000'):         # código postal de relleno en el catálogo
+            continue
+        d = tuple(valores[k] for k, _, _ in VALIDAR_DOMICILIO)
+        if d in vistos:
+            continue
+        vistos.add(d)
+        G.dir_estado[d[5]].append(d)
+        G.dir_muni[(d[5], plano(d[4]))].append(d)
+
+    # síntomas y diagnósticos con sus reglas de sexo y edad
+    G.sint = []                                                 # (descripción, sistema, gravedad, sexo, lo, hi)
+    G.sint_idx = defaultdict(list)                              # (sistema, gravedad) -> [i]
+    for s in apoyo('sintoma.xlsx'):
+        desc, sis, grav = texto(s['descripcion']), texto(s['sistema_organo']), texto(s['gravedad_tipica'])
+        sexo, (lo, hi) = P.regla_sintoma(desc, sis)
+        G.sint_idx[(sis, grav)].append(len(G.sint))
+        G.sint.append((desc, sis, grav, sexo, lo, hi))
+    G.dx = []                                                   # (texto, categoría corta, clave, sexo, lo, hi)
+    G.dx_cat = defaultdict(list)
+    for d in apoyo('diagnostico.xlsx'):
+        clave, desc, cat = texto(d['clave_cie10']), texto(d['descripcion']), P.categoria_corta(texto(d['categoria']))
+        if cat is None:
+            raise SystemExit(f'Categoría de diagnóstico sin regla en plantilla.py: {d["categoria"]}')
+        sexo, (lo, hi) = P.regla_diagnostico(clave, desc)
+        G.dx_cat[cat].append(len(G.dx))
+        G.dx.append((f'{clave} {desc}', cat, clave, sexo, lo, hi, desc))
+
+    def con_prefijo(prefijos):
+        return [i for i, d in enumerate(G.dx) if d[2].startswith(prefijos)]
+
+    G.padec = []                                                # (nombre, dx de control, dx de urgencia, ...)
+    for nombre, prefijos, emin, inicio, probs, sexo in P.PADECIMIENTOS:
+        todos = con_prefijo(prefijos)
+        if not todos:
+            raise SystemExit(f'El catálogo de diagnósticos no tiene {prefijos} ({nombre})')
+        control = [i for i in todos if re.search(r'(?i)control|estable|seguimiento|crónic|sin |primaria|grado|leve', G.dx[i][6])] or todos
+        G.padec.append((nombre, control, todos, emin, inicio, probs, sexo))
+    G.dx_nino_sano = con_prefijo(('Z00.1',))
+    G.dx_prenatal = con_prefijo(('Z34', 'Z35'))
+    G.dx_trauma = G.dx_cat['Traumatismos']
+    nino_sano = [i for i, s in enumerate(G.sint) if 'niño sano' in s[0]]
+    G.sint_nino_sano = nino_sano[0] if nino_sano else None
+    G.cat_pesos = {ctx: {g: (list(p), acumular(p.values())) for g, p in grupos.items()}
+                   for ctx, grupos in P.PESOS_CATEGORIA.items()}
+    G.med_cat = {c: [m for m in ids if m in G.med] for c, ids in P.MEDICAMENTOS_POR_CATEGORIA.items()}
+    G.med_urg = [m for m in P.URGENCIAS_MEDICAMENTOS if m in G.med and G.med[m][2] != 'intravenosa']
+    G.est_cat = {c: [i for i in ids if i in G.estudios] for c, ids in P.ESTUDIOS_POR_CATEGORIA.items()}
+
+    # ------------------------------------------------------------------ unidades y población por estado
     def nivel(u):
-        return tipos[entero(unidades[u]['tipo_unidad_medica_id'])][1]
+        return G.tipos[entero(G.unidades[u]['tipo_unidad_medica_id'])][1]
 
-    def clave(u):
-        return tipos[entero(unidades[u]['tipo_unidad_medica_id'])][0]
+    def clave_u(u):
+        return G.tipos[entero(G.unidades[u]['tipo_unidad_medica_id'])][0]
 
-    umf = R.sample(sorted(u for u in unidades if clave(u) == 'UMF' and 1 in areas[u]), 45)
-    hgz = R.sample(sorted(u for u in unidades if nivel(u) == 2 and 9 in areas[u] and 12 in areas[u]
-                          and 45 in areas[u] and entero(unidades[u]['subdelegacion_id'])), 30)
-    alta = R.sample(sorted(u for u in unidades if entero(unidades[u]['umae_id'])
-                           and any(a in areas[u] for a in AREAS_HOSPITAL)), 5)
-    activas = umf + hgz + alta
+    G.nivel = {u: nivel(u) for u in G.unidades}
+    G.estado_u = {u: texto(G.unidades[u]['estado']) for u in G.unidades}
+    umf_e, hosp_e, umae_e = defaultdict(list), defaultdict(list), defaultdict(list)
+    for u in sorted(G.unidades):
+        a, e = G.areas[u], G.estado_u[u]
+        if clave_u(u) == 'UMF' and 1 in a and 45 in a:
+            umf_e[e].append(u)
+        if G.nivel[u] == 2 and all(x in a for x in (9, 12, 45)):
+            hosp_e[e].append(u)
+        if entero(G.unidades[u]['organo_id']) in umaes and any(x in a for x in AREAS_HOSPITAL):
+            umae_e[e].append(u)
+    estados = sorted(e for e in umf_e if hosp_e.get(e))
+    pesos = {e: len(umf_e[e]) for e in estados}               # IMSS: más UMF donde hay más derechohabientes
+    exactos = {e: n_total * pesos[e] / sum(pesos.values()) for e in estados}
+    objetivo = {e: int(exactos[e]) for e in estados}
+    for e in sorted(estados, key=lambda x: -(exactos[x] - objetivo[x]))[:n_total - sum(objetivo.values())]:
+        objetivo[e] += 1
+    G.estados = [e for e in estados if objetivo[e] > 0]
+    G.objetivo = objetivo
+    G.umf_estado, G.hgz_estado, G.alta_estado, G.cons_mf = {}, {}, defaultdict(list), {}
+    G.pob_hospital = {}
+    for e in G.estados:
+        n = min(len(umf_e[e]), max(1, round(objetivo[e] / PERSONAS_POR_UMF)))
+        elegidas = R.sample(umf_e[e], n)
+        pesos_u = [R.uniform(0.5, 1.5) for _ in elegidas]
+        G.umf_estado[e] = (elegidas, acumular(pesos_u))
+        for u, w in zip(elegidas, pesos_u):
+            G.cons_mf[u] = max(2, math.ceil(objetivo[e] * w / sum(pesos_u) / PERSONAS_POR_CONSULTORIO))
+        n = min(len(hosp_e[e]), max(1, round(objetivo[e] / PERSONAS_POR_HOSPITAL)))
+        G.hgz_estado[e] = R.sample(hosp_e[e], n)
+        for u in G.hgz_estado[e]:
+            G.pob_hospital[u] = objetivo[e] / n
+    candidatas = [u for e in G.estados for u in umae_e[e]]
+    for u in R.sample(candidatas, min(N_ALTA, len(candidatas))):
+        G.alta_estado[G.estado_u[u]].append(u)
+        G.pob_hospital[u] = objetivo[G.estado_u[u]] / 2
+    G.especialidades = {}                                       # hospital -> áreas de consulta de especialidad
 
-    def ooad_unidad(u):
-        s = entero(unidades[u]['subdelegacion_id'])
-        return ooad_de_sub.get(s) if s else None
+    # ------------------------------------------------------------------ personal por plazas
+    filas = defaultdict(list)
+    curps_empleado = set()
 
-    # ------------------------------------------------------------------ consultorios y empleados
-    consultorios = defaultdict(list)                            # (unidad, area_medica) -> [(consultorio, médico)]
-    medicos = defaultdict(list)                                 # (unidad, area_medica) -> [empleado con cédula]
-    medicos_unidad, capturistas = defaultdict(list), defaultdict(list)
-
-    def empleado(u, area, puesto, esp=None, cedula=True):
+    def empleado(u, area, puesto, esp, cedula, nac):
         eid = len(filas['empleado']) + 1
         sexo = R.choice('HM')
-        nom, a1, a2 = R.choice(HOMBRES if sexo == 'H' else MUJERES), R.choice(APELLIDOS), R.choice(APELLIDOS)
-        ced = f'00{eid:06d}' if cedula else None
-        ced_esp = f'00{500000 + eid:06d}' if cedula and esp and R.random() < 0.8 else None
-        filas['empleado'].append((eid, areas[u].get(area), especialidad.get(esp) if esp else None, f'F{eid:07d}',
-                                  curp(nom, a1, a2, nacimiento_con_edad(24, 64), sexo), nom, a1, a2, puesto,
-                                  R.choices(['Base', 'Confianza', 'Temporal'], [75, 10, 15])[0], ced, ced_esp))
+        nom, a1, a2 = nombre_para(sexo, nac), apellido(), apellido()
+        ced = f'0{eid:07d}' if cedula else None
+        ced_esp = f'1{eid:07d}' if cedula and esp else None
+        filas['empleado'].append((eid, G.areas[u].get(area), G.especialidad[esp] if esp else None, f'F{eid:07d}',
+                                  curp_completa(curp_base(nom, a1, a2, nac, sexo), nac.year, curps_empleado, R),
+                                  nom, a1, a2, puesto,
+                                  R.choices(['base', 'confianza', 'eventual', 'sustituto'], [78, 10, 7, 5])[0], ced, ced_esp))
         if R.random() < 0.6:
-            filas['empleado_telefono'].append((eid, telefono()))
+            filas['telefono_empleado'].append((eid, telefono()))
         return eid
 
+    def plaza(u, area, puesto, esp=None, cedula=True):
+        """Sucesión de titulares desde antes de 2000 hasta después del corte; edad de 27 a 65 mientras la ocupan."""
+        titulares, t = [], date(1998, 1, 1) - timedelta(days=R.randrange(3650))
+        while True:
+            e0 = R.randint(27, 45)
+            dur = min(R.randint(6, 22), 65 - e0)
+            nac = anios(t, -e0) - timedelta(days=R.randrange(1, 365))
+            hasta = anios(t, dur)
+            eid = empleado(u, area, puesto, esp, cedula, nac)
+            if hasta >= FIN_ABIERTO:
+                titulares.append((t, None, eid))
+                return titulares
+            titulares.append((t, hasta, eid))
+            t = hasta + timedelta(days=1)
+
+    G.consultorios = defaultdict(list)                          # (unidad, área) -> [(consultorio, plaza)]
+    G.plazas_medico = defaultdict(list)                         # unidad -> [plaza de médico]
+    G.liberadores = defaultdict(list)                           # (unidad, área) -> [plaza]
+    G.capturista = {}
+    activas = []
+    for e in G.estados:
+        for u in G.umf_estado[e][0] + G.hgz_estado[e] + G.alta_estado.get(e, []):
+            if u not in activas:
+                activas.append(u)
+    G.activas = set(activas)
     for u in activas:
+        es_umf = u in G.cons_mf
+        pob = G.pob_hospital.get(u, 0)
         num = 0
         for area, esp in CONSULTA_AREAS.items():
-            if area not in areas[u]:
+            if area not in G.areas[u] or (area == 1 and not es_umf) or (es_umf and area not in (1, 3)):
                 continue
-            cuantos = (4 if u in umf else 2) if area == 1 else (3 if area == 9 else 1)
-            for _ in range(cuantos):
+            n = (G.cons_mf[u] if area == 1 else max(1, G.cons_mf.get(u, 4) // 4) if area == 3
+                 else max(3, round(pob / 8000)) if area == 9 else max(1, round(pob / 30000)))
+            for _ in range(n):
                 num += 1
                 cid = len(filas['consultorio']) + 1
-                filas['consultorio'].append((cid, u, areas[u][area], str(num)))
-                puesto = {1: 'Médico familiar', 3: 'Estomatólogo'}.get(area, 'Médico especialista')
-                m = empleado(u, area, puesto, esp)
-                consultorios[(u, area)].append((cid, m))
-                medicos[(u, area)].append(m)
-                medicos_unidad[u].append(m)
-        for area, (puesto, esp, cuantos) in APOYO_AREAS.items():
-            if area in areas[u]:
-                for _ in range(cuantos):
-                    medicos[(u, area)].append(empleado(u, area, puesto, esp))
-        base = 1 if 1 in areas[u] else 9
-        for _ in range(2):
-            empleado(u, base, 'Enfermería', cedula=R.random() < 0.5)
-        capturistas[u].append(empleado(u, base, 'Asistente médica', cedula=False))
+                filas['consultorio'].append((cid, u, G.areas[u][area], str(num)))
+                pl = plaza(u, area, 'medico', esp)
+                G.consultorios[(u, area)].append((cid, pl))
+                G.plazas_medico[u].append(pl)
+        G.especialidades[u] = sorted({a for (x, a) in G.consultorios if x == u and a not in (1, 3, 9)})
+        extra = 1 + int(pob // 60000)
+        for area, (puesto, cuantos) in LIBERA.items():
+            if area in G.areas[u]:
+                G.liberadores[(u, area)] = [plaza(u, area, puesto) for _ in range(cuantos * extra)]
+        if 46 in G.areas[u] and not es_umf:
+            plaza(u, 46, 'medico', 'Imagenología Diagnóstica y Terapéutica')
+        if 47 in G.areas[u]:
+            plaza(u, 47, 'medico', 'Anatomía Patológica')
+        base = next(a for a in (1, 9, 8, *CONSULTA_AREAS, *sorted(G.areas[u])) if a in G.areas[u])
+        for _ in range(2 * extra + (G.cons_mf.get(u, 0) // 3)):
+            plaza(u, base, 'enfermeria', cedula=R.random() < 0.5)
+        G.capturista[u] = plaza(u, 58 if 58 in G.areas[u] else base, 'asistente_medica', cedula=False)
+        plaza(u, 55 if 55 in G.areas[u] else base, 'farmaceutico', cedula=False)
+        if not es_umf:
+            plaza(u, 5 if 5 in G.areas[u] else base, 'trabajo_social', cedula=False)
+            plaza(u, 56 if 56 in G.areas[u] else base, 'administrativo', cedula=False)
 
-    # ------------------------------------------------------------------ hogares
+    # ------------------------------------------------------------------ farmacias (cuadro básico)
+    G.farmacia_de, G.surtido = {}, {}
+    no_iv = sorted(m for m in G.med if G.med[m][2] != 'intravenosa')
+    for u in sorted(x for x in G.unidades if 55 in G.areas[x] and (x in G.activas or G.nivel[x] >= 2)):
+        fid = len(filas['farmacia']) + 1
+        G.farmacia_de[u] = fid
+        filas['farmacia'].append((fid, u, f"Farmacia {texto(G.unidades[u]['nombre'])}"[:80].rstrip(),
+                                  '24 horas' if G.nivel[u] >= 2 else 'Lunes a viernes 08:00-20:00'))
+        base = sorted(G.med) if G.nivel[u] >= 2 else no_iv
+        G.surtido[fid] = set(m for m in base if R.random() > (0.04 if G.nivel[u] >= 2 else 0.08))
+        filas['almacena'] += [(fid, m) for m in sorted(G.surtido[fid])]
+
+    # ------------------------------------------------------------------ registros patronales por estado
+    G.reg_vigente, G.reg_todos, G.reg_sin_patron = defaultdict(list), defaultdict(list), defaultdict(list)
+    for r in h('21_registro_patronal.xlsx'):
+        e = G.estado_ooad[ooad_de_sub[entero(r['subdelegacion_id'])]]
+        rid, vigente = entero(r['registro_patronal_id']), texto(r['estado']) == 'vigente'
+        if entero(r['patron_id']) is None:
+            if vigente:
+                G.reg_sin_patron[e].append(rid)
+        else:
+            G.reg_todos[e].append(rid)
+            if vigente:
+                G.reg_vigente[e].append(rid)
+    return filas
+
+
+def en_estado(d, e):
+    return d.get(e) or [x for v in d.values() for x in v]
+
+
+# ---------------------------------------------------------------------------------------------- un estado
+def generar_estado(k):
+    """Toda la historia de la población de un estado, con IDs locales (1, 2, …). Escribe sus CSV parciales."""
+    global R
+    estado = G.estados[k]
+    R = random.Random(f'{SEMILLA}:{estado}')
+    objetivo = G.objetivo[estado]
+    filas = defaultdict(list)
+    areas = G.areas
+    umfs, umf_acum = G.umf_estado[estado]
+    hospitales, altas = G.hgz_estado[estado], G.alta_estado.get(estado, [])
+    otros_estados = [x for x in G.estados if x != estado]
+    cache_dx, cache_sint, cache_med, cache_est = {}, {}, {}, {}
+
+    # ------------------------------------------------------------------ reglas clínicas
+    def apto_dx(i, sexo, e):
+        return (G.dx[i][3] is None or G.dx[i][3] == sexo) and G.dx[i][4] <= e <= G.dx[i][5]
+
+    def dx_de(cat, sexo, e):
+        clave = (cat, sexo, min(e, 100))
+        r = cache_dx.get(clave)
+        if r is None:
+            r = cache_dx[clave] = [i for i in G.dx_cat[cat]
+                                   if (G.dx[i][3] is None or G.dx[i][3] == sexo) and G.dx[i][4] <= e <= G.dx[i][5]]
+        return r
+
+    def sintomas_de(sistemas, gravedades, sexo, e):
+        clave = (sistemas, gravedades, sexo, min(e, 100))
+        r = cache_sint.get(clave)
+        if r is None:
+            r = cache_sint[clave] = [i for s in sistemas for g in gravedades for i in G.sint_idx[(s, g)]
+                                     if (G.sint[i][3] is None or G.sint[i][3] == sexo) and G.sint[i][4] <= e <= G.sint[i][5]]
+        return r
+
+    def clinica(info, d, contexto):
+        """Diagnóstico, motivo y síntomas de una atención, acordes a sexo, edad y padecimientos del paciente."""
+        e, s = edad(info['nac'], d), info['sexo']
+        dx, plan = None, None
+        if contexto == 'consulta':
+            activos = [x for x in info['cronicos'] if x[1] <= d]
+            ops = activos and [i for i in G.padec[R.choice(activos)[0]][1] if apto_dx(i, s, e)]
+            if ops and R.random() < 0.45:
+                dx, plan = R.choice(ops), 'cronico'
+            elif e < 6 and G.dx_nino_sano and R.random() < 0.35:
+                dx, plan = G.dx_nino_sano[0], 'nino'
+            elif s == 'M' and 18 <= e <= 40 and G.dx_prenatal and R.random() < 0.06:
+                dx, plan = R.choice(G.dx_prenatal), 'prenatal'
+        elif info['cronicos'] and R.random() < 0.25:
+            activos = [x for x in info['cronicos'] if x[1] <= d]
+            ops = activos and [i for i in G.padec[R.choice(activos)[0]][2] if apto_dx(i, s, e)]
+            if ops:
+                dx = R.choice(ops)                              # descompensación de su padecimiento
+        if dx is None:
+            cats, acum = G.cat_pesos[contexto]['nino' if e < 15 else 'adulto' if e < 60 else 'mayor']
+            for _ in range(8):
+                ops = dx_de(elegir(cats, acum), s, e)
+                if ops:
+                    dx = R.choice(ops)
+                    break
+            else:
+                dx = R.choice(dx_de('Síntomas y signos', s, e) or G.dx_cat['Síntomas y signos'])
+        return con_sintomas(dx, info, d, contexto, plan)
+
+    def con_sintomas(dx, info, d, contexto, plan=None):
+        e, s = edad(info['nac'], d), info['sexo']
+        texto_dx, cat = G.dx[dx][0], G.dx[dx][1]
+        gravedades = ('Leve', 'Moderada') if contexto == 'consulta' else ('Moderada', 'Grave')
+        sistemas = tuple(P.SISTEMAS_POR_CATEGORIA[cat])
+        ops = (sintomas_de(sistemas, gravedades, s, e) or sintomas_de(sistemas, ('Leve', 'Moderada', 'Grave'), s, e)
+               or sintomas_de(('General y Constitucional',), gravedades, s, e))
+        elegidos = R.sample(ops, min(len(ops), 3))
+        sint = [G.sint[i][0] for i in elegidos]
+        grav = G.sint[elegidos[0]][2] if elegidos else 'Leve'
+        if plan == 'nino' and G.sint_nino_sano is not None:
+            motivo, grav = G.sint[G.sint_nino_sano][0], 'Leve'
+        elif plan in ('cronico', 'prenatal') or cat == 'Factores que influyen':
+            motivo, grav = f'Control: {G.dx[dx][6]}', 'Leve'
+        else:
+            motivo = sint[0] if sint else G.dx[dx][6]
+        return dict(dx=texto_dx, cat=cat, motivo=motivo, sint=sint, plan=plan, grav=grav)
+
+    def texto_sintomas(c):
+        if c['plan'] in ('cronico', 'prenatal', 'nino') or c['cat'] == 'Factores que influyen':
+            return R.choice(P.CONTROL_FRASES)
+        s = [P.DURACION_EN_SINTOMA.sub('', x) for x in (c['sint'] or [c['motivo']])]
+        a, b, c3 = (s + s + s)[:3]
+        fijo = re.search(r'recurrente|Asintomático', ' '.join(s))
+        frases = [f for f in P.SINTOMAS_FRASES if not (fijo and '{d}' in f) and (len(s) >= 2 or '{b}' not in f)
+                  and (len(s) >= 3 or '{c}' not in f)]
+        f = R.choice(frases or ['{A}.'])
+        minus = (lambda x: x[0].lower() + x[1:] if x[:2] != x[:2].upper() else x)
+        return f.format(a=minus(a), b=minus(b), c=minus(c3), A=a, d=R.choice(P.DURACIONES))
+
+    def recomendaciones(c, e):
+        cat, plan = c['cat'], c['plan']
+        grupo = ('prenatal' if plan == 'prenatal' or cat == 'Embarazo' else 'nino' if e < 10
+                 else 'cronico' if plan == 'cronico' or cat in ('Enfermedades endocrinas', 'Enfermedades del sistema circulatorio')
+                 else 'trauma' if cat in ('Traumatismos', 'Enfermedades del sistema osteomuscular')
+                 else 'mental' if cat == 'Trastornos mentales' else 'general')
+        ops = P.RECOMENDACIONES[grupo] + P.RECOMENDACIONES['general'][:4]
+        return '. '.join(R.sample(ops, R.choice([1, 2, 2, 3]))) + '.'
+
+    def pronostico(grav):
+        ops, pesos = P.PRONOSTICOS[grav]
+        return R.choices(ops, pesos)[0]
+
+    # ------------------------------------------------------------------ hogares y personas
     personas = {}
-    asegurados = {}                                             # id -> calidad (parentesco_id)
-    beneficiarios = []                                          # (titular, persona, parentesco)
+    afil = defaultdict(list)                                    # asegurado -> [fila de afiliación]
+    calidad = {}                                                # asegurado -> clave de parentesco (OR, ES, PE, FA, VO)
+    registros = []
+    reg_de = defaultdict(list)                                  # beneficiario -> [fila]
+    titulares = set()
+    modalidad, parentesco = G.modalidad, G.parentesco
 
-    def persona(sexo, nac, ap1, ap2, hogar):
-        pid = len(personas) + 1
-        nom = R.choice(HOMBRES if sexo == 'H' else MUJERES)
-        d = hogar['dir']
-        filas['derechohabiente'].append((
-            pid, hogar['consultorio'], hogar['turno'], curp(nom, ap1, ap2, nac, sexo), nom, ap1, ap2, sexo, nac,
-            R.choice(estados), R.choices(['Activo', 'Baja'], [97, 3])[0], texto(d['calle']),
-            texto(d['numero_exterior']), texto(d['numero_interior']), texto(d['colonia']), cp(d['codigo_postal']),
-            texto(d['ciudad']), texto(d['municipio']), texto(d['estado'])))
-        if R.random() < 0.7:
-            filas['derechohabiente_telefono'].append((pid, telefono()))
-        personas[pid] = dict(sexo=sexo, nac=nac, nombre=f'{nom} {ap1}', hogar=hogar)
+    siguiente = [0]
+
+    def persona(sexo, nac, ap1, ap2, hogar, rol):
+        if len(personas) >= objetivo:
+            return None
+        siguiente[0] += 1
+        pid = siguiente[0]
+        nac = acotar_nacimiento(nac)
+        personas[pid] = dict(id=pid, sexo=sexo, nac=nac, nom=nombre_para(sexo, nac), ap1=ap1, ap2=ap2, hogar=hogar,
+                             rol=rol, muerte=None, cronicos=[])
         return pid
 
-    for _ in range(N_HOGARES):
-        u = R.choice(umf)
-        i = R.randrange(len(consultorios[(u, 1)]))
-        estado = texto(unidades[u]['estado'])
-        hogar = dict(umf=u, consultorio=consultorios[(u, 1)][i][0], medico=consultorios[(u, 1)][i][1],
-                     turno='Matutino' if R.random() < 0.6 else 'Vespertino',
-                     dir=R.choice(direcciones.get(estado) or todas_direcciones))
-        calidad = R.choices([1, 2, 3, 4, 5], [70, 10, 14, 3, 3])[0]
-        lo, hi = {1: (19, 64), 2: (16, 24), 3: (60, 85), 4: (25, 60), 5: (25, 60)}[calidad]
+    def afiliar(p, registro, mod, inicio, fin=None, baja=None, puesto=None):
+        if mod == modalidad['34'] and (baja is None or baja > date(2022, 11, 1)) and inicio < date(2022, 11, 1):
+            # trabajadoras del hogar: la clave 34 migró a la modalidad 10 en noviembre de 2022
+            afiliar(p, registro, mod, inicio, baja=date(2022, 11, 1), puesto=puesto)
+            mod, inicio = modalidad['10'], date(2022, 11, 1)
+        fila = [0, p, registro, mod, puesto, inicio, fin, baja]
+        afil[p].append(fila)
+
+    def puesto():
+        return elegir(P.PUESTOS, G.puestos_acum)
+
+    def trabajar(p, desde, hasta=None):
+        """Historial de empleos de desde a hasta (o al corte): cambios, huecos y a veces sin empleo al final."""
+        e = estado
+        t, abiertos = desde, set()
+        while t < (hasta or HOY):
+            fin = t + timedelta(days=int(R.expovariate(1 / 2600)) + 180)
+            if hasta and fin >= hasta:
+                fin = hasta
+            mod = R.choices([modalidad['10'], modalidad['13'], modalidad['14'], modalidad['34']], [88, 5, 3, 4])[0]
+            if fin >= HOY and R.random() < 0.93:                # empleo vigente: registro vigente, sin repetir
+                r = R.choice([x for x in en_estado(G.reg_vigente, e) if x not in abiertos] or en_estado(G.reg_vigente, e))
+                abiertos.add(r)
+                afiliar(p, r, mod, t, puesto=puesto())
+                otros = [x for x in en_estado(G.reg_vigente, e) if x not in abiertos]
+                if otros and R.random() < 0.05:                 # dos empleos a la vez
+                    r2 = R.choice(otros)
+                    abiertos.add(r2)
+                    afiliar(p, r2, modalidad['10'], fecha_entre(t, HOY - timedelta(days=30)), puesto=puesto())
+                return
+            fin = min(fin, HOY - timedelta(days=R.randrange(30, 400)))
+            if fin <= t:
+                return
+            afiliar(p, R.choice(en_estado(G.reg_todos, e)), mod, t, baja=fin, puesto=puesto())
+            if hasta and fin >= hasta:
+                return
+            t = fin + timedelta(days=0 if R.random() < 0.55 else R.randrange(30, 720))
+
+    def registrar(titular, b, clave_p, alta, fin=None):
+        alta = max(alta, min(a[5] for a in afil[titular]))      # desde que el titular está afiliado
+        if alta > HOY or (fin is not None and fin < alta):
+            return False
+        fila = [0, titular, b, parentesco[clave_p], alta, fin]
+        registros.append(fila)
+        reg_de[b].append(fila)
+        titulares.add(titular)
+        return True
+
+    def domicilio(u):
+        ops = G.dir_muni.get((estado, plano(texto(G.unidades[u]['municipio']) or ''))) or G.dir_estado.get(estado) \
+            or [d for v in G.dir_estado.values() for d in v]
+        calle, colonia, cpostal, ciudad, municipio, est = R.choice(ops)
+        numero = 'S/N' if R.random() < 0.03 else str(min(int(R.expovariate(1 / 350)) + 1, 9999))
+        interior = (R.choice(['A', 'B', 'C', '1', '2', '3', '4', '101', '102', '201', '202', '301']) if R.random() < 0.12
+                    else R.choice(['Depto ', 'Int. ', 'Casa ', 'Lote ']) + str(R.randrange(1, 40)) if R.random() < 0.05 else None)
+        return (calle, numero, interior, colonia, cpostal, ciudad, municipio, est)
+
+    def borrar(p):
+        del personas[p]
+        afil.pop(p, None)
+
+    while len(personas) < objetivo:
+        u = elegir(umfs, umf_acum)
+        i = R.randrange(len(G.consultorios[(u, 1)]))
+        hogar = dict(periodos=[[u, G.consultorios[(u, 1)][i], 'matutino' if R.random() < 0.6 else 'vespertino', None]],
+                     dir=domicilio(u))
+        otras = [x for x in umfs if x != u]
+        if R.random() < 0.15:                                   # se mudó: antes estaba en otra UMF (o consultorio) de su estado
+            u2 = R.choice(otras) if otras else u
+            hogar['periodos'][0][3] = fecha_entre(date(2003, 1, 1), date(2024, 12, 31))
+            hogar['periodos'].insert(0, [u2, R.choice(G.consultorios[(u2, 1)]), R.choice(['matutino', 'vespertino']), None])
+        calid = R.choices(['OR', 'ES', 'PE', 'FA', 'VO'], [66, 8, 18, 4, 4])[0]
+        lo, hi = {'OR': (19, 64), 'ES': (16, 24), 'PE': (60, 92), 'FA': (25, 70), 'VO': (25, 70)}[calid]
         sexo, nac = R.choice('HM'), nacimiento_con_edad(lo, hi)
-        ap1, ap2 = R.choice(APELLIDOS), R.choice(APELLIDOS)
-        titular = persona(sexo, nac, ap1, ap2, hogar)
-        asegurados[titular] = calidad
-        if calidad == 2:
+        ap1, ap2 = apellido(), apellido()
+        t = persona(sexo, nac, ap1, ap2, hogar, 'titular')
+        calidad[t] = calid
+        if calid == 'OR':
+            inicio = min(max(anios(nac, R.randint(17, 25)), date(1985, 1, 1)), HOY - timedelta(days=R.randrange(60, 400)))
+            trabajar(t, inicio)
+            if not afil[t]:                                     # recién contratado: su primer empleo sigue vigente
+                afiliar(t, R.choice(en_estado(G.reg_vigente, estado)), modalidad['10'], inicio, puesto=puesto())
+        elif calid == 'PE':
+            retiro = min(anios(nac, R.randint(60, 65)), HOY - timedelta(days=30))
+            trabajar(t, max(anios(nac, R.randint(17, 25)), date(1980, 1, 1)), retiro)
+            afiliar(t, R.choice(en_estado(G.reg_sin_patron, estado)), modalidad['10'], retiro, puesto='Pensionado')
+        elif calid == 'ES':
+            afiliar(t, R.choice(en_estado(G.reg_vigente, estado)), modalidad['32'],
+                    fecha_entre(max(anios(nac, 15), date(2010, 1, 1)), HOY - timedelta(days=60)), fin=date(2027, 7, 31),
+                    puesto='Estudiante')
+            continue                                            # el seguro facultativo no admite beneficiarios
+        elif calid == 'FA':
+            afiliar(t, R.choice(en_estado(G.reg_sin_patron, estado)), modalidad['33'],
+                    fecha_entre(max(anios(nac, 18), date(2001, 1, 1)), date(2025, 6, 30)))
+        else:
+            inicio = fecha_entre(max(anios(nac, 18), date(2000, 1, 1)), date(2025, 6, 30))
+            mod = R.choice(['35', '36', '38', '42', '43'] + (['44'] if inicio < date(2023, 12, 1) else []))
+            afiliar(t, R.choice(en_estado(G.reg_sin_patron, estado)), modalidad[mod], inicio)
+        if not afil[t]:
+            borrar(t)
             continue
-        e = edad(nac)
-        pareja_ap = R.choice(APELLIDOS)
-        if e >= 22 and R.random() < 0.55:
-            s = 'M' if sexo == 'H' else 'H'
-            p = persona(s, nacimiento_con_edad(max(18, e - 6), e + 6), pareja_ap, R.choice(APELLIDOS), hogar)
-            beneficiarios.append((titular, p, R.choices([6, 7, 8], [70, 27, 3])[0]))
-            if R.random() < 0.2 and edad(personas[p]['nac']) <= 64:
-                asegurados[p] = 1
-        if 22 <= e <= 60:
-            for _ in range(R.choices([0, 1, 2, 3], [30, 28, 28, 14])[0]):
-                ec = R.randrange(0, max(1, min(24, e - 18)))
-                h = persona(R.choice('HM'), nacimiento_con_edad(ec, ec), ap1, pareja_ap, hogar)
-                rel = 11 if R.random() < 0.02 and ec >= 16 else (9 if ec < 16 else 10)
-                beneficiarios.append((titular, h, rel))
-        if 25 <= e <= 55 and R.random() < 0.15:
+        # pareja
+        pareja = None
+        if edad(nac) >= 22 and R.random() < 0.6:
+            union = max(anios(nac, R.randint(20, 35)), date(1975, 1, 1))
+            if union < HOY:
+                s = 'M' if sexo == 'H' else 'H'
+                np_ = max(min(anios(nac, R.randint(-6, 6)) + timedelta(days=R.randrange(-150, 150)), anios(union, -18)), NAC_MIN)
+                pareja = persona(s, np_, apellido(), apellido(), hogar, 'pareja')
+                if pareja:
+                    separable = union + timedelta(days=700) < HOY - timedelta(days=30)     # la separación ya ocurrió
+                    fin = fecha_entre(union + timedelta(days=700), HOY - timedelta(days=30)) if separable and R.random() < 0.06 else None
+                    if registrar(t, pareja, R.choices(['CONY', 'CONC', 'UCIV'], [70, 27, 3])[0], union, fin):
+                        if R.random() < 0.3 and edad(personas[pareja]['nac']) <= 64:
+                            calidad[pareja] = 'OR'
+                            trabajar(pareja, max(anios(personas[pareja]['nac'], R.randint(18, 26)), date(1985, 1, 1)))
+                    else:
+                        borrar(pareja)
+                        pareja = None
+        # hijos: primer apellido del padre y segundo de la madre
+        if edad(nac) >= 20:
+            if sexo == 'H':
+                ap_hijo = (ap1, personas[pareja]['ap1'] if pareja else None)
+            else:
+                ap_hijo = (personas[pareja]['ap1'], ap1) if pareja else (ap1, ap2)
+            for _ in range(R.choices([0, 1, 2, 3, 4], [22, 28, 30, 14, 6])[0]):
+                nh = anios(nac, R.randint(18, 42)) + timedelta(days=R.randrange(365))
+                if nh > NAC_MAX:
+                    continue
+                if fuera_de_ventana(anios(nh, 16)) or fuera_de_ventana(anios(nh, 25)):
+                    nh -= timedelta(days=300)                   # que no cumpla 16 o 25 justo después del corte
+                hijo = persona(R.choice('HM'), nh, ap_hijo[0], ap_hijo[1] or apellido(), hogar, 'hijo')
+                if hijo is None:
+                    break
+                nh = personas[hijo]['nac']
+                # HIJO es «menor de 16»: vence la víspera de cumplirlos; ese día empieza, si sigue estudiando, HEST
+                if not registrar(t, hijo, 'HIJO', nh, anios(nh, 16) - timedelta(days=1)):
+                    borrar(hijo)
+                    continue
+                if anios(nh, 16) <= HOY and R.random() < 0.6:   # sigue estudiando: hijo estudiante hasta los 25
+                    fin = min(anios(nh, 25), anios(nh, R.randint(18, 25)))
+                    if fuera_de_ventana(fin):
+                        fin = HOY - timedelta(days=R.randrange(5, 120))
+                    registrar(t, hijo, 'HEST', anios(nh, 16), fin)
+                if edad(nh) >= 18 and R.random() < 0.5:          # ya trabaja: también es asegurado
+                    calidad[hijo] = 'OR'
+                    trabajar(hijo, max(anios(nh, R.randint(18, 25)), date(1985, 1, 1)))
+        # padre o madre
+        if edad(nac) >= 30 and R.random() < 0.12:
             s = R.choice('HM')
-            ep = min(95, e + R.randrange(22, 36))
-            p = persona(s, nacimiento_con_edad(ep, ep), ap1 if s == 'H' else ap2, R.choice(APELLIDOS), hogar)
-            beneficiarios.append((titular, p, 12 if s == 'H' else 13))
+            np_ = anios(nac, -R.randint(20, 38)) - timedelta(days=R.randrange(365))
+            if np_ >= NAC_MIN:
+                padre = persona(s, np_, ap1 if s == 'H' else ap2, apellido(), hogar, 'padre')
+                if padre and not registrar(t, padre, 'PADR' if s == 'H' else 'MADR', anios(nac, R.randint(25, 50))):
+                    borrar(padre)
 
-    filas['asegurado'] = [(p, c, nss()) for p, c in asegurados.items()]
-    filas['beneficiario'] = [(p,) for p in sorted({b for _, b, _ in beneficiarios})]
-
-    # ------------------------------------------------------------------ afiliaciones
-    reg_ooad, reg_conv, reg_uni = defaultdict(list), defaultdict(list), defaultdict(list)
+    # renumerar personas (se borraron algunas) conservando el orden
+    nuevo = {p: i for i, p in enumerate(sorted(personas), 1)}
+    personas = {nuevo[p]: dict(v, id=nuevo[p]) for p, v in personas.items()}
+    afil = defaultdict(list, {nuevo[p]: v for p, v in afil.items() if p in nuevo})
+    for p, lista in afil.items():
+        for f in lista:
+            f[1] = p
+    registros = [r for r in registros if r[1] in nuevo and r[2] in nuevo]
     for r in registros:
-        o = ooad_de_sub[entero(r['subdelegacion_id'])]
-        rid, pat = entero(r['registro_patronal_id']), entero(r['patron_id'])
-        if pat is None:
-            reg_conv[o].append(rid)
-        else:
-            reg_ooad[o].append(rid)
-            if pat <= 40:
-                reg_uni[o].append(rid)
-    planos = lambda d: [x for v in d.values() for x in v]  # noqa: E731
-    afil = defaultdict(list)                                    # asegurado -> [(id, inicio, baja)]
+        r[1], r[2] = nuevo[r[1]], nuevo[r[2]]
+    reg_de, reg_titular = defaultdict(list), defaultdict(list)  # beneficiario / asegurado -> [fila]
+    for r in registros:
+        reg_de[r[2]].append(r)
+        reg_titular[r[1]].append(r)
+    calidad = {nuevo[p]: c for p, c in calidad.items() if p in nuevo}
+    titulares = {nuevo[p] for p in titulares if p in nuevo}
+    assert len(personas) == objetivo, (estado, len(personas), objetivo)
 
-    def afiliar(p, registro, modalidad, inicio, fin=None, baja=None, puesto=None):
-        aid = len(filas['afiliacion']) + 1
-        filas['afiliacion'].append((aid, p, registro, modalidad, puesto, inicio, fin, baja))
-        afil[p].append((aid, inicio, baja))
-
-    for p, calidad in asegurados.items():
-        o = ooad_unidad(personas[p]['hogar']['umf'])
-        minimo = max(anios(personas[p]['nac'], 15), date(2000, 1, 1))
-        if calidad == 2:
-            afiliar(p, R.choice(reg_uni.get(o) or planos(reg_uni)), 4,
-                    fecha_entre(date(2024, 8, 1), date(2026, 8, 31)), fin=date(2027, 7, 31), puesto='Estudiante')
-        elif calidad in (3, 4, 5):
-            modalidad = {3: 1, 4: 5, 5: 11}[calidad]
-            afiliar(p, R.choice(reg_conv.get(o) or planos(reg_conv)), modalidad,
-                    fecha_entre(max(minimo, date(2015, 1, 1)), date(2025, 12, 31)))
-        else:
-            posibles = reg_ooad.get(o) or planos(reg_ooad)
-            mods, pesos = [1, 6, 8, 10], [85, 5, 5, 5]
-            inicio = fecha_entre(max(minimo, date(2012, 1, 1)), date(2025, 10, 31))
-            azar = R.random()
-            r1, r2 = R.sample(posibles, 2) if len(posibles) > 1 else (posibles[0], posibles[0])
-            if azar < 0.04:                                     # sin empleo vigente
-                afiliar(p, r1, 1, inicio, baja=fecha_entre(inicio, date(2026, 6, 30)), puesto=R.choice(PUESTOS))
-                continue
-            afiliar(p, r1, R.choices(mods, pesos)[0], inicio, puesto=R.choice(PUESTOS))
-            if azar < 0.16 and inicio - minimo > timedelta(days=400):   # empleo anterior
-                antes = fecha_entre(minimo, inicio - timedelta(days=200))
-                afiliar(p, r2, 1, antes, baja=fecha_entre(antes, inicio - timedelta(days=1)), puesto=R.choice(PUESTOS))
-            elif azar > 0.93 and r2 != r1:                              # dos empleos a la vez
-                afiliar(p, r2, 1, fecha_entre(inicio, date(2025, 11, 30)), puesto=R.choice(PUESTOS))
-
-    for titular, b, rel in beneficiarios:
-        nac = personas[b]['nac']
-        desde = max(min(a[1] for a in afil[titular]), nac)
-        alta_b = fecha_entre(desde, min(HOY, desde + timedelta(days=900)))
-        fin = {9: anios(nac, 16), 10: anios(nac, 25)}.get(rel)
-        if fin is not None and fin < alta_b:
-            fin = alta_b
-        rid = len(filas['registro_beneficiario']) + 1
-        filas['registro_beneficiario'].append((rid, titular, b, rel, alta_b, fin))
-
-    # ------------------------------------------------------------------ citas, urgencias, triage
-    hospitales_ooad = defaultdict(list)
-    for u in hgz:
-        hospitales_ooad[ooad_unidad(u)].append(u)
-    citas = []
-
-    def hospital_para(p):
-        return R.choice(hospitales_ooad.get(ooad_unidad(personas[p]['hogar']['umf'])) or hgz)
-
-    def momento(desde, hasta, todo_el_dia=False):
-        d = fecha_entre(desde, hasta)
-        h = R.randrange(24) if todo_el_dia else R.randrange(8, 20)
-        return datetime(d.year, d.month, d.day, h, R.choice([0, 15, 30, 45]))
-
+    # ------------------------------------------------------------------ defunciones planeadas
     for p, info in personas.items():
-        desde = max(date(2025, 12, 1), info['nac'] + timedelta(days=1))
-        if desde > HOY:
+        if p in titulares:
+            continue                                            # nadie deja beneficiarios sin titular
+        anio = info['nac'].year
+        prob = 0.7 if anio < 1937 else 0.5 if anio < 1946 else 0.25 if anio < 1957 else 0.08 if anio < 1967 else 0.012
+        if R.random() >= prob:
             continue
-        for _ in range(R.choices([0, 1, 2, 3, 4, 6], [18, 24, 24, 18, 11, 5])[0]):
-            e, sexo = edad(info['nac']), info['sexo']
-            if R.random() < 0.18:
-                u = hospital_para(p)
-                area = 10 if e < 15 and 10 in areas[u] else 9
-                cons = R.choice(consultorios[(u, area)]) if consultorios.get((u, area)) else None
-                if cons is None:
-                    medico = R.choice(medicos_unidad[u])
-                    cons = (None, medico)
-                fh = momento(desde, HOY - timedelta(days=1), todo_el_dia=True)
-                tipo, motivo = 'urgencia', R.choice(por_gravedad[R.choice(['Moderada', 'Grave'])])
+        desde = max(INICIO, anios(info['nac'], 70 if anio < 1957 else 1), *(r[4] + timedelta(days=30) for r in reg_de[p]),
+                    *(a[5] + timedelta(days=30) for a in afil[p]))
+        if desde < HOY - timedelta(days=30):
+            info['muerte'] = fecha_entre(desde, HOY - timedelta(days=5))
+    for p, info in personas.items():                            # la defunción cierra afiliación y registros
+        d = info['muerte']
+        if d is None:
+            continue
+        for a in afil[p]:
+            if a[7] is None or a[7] > d:
+                a[7] = d
+        for r in reg_de[p]:
+            if r[5] is None or r[5] > d:
+                r[5] = d
+
+    # ------------------------------------------------------------------ padecimientos crónicos
+    for p, info in personas.items():
+        tope = info['muerte'] or HOY
+        e = edad(info['nac'], tope)
+        g = 0 if e < 15 else 1 if e < 40 else 2 if e < 60 else 3
+        for idx, (_, _, _, emin, (i0, i1), probs, sexo) in enumerate(G.padec):
+            if e < emin or (sexo and sexo != info['sexo']) or R.random() >= probs[g]:
+                continue
+            inicio = anios(info['nac'], min(max(R.randint(i0, i1), emin), e))
+            info['cronicos'].append((idx, min(inicio + timedelta(days=R.randrange(365)), tope)))
+
+    # ------------------------------------------------------------------ cobertura (días con derecho)
+    def propios(p):
+        return unir([[a[5], min(a[7] - timedelta(days=1) if a[7] else FIN_ABIERTO, a[6] or FIN_ABIERTO)] for a in afil.get(p, [])])
+
+    cob_propia = {p: propios(p) for p in personas}
+    cobertura = {}
+    for p, info in personas.items():
+        tramos = list(cob_propia[p])
+        for r in reg_de[p]:
+            tramos += cruzar([[r[4], r[5] or FIN_ABIERTO]], cob_propia[r[1]])
+        tope = info['muerte'] - timedelta(days=1) if info['muerte'] else FIN_ABIERTO
+        cobertura[p] = cruzar(unir(tramos), [[info['nac'], tope]])
+    inicios_cob = {p: [a for a, _ in c] for p, c in cobertura.items()}
+
+    def cubierto(p, d):
+        tramos = cobertura[p]
+        i = bisect.bisect_right(inicios_cob[p], d) - 1
+        return i >= 0 and d <= tramos[i][1]
+
+    def vigentes(p, dia):
+        return [a for a in afil.get(p, []) if a[5] <= dia and (a[7] is None or a[7] > dia) and (a[6] is None or a[6] >= dia)]
+
+    # ------------------------------------------------------------------ adscripción
+    adscripciones = defaultdict(list)
+    for p, info in personas.items():
+        entrada = [r[4] for r in reg_de[p]] + [a[5] for a in afil.get(p, [])]
+        desde, hasta = (cobertura[p][0][0] if cobertura[p] else min(entrada)), info['muerte']
+        periodos = info['hogar']['periodos']
+        for k2, (u, (cons, _), turno, cambio) in enumerate(periodos):
+            fin_periodo = periodos[k2 + 1][3] - timedelta(days=1) if k2 + 1 < len(periodos) else None
+            ini = max(desde, cambio or desde)
+            fin = min(x for x in (fin_periodo, hasta) if x) if (fin_periodo or hasta) else None
+            if fin is not None and fin < ini:
+                continue
+            adscripciones[p].append([0, p, cons, turno, ini, fin])
+
+    def adscrito(p, d):
+        """UMF, consultorio (plaza) de p ese día."""
+        for u, cons, _, cambio in reversed(personas[p]['hogar']['periodos']):
+            if cambio is None or d >= cambio:
+                return u, cons
+        return personas[p]['hogar']['periodos'][0][0], personas[p]['hogar']['periodos'][0][1]
+
+    # ------------------------------------------------------------------ citas
+    citas, agenda = [], set()
+    episodios = defaultdict(list)                               # asegurado -> [[inicio, fin, ramo]]
+
+    def agendar(p, medico, d, todo_el_dia=False, hora=None):
+        if hora is None:
+            hora = R.randrange(24) if todo_el_dia else R.randrange(8, 20)
+        t = datetime(d.year, d.month, d.day, hora, R.choice([0, 15, 30, 45]))
+        ultimo = datetime(d.year, d.month, d.day, 23 if todo_el_dia else 19, 45)
+        while t <= ultimo:
+            if (medico, t) not in agenda and (p, t) not in agenda:
+                agenda.add((medico, t))
+                agenda.add((p, t))
+                return t
+            t += timedelta(minutes=15)
+        return None
+
+    def nueva_cita(p, u, area, cons, medico, fh, tipo, estado_c, clin):
+        c = dict(p=p, u=u, area=area, cons=cons, medico=medico, fh=fh, tipo=tipo, estado=estado_c, **clin)
+        citas.append(c)
+        return c
+
+    def medico_de(u, area, d):
+        if G.consultorios.get((u, area)):
+            cid, pl = R.choice(G.consultorios[(u, area)])
+            return cid, quien(pl, d)
+        return None, quien(R.choice(G.plazas_medico[u]), d)
+
+    def permitida(area, sexo, e):
+        return (area != 14 or e < 16) and (area != 16 or (sexo == 'M' and e >= 12))
+
+    def consulta(p, d):
+        """Medicina familiar en su UMF o, a veces, especialidad en un hospital de su estado (según el diagnóstico)."""
+        info = personas[p]
+        e = edad(info['nac'], d)
+        clin = clinica(info, d, 'consulta')
+        if R.random() < 0.18 and clin['plan'] != 'nino':
+            u2 = R.choice(altas) if altas and R.random() < 0.15 else R.choice(hospitales)
+            ops = [a for a in G.especialidades[u2] if permitida(a, info['sexo'], e)]
+            if ops:
+                prefer = [a for a in ((14,) if e < 16 else P.AREA_ESPECIALIDAD.get(clin['cat'], (12,))) if a in ops]
+                area = prefer[0] if prefer and R.random() < 0.8 else R.choice(ops)
+                return ('especialidad', u2, area, *medico_de(u2, area, d), clin)
+        u, (cid, pl) = adscrito(p, d)
+        return ('medicina_familiar', u, 1, cid, quien(pl, d), clin)
+
+    def urgencia_en(p, d, todo_el_dia=True, hora=None, clin=None):
+        u = R.choice(hospitales)
+        area = 10 if edad(personas[p]['nac'], d) < 15 and 10 in areas[u] else 9
+        cid, medico = medico_de(u, area, d)
+        fh = agendar(p, medico, d, todo_el_dia, hora)
+        if fh:
+            return nueva_cita(p, u, area, cid, medico, fh, 'urgencia', 'atendida', clin or clinica(personas[p], d, 'urgencia'))
+        return None
+
+    def incapacitar(c):
+        p, d = c['p'], c['fh'].date()
+        if calidad.get(p) not in ('OR', 'VO') or not 18 <= edad(personas[p]['nac'], d) <= 65 or not vigentes(p, d):
+            return
+
+        def choca(ini, dias, propio=None):
+            fin = ini + timedelta(days=dias - 1)
+            return any(x is not propio and x[0] <= fin and ini <= x[1] for x in episodios[p])
+
+        previo = max((x for x in episodios[p] if x[1] < d), key=lambda x: x[1], default=None)
+        recaida = previo and previo[2] == 'RT' and 15 <= (d - previo[1]).days <= 180 and R.random() < 0.4
+        if not recaida and R.random() > P_INCAPACIDAD:
+            return
+        obligatoria = any(a[3] in G.obligatorias for a in vigentes(p, d))
+        if recaida:
+            tipo, ramo = 'REC', 'RT'                            # reagudización de un riesgo de trabajo dado de alta
+        elif personas[p]['sexo'] == 'M' and edad(personas[p]['nac'], d) <= 45 and R.random() < 0.15:
+            tipo, ramo = 'INI', 'MAT'
+        elif obligatoria and R.random() < 0.14:
+            tipo, ramo = 'INI', 'RT'                            # riesgo de trabajo: solo régimen obligatorio
+        else:
+            tipo, ramo = 'INI', 'EG'
+        dias = R.choice([42, 84]) if ramo == 'MAT' else R.randrange(7, 46) if ramo == 'RT' else R.choice([1, 2, 3, 3, 5, 7, 14, 28])
+        if choca(d, dias) or (personas[p]['muerte'] and d + timedelta(days=dias) >= personas[p]['muerte']):
+            return
+        e = edad(personas[p]['nac'], d)
+        if ramo == 'RT':                                        # el diagnóstico es la lesión del accidente
+            c.update(con_sintomas(R.choice(dx_de('Traumatismos', personas[p]['sexo'], e) or G.dx_trauma), personas[p], d,
+                                  'consulta'))
+            c['plan'] = 'trabajo'
+        elif ramo == 'MAT' and G.dx_prenatal:
+            c.update(con_sintomas(R.choice(G.dx_prenatal), personas[p], d, 'consulta', 'prenatal'))
+        c['incap'] = (tipo, ramo, d, dias)
+        episodio = [d, d + timedelta(days=dias - 1), ramo]
+        episodios[p].append(episodio)
+        while ramo != 'MAT' and R.random() < 0.3:               # subsecuente: seguimiento al día siguiente del fin
+            dia = episodio[1] + timedelta(days=1)
+            dias = R.randrange(7, 31) if ramo == 'RT' else R.choice([3, 5, 7, 14])
+            if (dia >= HOY or not cubierto(p, dia) or not vigentes(p, dia) or choca(dia, dias, episodio)
+                    or (personas[p]['muerte'] and dia + timedelta(days=dias) >= personas[p]['muerte'] - timedelta(days=15))):
+                break
+            u, (cid, pl) = adscrito(p, dia)
+            medico = quien(pl, dia)
+            fh = agendar(p, medico, dia, hora=R.randrange(8, 12))
+            if fh is None:
+                break
+            clin = dict(c, motivo='Seguimiento de incapacidad temporal')
+            clin = {k2: clin[k2] for k2 in ('dx', 'cat', 'motivo', 'sint', 'plan', 'grav')}
+            s = nueva_cita(p, u, 1, cid, medico, fh, 'medicina_familiar', 'atendida', clin)
+            s['incap'] = ('SUB', ramo, dia, dias)
+            episodio[1] = dia + timedelta(days=dias - 1)
+
+    def tasa(e, sexo):
+        """Consultas al año por edad (antes de ESCALA_CITAS)."""
+        return (8 if e < 1 else 4 if e < 5 else 1.5 if e < 15 else (2.2 if sexo == 'M' else 1.4) if e < 45
+                else 3 if e < 65 else 4.5)
+
+    terminal = {}                                               # persona -> 'urgencia' | 'hospital'
+    for p, info in personas.items():
+        d_muerte = info['muerte']
+        tope = HOY - timedelta(days=1)
+        if d_muerte:
+            tope = min(tope, d_muerte - timedelta(days=1))
+            if R.random() < 0.4 and cubierto(p, d_muerte - timedelta(days=14)):
+                terminal[p] = R.choice(['urgencia', 'hospital'])
+                tope = d_muerte - timedelta(days=15)            # nada más en sus últimas dos semanas
+        extra = 1 + 0.25 * len(info['cronicos'])                # los enfermos crónicos consultan más
+        for a, b in cobertura[p]:
+            a, b = max(a, INICIO, info['nac'] + timedelta(days=1)), min(b, tope)
+            for anio in range(a.year, b.year + 1) if a <= b else ():
+                ini, fin = max(a, date(anio, 1, 1)), min(b, date(anio, 12, 31))
+                medio = ini + (fin - ini) / 2
+                n = poisson(tasa(edad(info['nac'], medio), info['sexo']) * extra * ESCALA_CITAS * ((fin - ini).days + 1) / 365.25)
+                for _ in range(n):
+                    d = fecha_entre(ini, fin)
+                    if R.random() < 0.15:
+                        c = urgencia_en(p, d)
+                    else:
+                        tipo, u, area, cid, medico, clin = consulta(p, d)
+                        fh = agendar(p, medico, d)
+                        c = fh and nueva_cita(p, u, area, cid, medico, fh, tipo,
+                                              R.choices(['atendida', 'cancelada', 'no_asistio'], [88, 5, 7])[0], clin)
+                    if c and c['estado'] == 'atendida':
+                        incapacitar(c)
+        if p in terminal:                                       # último episodio: urgencias o urgencias + hospital
+            llegada = d_muerte - timedelta(days=1 if terminal[p] == 'urgencia' else R.randrange(2, 13))
+            c = None
+            if cubierto(p, llegada):
+                clin = clinica(info, llegada, 'urgencia')
+                c = (urgencia_en(p, llegada, hora=R.randrange(16, 23), clin=clin) if terminal[p] == 'urgencia'
+                     else urgencia_en(p, llegada, clin=clin))
+            if c:
+                c['terminal'] = terminal[p]
             else:
-                tipo = 'consulta'
-                u, area = info['hogar']['umf'], 1
-                cons = (info['hogar']['consultorio'], info['hogar']['medico'])
-                if R.random() < 0.18:
-                    u2 = hospital_para(p) if R.random() < 0.85 else R.choice(alta)
-                    ops = [a for (x, a) in consultorios if x == u2 and a not in (1, 9)
-                           and (a != 14 or e < 16) and (a != 16 or (sexo == 'M' and e >= 12))]
-                    if ops:
-                        u, area = u2, R.choice(ops)
-                        cons = R.choice(consultorios[(u, area)])
-                fh = momento(desde, date(2026, 12, 31))
-                motivo = R.choice(por_gravedad['Leve'] + por_gravedad['Moderada'])
-            if fh > AHORA:
-                estado = 'programada'
-            elif tipo == 'urgencia':
-                estado = 'atendida'
-            else:
-                estado = R.choices(['atendida', 'cancelada', 'no asistió'], [86, 6, 8])[0]
-            citas.append(dict(p=p, u=u, area=area, cons=cons[0], medico=cons[1], fh=fh, tipo=tipo,
-                              estado=estado, motivo=motivo))
-    citas.sort(key=lambda c: c['fh'])
+                del terminal[p]
+        if not d_muerte and cubierto(p, HOY) and R.random() < 0.15:  # una cita programada a futuro
+            d = fecha_entre(HOY, HOY + timedelta(days=HORIZONTE))
+            tipo, u, area, cid, medico, clin = consulta(p, d)
+            fh = agendar(p, medico, d)
+            if fh:
+                nueva_cita(p, u, area, cid, medico, fh, tipo, 'programada', clin)
+    agenda = None
+
+    citas.sort(key=lambda c: (c['fh'], c['p']))
+    citas_de = defaultdict(list)
     for i, c in enumerate(citas, 1):
         c['id'] = i
-        filas['cita'].append((i, c['p'], areas[c['u']][c['area']], c['cons'], c['medico'], c['fh'], c['tipo'],
-                              c['motivo'], c['estado']))
+        citas_de[c['p']].append(c)
 
-    def vitales(p, grave=False):
-        e = edad(personas[p]['nac'])
-        talla = round(R.uniform(50, 70) if e < 1 else 75 + e * 6.3 + R.uniform(-6, 6) if e < 15
-                      else R.gauss(171 if personas[p]['sexo'] == 'H' else 158, 6), 1)
+    # ------------------------------------------------------------------ urgencias y triage
+    def glasgow(lo, hi):
+        total, partes = R.randint(lo, hi), [4, 5, 6]
+        while sum(partes) > total:
+            k3 = R.choice([i for i in range(3) if partes[i] > 1])
+            partes[k3] -= 1
+        return tuple(partes)
+
+    def rango(rs, decimales=0):
+        a, b = R.choice(rs)
+        return round(R.uniform(a, b), decimales) if decimales else R.randint(int(a), int(b))
+
+    def tallas(p, cuando):
+        e = edad(personas[p]['nac'], cuando)
+        cm = (R.uniform(50, 70) if e < 1 else 75 + e * 6.3 + R.uniform(-6, 6) if e < 15
+              else R.gauss(171 if personas[p]['sexo'] == 'H' else 158, 6) - (4 if e >= 70 else 0))
+        talla = round(min(max(cm, 45), 200) / 100, 2)
         imc = R.uniform(15, 20) if e < 12 else R.uniform(19, 34)
-        peso = round(imc * (talla / 100) ** 2, 2)
-        ta = f'{R.randrange(95, 160 if grave else 135)}/{R.randrange(60, 100 if grave else 88)}'
-        return dict(peso=peso, talla=talla, ta=ta, temp=round(R.uniform(36.0, 39.5 if grave else 37.4), 1),
-                    fc=R.randrange(60, 125 if grave else 95), glu=R.randrange(70, 220 if grave else 125),
-                    sat=R.randrange(86 if grave else 94, 101))
+        return round(imc * talla ** 2, 2), talla
 
-    hosp_candidatas = []
+    def vitales_triage(p, cuando, color):
+        """Uno o dos signos en el rango que define el color (triage_niveles.xlsx); el resto, normales."""
+        normal, propio = TRIAGE['azul'], TRIAGE[color]
+        clave_ = R.sample(['sat', 'fc', 'pas', 'temp', 'glu'], 1 if color in ('azul', 'verde') else 2)
+        v = {k3: (propio if k3 in clave_ else normal)[k3] for k3 in ('sat', 'fc', 'pas', 'temp', 'glu')}
+        pas = rango(v['pas'])
+        peso, talla = tallas(p, cuando)
+        return dict(peso=peso, talla=talla, ta=f'{pas}/{max(30, pas - R.randint(30, 60))}', temp=rango(v['temp'], 1),
+                    fc=rango(v['fc']), glu=rango(v['glu']), sat=rango(v['sat']), glasgow=glasgow(*propio['glasgow']))
+
+    def vitales(p, cuando, cronico=False):
+        peso, talla = tallas(p, cuando)
+        pas = R.randrange(95, 150 if cronico else 135)
+        return dict(peso=peso, talla=talla, ta=f'{pas}/{R.randrange(60, min(pas - 20, 95))}',
+                    temp=round(R.uniform(36.0, 37.4), 1), fc=R.randrange(60, 95),
+                    glu=R.randrange(90, 220) if cronico and R.random() < 0.5 else R.randrange(70, 125), sat=R.randrange(94, 101))
+
+    hosp_candidatas, forzadas = [], set()
     for c in citas:
         if c['tipo'] != 'urgencia':
             continue
-        destino = R.choices(['domicilio', 'hospitalización', 'traslado', 'alta voluntaria'], [78, 15, 4, 3])[0]
+        p = c['p']
+        color = R.choices(COLORES, COLOR_POR_GRAVEDAD[c['grav']])[0]
+        destino = R.choices(['alta_domicilio', 'hospitalizacion', 'traslado', 'alta_voluntaria'],
+                            [40, 45, 10, 5] if color in ('rojo', 'naranja') else [85, 9, 3, 3])[0]
         egreso = c['fh'] + timedelta(hours=R.randrange(2, 11))
-        c['egreso_urg'] = egreso
-        filas['urgencia'].append((c['id'], egreso, destino))
-        color = R.choices(['Rojo', 'Naranja', 'Amarillo', 'Verde', 'Azul'], [5, 13, 40, 34, 8])[0]
+        if c.get('terminal') == 'urgencia':                     # fallece en urgencias al día siguiente de llegar
+            color, destino = 'rojo', 'defuncion'
+            egreso = datetime.combine(personas[p]['muerte'], datetime.min.time()) + timedelta(hours=R.randrange(0, 8))
+        elif c.get('terminal') == 'hospital':
+            color, destino = R.choice(['rojo', 'naranja']), 'hospitalizacion'
+            forzadas.add(c['id'])
+        elif egreso > AHORA:                                    # sigue en urgencias a la fecha de corte
+            c['estado'], egreso, destino = 'en_atencion', None, None
+        c['egreso_urg'], c['destino'], c['color'] = egreso, destino, color
         niveles = [color]
-        if color in ('Amarillo', 'Verde') and R.random() < 0.1:      # reclasificación: empeora
-            niveles.append('Naranja' if color == 'Amarillo' else 'Amarillo')
-        for n, col in enumerate(niveles, 1):
-            ini = c['fh'] + timedelta(minutes=5 + (n - 1) * 40)
-            v = vitales(c['p'], col in ('Rojo', 'Naranja'))
-            glasgow = (4, 5, 6) if col != 'Rojo' else (R.randrange(1, 4), R.randrange(1, 5), R.randrange(2, 6))
-            filas['triage'].append((c['id'], n, col, c['motivo'], ini, ini + timedelta(minutes=R.randrange(3, 12)),
-                                    v['talla'], v['peso'], v['temp'], v['ta'], v['fc'], v['glu'], v['sat'], *glasgow))
-        if destino == 'hospitalización':
+        if color in ('amarillo', 'verde') and R.random() < 0.1:  # reclasificación: empeora
+            niveles.append('naranja' if color == 'amarillo' else 'amarillo')
+        for n, col in enumerate(niveles):
+            ini = c['fh'] + timedelta(minutes=5 + n * 40)
+            v = vitales_triage(p, c['fh'].date(), col)
+            filas['triage'].append((len(filas['triage']) + 1, c['id'], ini, ini + timedelta(minutes=R.randrange(3, 12)),
+                                    c['motivo'], col, *v['glasgow'], v['peso'], v['talla'], v['ta'], v['temp'], v['fc'],
+                                    v['glu'], v['sat']))
+        if destino == 'hospitalizacion':
             hosp_candidatas.append((c, egreso))
-    programadas = [c for c in citas if c['tipo'] == 'consulta' and c['estado'] == 'atendida' and c['u'] in hgz + alta]
-    for c in R.sample(programadas, min(70, len(programadas))):
-        hosp_candidatas.append((c, c['fh'] + timedelta(hours=3)))
+    hospitales_con_cama = set(hospitales) | set(altas)
+    for c in citas:
+        if c['tipo'] == 'especialidad' and c['estado'] == 'atendida' and c['u'] in hospitales_con_cama and R.random() < 0.025:
+            hosp_candidatas.append((c, c['fh'] + timedelta(hours=3)))
+
+    # ------------------------------------------------------------------ hospitalización
+    camas = defaultdict(list)                                   # area_unidad -> [[cama, fin de su último uso]]
+    numero_cama = defaultdict(int)
+
+    def nueva_cama(au, censable):
+        cid = len(filas['cama']) + 1
+        numero_cama[au] += 1
+        n = numero_cama[au]
+        filas['cama'].append([cid, au, f'C-{n:03d}', f'Sala {1 + (n - 1) // 6}', censable, 'disponible'])
+        return cid
+
+    def ocupar(au, ini, fin, excluir=None):
+        """Las camas se ocupan en orden de llegada: una cama sirve si su último uso ya terminó."""
+        for par in camas[au]:
+            if par[0] != excluir and par[1] is not None and par[1] <= ini:
+                par[1] = fin
+                return par[0]
+        cid = nueva_cama(au, True)
+        camas[au].append([cid, fin])
+        return cid
+
+    def asignar(iid, cama, ini, fin, motivo=None):
+        filas['asigna'].append((len(filas['asigna']) + 1, iid, cama, ini, fin, motivo))
+
+    for u in hospitales:                                        # camas de urgencias, no censables
+        for _ in range(2 + int(G.pob_hospital.get(u, 0) // 20000)):
+            nueva_cama(areas[u][9], False)
+
+    ocupado_paciente = defaultdict(list)
+
+    def libre(intervalos, ini, fin):
+        f = fin or datetime.max
+        return all(f <= a or ini >= (b or datetime.max) for a, b in intervalos)
+
+    for c, ingreso in sorted(hosp_candidatas, key=lambda x: (x[1], x[0]['id'])):
+        u, p = c['u'], c['p']
+        e = edad(personas[p]['nac'], ingreso.date())
+        ops = [a for a in AREAS_HOSPITAL if a in areas[u] and permitida(a, personas[p]['sexo'], e)]
+        if e < 16 and 14 in ops:
+            ops = [14]
+        if c['id'] in forzadas:                                 # termina en defunción
+            fin = datetime.combine(personas[p]['muerte'], datetime.min.time()) + timedelta(hours=R.randrange(1, 23))
+        else:
+            fin = ingreso + timedelta(days=R.choices([1, 2, 3, 5, 8, 12], [28, 25, 20, 15, 8, 4])[0], hours=R.randrange(8))
+            if fin >= AHORA:
+                fin = None
+            muere = personas[p]['muerte']
+            if (not ops or ingreso >= AHORA or (muere and (fin or AHORA).date() >= muere) or not libre(ocupado_paciente[p], ingreso, fin)
+                    or any(x is not c and ingreso <= x['fh'] <= (fin or AHORA) for x in citas_de[p])):
+                if c.get('destino') == 'hospitalizacion':       # no se pudo internar: se va a su casa
+                    c['destino'] = 'alta_domicilio'
+                continue
+        if not ops:
+            ops = [a for a in AREAS_HOSPITAL if a in areas[u]]
+        prefer = [a for a in P.AREA_HOSPITAL.get(c['cat'], (12,)) if a in ops]
+        area_h = prefer[0] if prefer and R.random() < 0.8 else R.choice(ops)
+        ocupado_paciente[p].append((ingreso, fin))
+        iid = len(filas['ingreso']) + 1
+        if c['tipo'] == 'urgencia':
+            via = 'urgencias'
+        else:                                                   # traslado: llega referido de otra unidad
+            via = R.choices(['programado', 'consulta_externa', 'traslado'], [45, 40, 15])[0]
+        filas['ingreso'].append((iid, c['id'], ingreso, via, c['motivo'], c['dx']))
+        au = areas[u][area_h]
+        if fin and fin - ingreso > timedelta(days=3) and R.random() < 0.2:      # cambio de cama
+            medio = (ingreso + (fin - ingreso) / 2).replace(second=0, microsecond=0)
+            c1 = ocupar(au, ingreso, medio)
+            asignar(iid, c1, ingreso, medio, R.choice(P.MOTIVOS_CAMBIO_CAMA))
+            asignar(iid, ocupar(au, medio, fin, excluir=c1), medio, fin)
+        else:
+            asignar(iid, ocupar(au, ingreso, fin), ingreso, fin)
+        equipo = R.sample(G.plazas_medico[u], min(len(G.plazas_medico[u]), R.randrange(1, 4)))
+        for k3, pl in enumerate(equipo):
+            filas['medico_trata'].append((len(filas['medico_trata']) + 1, iid, quien(pl, ingreso.date()),
+                                          'tratante' if k3 == 0 else R.choice(['residente', 'interconsultante']), ingreso, fin))
+        if fin:
+            if c['id'] in forzadas:
+                tipo, condicion, indicaciones, recibe = 'defuncion', 'fallecido', None, 'Familiar responsable (ficticio)'
+            elif R.random() < 0.015:
+                tipo, condicion, indicaciones, recibe = 'fuga', R.choice(['estable', 'delicado']), None, None
+            else:
+                tipo = R.choices(['curacion', 'mejoria', 'alta_voluntaria', 'traslado'], [35, 55, 5, 5])[0]
+                condicion = (R.choice(['delicado', 'grave']) if tipo == 'traslado'
+                             else 'estable' if tipo == 'alta_voluntaria' else R.choice(['mejorado', 'estable']))
+                indicaciones = '; '.join(R.sample(P.INDICACIONES_EGRESO, R.randrange(1, 4)))
+                recibe = 'El propio paciente' if e >= 18 and R.random() < 0.5 else 'Familiar responsable (ficticio)'
+            filas['egreso'].append((len(filas['egreso']) + 1, iid, fin, tipo, c['dx'], condicion, indicaciones, recibe))
+
+    ocupadas = {a[2] for a in filas['asigna'] if a[4] is None}
+    for fila in filas['cama']:
+        fila[5] = 'ocupada' if fila[0] in ocupadas else R.choices(['disponible', 'mantenimiento', 'bloqueada'], [94, 4, 2])[0]
+
+    for c in citas:                                             # ya con su estado y destino definitivos
+        filas['cita'].append((c['id'], c['p'], areas[c['u']][c['area']], c['cons'], c['medico'], c['fh'], c['tipo'],
+                              c['motivo'], c['estado']))
+        if c['tipo'] == 'urgencia':
+            filas['urgencia'].append((c['id'], c['egreso_urg'], c['destino']))
+
+    def muerte_dt(p):
+        return datetime.combine(personas[p]['muerte'], datetime.min.time()) if personas[p]['muerte'] else datetime.max
 
     # ------------------------------------------------------------------ farmacia
-    farmacia_de = {}
-    unidades_farmacia = sorted(set(umf) | {u for u in unidades if nivel(u) >= 2})
-    surtido = {}
-    for u in unidades_farmacia:
-        fid = len(filas['farmacia']) + 1
-        farmacia_de[u] = fid
-        filas['farmacia'].append((fid, u, f"Farmacia {texto(unidades[u]['nombre'])}",
-                                  '24 horas' if nivel(u) >= 2 else 'Lunes a viernes 08:00-20:00'))
-        surtido[fid] = sorted(R.sample(sorted(medicamentos), 60 if nivel(u) == 1 else 120))
-        filas['farmacia_medicamento'] += [(fid, m) for m in surtido[fid]]
+    def medicamentos(cie, cat, e, fid, urgente):
+        clave = (cie, cat, e < 12, fid, urgente)
+        r = cache_med.get(clave)
+        if r is None:
+            surt = G.surtido[fid]
+            propios = P.por_clave(P.MEDICAMENTOS_POR_CLAVE, cie)
+            lista = list(dict.fromkeys((propios if propios is not None else G.med_cat.get(cat, [])) + (G.med_urg if urgente else [])))
+            base = [m for m in lista if m in G.med and m in surt and G.med[m][2] != 'intravenosa']
+            if e < 12:
+                ped = [m for m in base if re.search(r'(?i)suspensi|soluci[oó]n oral|jarabe|supositorio|nebulizar|crema|ótica|oftálmica', G.med[m][1])]
+                base = ped or base
+            r = cache_med[clave] = base if (base or propios == []) else sorted(m for m in surt if G.med[m][2] == 'oral')
+        return r
+
+    def dosis(m, e):
+        nombre, pres = G.med[m][0].lower(), G.med[m][1].lower()
+        if 'insulina' in nombre:
+            return f'{R.randrange(6, 41)} UI'
+        if 'enoxaparina' in nombre:
+            return '40 mg'
+        if re.search(r'tableta|comprimido|gragea', pres):
+            return '1/2 tableta' if e < 12 else R.choices(['1 tableta', '2 tabletas', '1/2 tableta'], [85, 8, 7])[0]
+        if 'cápsula' in pres:
+            return '1 cápsula'
+        if 'polvo' in pres:
+            return '1 sobre disuelto en agua'
+        if re.search(r'suspensión oral|solución oral|jarabe', pres):
+            return f'{R.choice(["2.5", "5", "7.5"])} mL' if e < 12 else R.choice(['10 mL', '15 mL', '5 mL'])
+        if 'nebulizar' in pres:
+            return '1 nebulización'
+        if re.search(r'aerosol|inhalación', pres):
+            return R.choice(['2 disparos', '1 disparo', '2 inhalaciones'])
+        if 'oftálmica' in pres:
+            return '1 gota en cada ojo'
+        if 'ótica' in pres:
+            return '3 gotas en el oído afectado'
+        if re.search(r'crema|gel|pasta', pres):
+            return 'Capa delgada en la zona afectada'
+        if 'supositorio' in pres:
+            return '1 supositorio'
+        if 'polvo' in pres:
+            return '1 sobre disuelto en agua'
+        return '1 ampolleta'
+
+    def frecuencia_y_dias(m, cronico):
+        nombre = G.med[m][0].lower()
+        if cronico:
+            return R.choice(['cada 24 horas', 'cada 12 horas', 'cada 24 horas', 'por la noche', 'en ayunas']), 30
+        if re.search(r'cilina|cef|micina|floxacino|metronidazol|sulfametoxazol|nitrofurant|doxiciclina|clindamicina', nombre):
+            return R.choice(['cada 8 horas', 'cada 12 horas', 'cada 6 horas']), R.choice([5, 7, 7, 10, 14])
+        if re.search(r'paracetamol|ibuprofeno|naproxeno|diclofenaco|ketorolaco|metamizol|tramadol', nombre):
+            return R.choice(['cada 8 horas', 'cada 6 horas', 'cada 12 horas en caso de dolor']), R.choice([3, 5, 5, 7])
+        return R.choice(['cada 8 horas', 'cada 12 horas', 'cada 24 horas', 'por la noche']), R.choice([5, 7, 10, 14, 30])
 
     for c in citas:
-        if c['estado'] != 'atendida' or c['u'] not in farmacia_de or R.random() > 0.57:
+        if c['estado'] != 'atendida' or c['u'] not in G.farmacia_de or c.get('destino') == 'defuncion' or R.random() > 0.57:
             continue
         rid = len(filas['receta']) + 1
         exp = c['fh'] + timedelta(minutes=R.randrange(15, 45))
         fs = exp + timedelta(minutes=R.randrange(10, 2800))
-        fid = farmacia_de[c['u']]
-        if R.random() > 0.85 or fs > AHORA:
+        fid = G.farmacia_de[c['u']]
+        if R.random() > 0.85 or fs > min(AHORA, muerte_dt(c['p'])):
             fid_s, fs = None, None
         else:
             fid_s = fid
-        filas['receta'].append((rid, c['id'], fid_s, fs, f'FIC-R{rid:07d}', exp, 72, exp + timedelta(hours=72)))
-        for m in R.sample(surtido[fid], R.choices([1, 2, 3], [45, 35, 20])[0]):
-            pres = medicamentos[m].lower()
-            dosis = ('1 tableta' if 'tableta' in pres else '1 cápsula' if 'cápsula' in pres
-                     else '10 mL' if 'solución' in pres or 'suspensión' in pres else '1 aplicación')
-            cant = R.randrange(1, 5)
-            dada = 0 if fid_s is None else (cant if R.random() < 0.9 else R.randrange(0, cant))
-            filas['detalle_receta'].append((len(filas['detalle_receta']) + 1, rid, m, dosis,
-                                            R.choice(['cada 8 horas', 'cada 12 horas', 'cada 24 horas']),
-                                            R.choice([3, 5, 7, 10, 14, 30]), cant, dada))
+        filas['receta'].append((rid, c['id'], fid_s, '', exp, 72, fs))
+        e = edad(personas[c['p']]['nac'], exp.date())
+        cronico = c['plan'] == 'cronico'
+        ops = medicamentos(c['dx'].split(' ', 1)[0], c['cat'], e, fid, c['tipo'] == 'urgencia')
+        if not ops:                                             # control sin fármacos (p. ej. niño sano): sin receta
+            filas['receta'].pop()
+            continue
+        for k3, m in enumerate(R.sample(ops, min(len(ops), R.choices([1, 2, 3, 4], [40, 33, 20, 7] if cronico else [45, 35, 18, 2])[0]))):
+            frec, dur = frecuencia_y_dias(m, cronico)
+            cant = R.randrange(1, 4) if cronico else R.randrange(1, 3)
+            if fid_s is None:
+                dada = 0
+            elif R.random() < 0.9:
+                dada = cant
+            else:                                               # surtido parcial; el primero siempre se entrega
+                dada = R.randrange(1 if k3 == 0 else 0, cant) if cant > 1 else (1 if k3 == 0 else 0)
+            filas['detalle_receta'].append((len(filas['detalle_receta']) + 1, rid, m, dosis(m, e), frec, dur, cant, dada))
 
     # ------------------------------------------------------------------ estudios
+    def estudios_para(cie, cat, sexo, e, u):
+        clave = (cie, cat, sexo, min(e, 100), u)
+        r = cache_est.get(clave)
+        if r is None:
+            def apto(i):
+                regla = P.ESTUDIO_SEXO_EDAD.get(i)
+                area = G.estudios[i][0]
+                return (area in areas[u] and (u, area) in G.liberadores
+                        and (regla is None or ((regla[0] is None or regla[0] == sexo) and regla[1] <= e <= regla[2])))
+            propios = P.por_clave(P.ESTUDIOS_POR_CLAVE, cie)
+            r = ([i for i in (propios if propios is not None else G.est_cat.get(cat, [])) if i in G.estudios and apto(i)]
+                 or ([] if propios == [] else [i for i in (1, 9, 27) if i in G.estudios and apto(i)]))
+            cache_est[clave] = r
+        return r
+
     for c in citas:
-        if c['estado'] != 'atendida' or R.random() > (0.28 if c['tipo'] == 'urgencia' else 0.18):
+        if c['estado'] != 'atendida' or c.get('destino') == 'defuncion' or R.random() > (0.28 if c['tipo'] == 'urgencia' else 0.16):
             continue
-        u = c['u']
-        posibles = [i for i in estudios if area_estudio[i] in areas[u] and area_estudio[i] in AREAS_ESTUDIO]
+        u, p = c['u'], c['p']
+        posibles = estudios_para(c['dx'].split(' ', 1)[0], c['cat'], personas[p]['sexo'],
+                                 edad(personas[p]['nac'], c['fh'].date()), u)
         if not posibles:
             continue
+        clase_ = G.estudios[R.choice(posibles)][1]              # cada solicitud es de un solo tipo (v15)
+        posibles = [i for i in posibles if G.estudios[i][1] == clase_]
         elegidos = R.sample(posibles, min(len(posibles), R.choices([1, 2, 3], [50, 32, 18])[0]))
         sid = len(filas['solicitud_estudio']) + 1
         urgente = c['tipo'] == 'urgencia'
@@ -458,266 +1458,361 @@ def main():
             cita_lab = d.replace(hour=R.randrange(7, 11), minute=R.choice([0, 20, 40]))
         admision = cita_lab + timedelta(minutes=R.randrange(0, 25))
         entrega = admision + timedelta(hours=R.randrange(2, 6) if urgente else R.randrange(20, 74))
-        if R.random() < 0.04:
-            estado, admision, entrega = 'cancelada', None, None
+        if R.random() < 0.04 or entrega > muerte_dt(p):
+            estado_s, admision, entrega = 'cancelada', None, None
         elif entrega <= AHORA:
-            estado = 'entregada'
+            estado_s = 'completada'
         elif admision <= AHORA:
-            estado, entrega = 'en proceso', None
+            estado_s, entrega = R.choice(['recibida', 'en_proceso']), None
         else:
-            estado, admision, entrega = 'solicitada', None, None
-        principal = min((area_estudio[i] for i in elegidos), key=AREAS_ESTUDIO.index)
-        filas['solicitud_estudio'].append((sid, c['id'], areas[u][principal], R.choice(capturistas[u]),
-                                           f'FIC-S{sid:07d}', f'FIC-C{sid:07d}',
-                                           'urgente' if urgente else 'ordinaria', estado, R.choice(diagnosticos),
-                                           None, orden, cita_lab, admision, entrega))
+            estado_s, admision, entrega = 'solicitada', None, None
+        recibe = 45 if clase_ == 'laboratorio' and 45 in areas[u] else G.estudios[elegidos[0]][0]
+        filas['solicitud_estudio'].append((sid, c['id'], areas[u][recibe], quien(G.capturista[u], orden.date()), '',
+                                           orden.date(), clase_, c['dx'], None, admision, entrega, estado_s))
         for i in elegidos:
             did = len(filas['detalle_solicitud']) + 1
-            gab = texto(estudios[i]['area']) in AREAS_GABINETE
-            listo = estado == 'entregada'
-            quien = medicos.get((u, area_estudio[i]))
-            metodo = R.choice(['Radiografía digital', 'Ultrasonografía', 'Registro electrofisiológico'] if gab else
-                              ['Fotometría automatizada', 'Citometría de flujo', 'Inmunoensayo', 'Microscopía'])
-            filas['detalle_solicitud'].append((did, sid, i, areas[u][area_estudio[i]],
-                                               R.choice(quien) if listo and quien else None, metodo,
-                                               entrega if listo else None))
-            if gab:
-                filas['detalle_gabinete'].append((did, 'Sin alteraciones aparentes (texto ficticio).' if listo else None,
-                                                  f'ficticio/gabinete/{did:07d}.dcm' if listo else None))
+            area_e = G.estudios[i][0]
+            listo = estado_s == 'completada'
+            libera = quien(R.choice(G.liberadores[(u, area_e)]), entrega.date()) if listo else None
+            if clase_ == 'gabinete':
+                pl = G.plantillas.get(i)
+                metodo = texto(pl['metodo'])[:80] if pl else 'Estudio de gabinete'
+                filas['detalle_solicitud'].append((did, sid, i, areas[u][area_e], libera, metodo, entrega if listo else None))
+                hallazgo = R.random() < 0.18
+                interp = (texto(pl['interpretacion_hallazgo_ejemplo' if hallazgo else 'interpretacion_normal']) if pl
+                          else 'Sin alteraciones aparentes') if listo else None
+                ext = (texto(pl['archivo_ejemplo']) or '.dcm').rsplit('.', 1)[-1] if pl else 'dcm'
+                filas['detalle_gabinete'].append((did, interp, ext if listo else None))
                 continue
+            filas['detalle_solicitud'].append((did, sid, i, areas[u][area_e], libera, R.choice(P.METODOS_LABORATORIO),
+                                               entrega if listo else None))
             filas['detalle_laboratorio'].append((did,))
             if not listo:
                 continue
-            for de, par in renglones[i]:
-                if par['valor_ref_min'] is not None:
+            for de, par in G.renglones[i]:
+                numero = palabra = None
+                if par['valor_ref_min'] is not None and par['valor_ref_max'] is not None:
                     lo, hi = float(par['valor_ref_min']), float(par['valor_ref_max'])
                     margen = (hi - lo) * 0.12 if R.random() < 0.25 else -(hi - lo) * 0.05
-                    valor = f'{max(0.0, R.uniform(lo - margen, hi + margen)):.{2 if hi < 20 else 1}f}'
+                    numero = f'{max(0.0, R.uniform(lo - margen, hi + margen)):.{2 if hi < 20 else 1}f}'
                 else:
                     ref = texto(par['valor_ref_texto']) or 'Normal'
                     if 'Negativo' in ref:
-                        valor = 'Negativo' if R.random() < 0.9 else 'Positivo'
+                        palabra = 'Negativo' if R.random() < 0.9 else 'Positivo'
                     elif 'No reactivo' in ref:
-                        valor = 'No reactivo' if R.random() < 0.95 else 'Reactivo'
+                        palabra = 'No reactivo' if R.random() < 0.95 else 'Reactivo'
                     else:
-                        valor = ref[:100]
-                filas['resultado'].append((len(filas['resultado']) + 1, did, de, valor))
-
-    # ------------------------------------------------------------------ hospitalización
-    camas = defaultdict(list)                                   # area_unidad -> [(cama, [intervalos])]
-
-    def libre(intervalos, ini, fin):
-        f = fin or datetime.max
-        return all(f <= a or ini >= (b or datetime.max) for a, b in intervalos)
-
-    def ocupar(au, ini, fin, excluir=None):
-        for cama, intervalos in camas[au]:
-            if cama != excluir and libre(intervalos, ini, fin):
-                intervalos.append((ini, fin))
-                return cama
-        cid = len(filas['cama']) + 1
-        n = len(camas[au]) + 1
-        filas['cama'].append((cid, au, f'C-{n:02d}', f'Sala {1 + (n - 1) // 6}',
-                              R.choices(['disponible', 'en limpieza', 'mantenimiento'], [94, 4, 2])[0]))
-        camas[au].append((cid, [(ini, fin)]))
-        return cid
-
-    ocupado_paciente = defaultdict(list)
-    hospitalizaciones = []
-    for c, ingreso in sorted(hosp_candidatas, key=lambda x: x[1]):
-        u = c['u']
-        e = edad(personas[c['p']]['nac'])
-        ops = [a for a in AREAS_HOSPITAL if a in areas[u] and (a != 14 or e < 16)
-               and (a != 16 or (personas[c['p']]['sexo'] == 'M' and e >= 14))]
-        if e < 16 and 14 in ops:
-            ops = [14]
-        if not ops or ingreso >= AHORA:
-            continue
-        fin = ingreso + timedelta(days=R.choices([1, 2, 3, 5, 8, 12], [28, 25, 20, 15, 8, 4])[0], hours=R.randrange(8))
-        if fin >= AHORA:
-            fin = None
-        if not libre(ocupado_paciente[c['p']], ingreso, fin):
-            continue
-        ocupado_paciente[c['p']].append((ingreso, fin))
-        hid = len(filas['hospitalizacion']) + 1
-        filas['hospitalizacion'].append((hid, c['id'], ingreso, c['motivo']))
-        au = areas[u][R.choice(ops)]
-        if fin and fin - ingreso > timedelta(days=3) and R.random() < 0.2:      # cambio de cama
-            medio = ingreso + (fin - ingreso) / 2
-            medio = medio.replace(second=0, microsecond=0)
-            c1 = ocupar(au, ingreso, medio)
-            filas['asignacion_cama'].append((hid, c1, ingreso, medio))
-            filas['asignacion_cama'].append((hid, ocupar(au, medio, fin, excluir=c1), medio, fin))
-        else:
-            filas['asignacion_cama'].append((hid, ocupar(au, ingreso, fin), ingreso, fin))
-        equipo = R.sample(medicos_unidad[u], min(len(medicos_unidad[u]), R.randrange(1, 4)))
-        filas['hospitalizacion_empleado'] += [(hid, m) for m in equipo]
-        if fin:
-            eid = len(filas['egreso']) + 1
-            filas['egreso'].append((eid, hid, fin, R.choices(['alta médica', 'alta voluntaria', 'traslado'], [90, 5, 5])[0],
-                                    'El propio paciente' if e >= 18 and R.random() < 0.5 else 'Familiar responsable (ficticio)'))
-            for ind in R.sample(['Reposo relativo en casa', 'Acudir a su UMF en 7 días', 'Tomar los medicamentos indicados',
-                                 'Acudir a urgencias ante datos de alarma', 'Dieta blanda'], R.randrange(1, 4)):
-                filas['egreso_indicacion'].append((eid, ind))
-        hospitalizaciones.append(dict(id=hid, cita=c, ingreso=ingreso, fin=fin, equipo=equipo))
+                        palabra = ref if len(ref) <= 80 else 'Normal'
+                filas['resultado'].append((len(filas['resultado']) + 1, did, de, numero, palabra))
 
     # ------------------------------------------------------------------ expediente y notas
     primera = {}
     for c in citas:
         primera.setdefault(c['p'], c['fh'].date())
     for p, info in personas.items():
+        inicio = cobertura[p][0][0] if cobertura[p] else info['nac']
         tope = min(primera.get(p, HOY), HOY)
-        filas['expediente'].append((p, p, fecha_entre(max(info['nac'], date(2010, 1, 1)), tope),
-                                    R.choices(['O+', 'A+', 'B+', 'O-', 'A-', 'AB+', 'B-', 'AB-'], [59, 24, 9, 3, 2, 2, 0.6, 0.4])[0]))
+        filas['expediente'].append((p, p, fecha_entre(min(max(info['nac'], inicio), tope), tope),
+                                    R.choices(*P.TIPOS_SANGRE)[0]))
         if R.random() < 0.18:
-            for a in R.sample(['Penicilina', 'Sulfonamidas', 'AINEs', 'Látex', 'Mariscos', 'Polen'], R.choice([1, 1, 2])):
-                filas['expediente_alergia'].append((p, a))
-        if edad(info['nac']) > 35 and R.random() < 0.38:
-            for a in R.sample(['Diabetes mellitus tipo 2', 'Hipertensión arterial', 'Asma', 'Dislipidemia',
-                               'Hipotiroidismo', 'Enfermedad renal crónica'], R.choice([1, 1, 2])):
-                filas['expediente_padecimiento'].append((p, a))
+            vistas = set()
+            for _ in range(R.choice([1, 1, 1, 2, 2, 3])):
+                a = elegir(P.ALERGIAS, G.alergias_acum)
+                if a not in vistas:
+                    vistas.add(a)
+                    filas['alergia_expediente'].append((p, a))
+        for idx, _ in info['cronicos']:
+            filas['padecimiento_expediente'].append((p, G.padec[idx][0]))
 
-    catalogo_notas = [('Inicial', 'consulta'), ('Evolución', 'consulta'), ('Interconsulta', 'consulta'),
-                      ('Referencia', 'consulta'), ('Inicial', 'urgencias'), ('Evolución', 'urgencias'),
-                      ('Ingreso', 'hospitalización'), ('Evolución', 'hospitalización'), ('Egreso', 'hospitalización')]
-    filas['tipo_nota'] = [(i, n, x) for i, (n, x) in enumerate(catalogo_notas, 1)]
-    tipo_nota = {v: i for i, v in enumerate(catalogo_notas, 1)}
-
-    def nota(p, tipo, quien, fh, grave=False):
+    def nota(p, tipo, quien_, fh, sintomas, diag, grav, e, c):
         nid = len(filas['nota_medica']) + 1
-        v = vitales(p, grave)
-        filas['nota_medica'].append((
-            nid, p, tipo_nota[tipo], quien, fh, R.choice(por_gravedad['Moderada' if not grave else 'Grave']),
-            R.choice(diagnosticos),
-            R.choice(['Control en un mes', 'Continuar tratamiento y vigilar datos de alarma', 'Dieta y ejercicio',
-                      'Solicitar estudios de control', 'Abundantes líquidos y reposo']),
-            R.choices(['Bueno', 'Reservado', 'Malo'], [82, 15, 3])[0], v['peso'], v['talla'], v['ta'], v['temp'],
-            v['fc'], v['glu'], v['sat']))
+        filas['nota_medica'].append((nid, p, G.tipo_nota[tipo], quien_, fh, sintomas, diag, pronostico(grav),
+                                     recomendaciones(c, e)))
         return nid
 
     vistos = set()
+    con_diabetes = {i for i, x in enumerate(G.padec) if x[0].startswith(('Diabetes', 'Hipertensión'))}
     for c in citas:
-        if c['estado'] != 'atendida':
+        if c['estado'] not in ('atendida', 'en_atencion'):
             continue
-        if c['tipo'] == 'consulta':
-            t = 'Evolución' if c['p'] in vistos else 'Inicial'
-            if R.random() < 0.05:
-                t = R.choice(['Interconsulta', 'Referencia'])
-            vistos.add(c['p'])
-            filas['nota_consulta'].append((nota(c['p'], (t, 'consulta'), c['medico'], c['fh'] + timedelta(minutes=10)), c['id']))
-        else:
-            pasos = ['Inicial'] + (['Evolución'] if R.random() < 0.3 else [])
-            for k, t in enumerate(pasos):
-                nid = nota(c['p'], (t, 'urgencias'), c['medico'], c['fh'] + timedelta(minutes=30 + 90 * k), True)
-                filas['nota_urgencia'].append((nid, c['id']))
-    for h in hospitalizaciones:
-        pasos = [('Ingreso', h['ingreso'] + timedelta(minutes=40))]
-        hasta = h['fin'] or AHORA
-        for d in range(1, min(4, max(1, (hasta - h['ingreso']).days))):
-            pasos.append(('Evolución', h['ingreso'] + timedelta(days=d)))
-        if h['fin']:
-            pasos.append(('Egreso', h['fin'] - timedelta(minutes=30)))
-        for t, fh in pasos:
-            nid = nota(h['cita']['p'], (t, 'hospitalización'), R.choice(h['equipo']), fh, t == 'Ingreso')
-            filas['nota_hospitalizacion'].append((nid, h['id']))
+        p, d = c['p'], c['fh'].date()
+        e = edad(personas[p]['nac'], d)
+        if c['tipo'] != 'urgencia':
+            if p not in vistos:
+                t = 'Historia Clínica' if c['tipo'] == 'medicina_familiar' else 'Nota de Primera Vez'
+            elif c['tipo'] == 'especialidad':
+                t = 'Nota de Interconsulta' if R.random() < 0.3 else 'Nota de Evolución'
+            elif c['plan'] == 'trabajo':
+                t = 'Nota de Salud en el Trabajo'
+            elif c['plan'] == 'nino':
+                t = 'Nota de Control Niño Sano'
+            elif c['plan'] == 'prenatal':
+                t = 'Nota de Control Prenatal'
+            elif c['plan'] == 'cronico' and any(x[0] in con_diabetes for x in personas[p]['cronicos']) and R.random() < 0.7:
+                t = 'Nota de Control Crónico (DiabetIMSS)'
+            else:
+                t = R.choices(['Nota de Evolución', 'Nota de Referencia y Traslado', 'Nota de Contrarreferencia'], [90, 6, 4])[0]
+            vistos.add(p)
+            nid = nota(p, t, c['medico'], c['fh'] + timedelta(minutes=10), texto_sintomas(c), c['dx'], c['grav'], e, c)
+            v = vitales(p, d, c['plan'] == 'cronico')
+            filas['nota_consulta'].append((nid, c['id'], v['peso'], v['talla'], v['ta'], v['temp'], v['fc'], v['glu'], v['sat']))
+            continue
+        pasos = ['Nota Inicial de Urgencias']
+        if c['estado'] == 'atendida':
+            if c['color'] == 'rojo':
+                pasos.append('Nota de Choque y Reanimación')
+            if R.random() < 0.3:
+                pasos.append(R.choice(['Nota de Evolución de Urgencias', 'Nota de Observación de Urgencias']))
+        grav = 'Grave' if c['color'] in ('rojo', 'naranja') else c['grav']
+        for k3, t in enumerate(pasos):
+            fh = c['fh'] + timedelta(minutes=30 + 40 * k3)
+            if c['egreso_urg'] and fh > c['egreso_urg']:
+                break
+            filas['nota_urgencia'].append((nota(p, t, c['medico'], fh, texto_sintomas(c), c['dx'], grav, e, c), c['id']))
+        if c['estado'] == 'atendida' and c['destino'] != 'defuncion':
+            t = 'Nota de Traslado de Urgencias' if c['destino'] in ('traslado', 'hospitalizacion') else 'Nota de Egreso de Urgencias'
+            fh = max(c['egreso_urg'] - timedelta(minutes=10), c['fh'] + timedelta(minutes=31))
+            filas['nota_urgencia'].append((nota(p, t, c['medico'], min(fh, c['egreso_urg']), texto_sintomas(c), c['dx'],
+                                                'Moderada' if grav == 'Grave' else 'Leve', e, c), c['id']))
+
+    # ------------------------------------------------------------------ afiliaciones y registros con ID
+    for p in sorted(afil):
+        for f in afil[p]:
+            f[0] = len(filas['afiliacion']) + 1
+            filas['afiliacion'].append(f)
+    registros.sort(key=lambda r: (r[4], r[1], r[2]))
+    for i, r in enumerate(registros, 1):
+        r[0] = i
 
     # ------------------------------------------------------------------ incapacidades
-    filas['tipo_incapacidad'] = [(1, 'INI', 'Inicial', 'Primer certificado del padecimiento'),
-                                 (2, 'SUB', 'Subsecuente', 'Continuación de una incapacidad previa'),
-                                 (3, 'REC', 'Recaída', 'Reaparición del padecimiento después del alta')]
-
-    def vigentes(p, dia):
-        return [a for a, ini, baja in afil.get(p, []) if ini <= dia and (baja is None or baja > dia)]
-
-    aptas = [c for c in citas if c['estado'] == 'atendida' and asegurados.get(c['p']) in (1, 5)
-             and 18 <= edad(personas[c['p']]['nac']) <= 65 and vigentes(c['p'], c['fh'].date())]
-    for c in R.sample(aptas, min(320, len(aptas))):
+    for c in citas:                                             # en orden: cada serie empieza con su inicial
+        if 'incap' not in c or c['estado'] != 'atendida':
+            continue
+        tipo, ramo, inicio, dias = c['incap']
         iid = len(filas['incapacidad']) + 1
-        p, dia = c['p'], c['fh'].date()
-        maternidad = personas[p]['sexo'] == 'M' and edad(personas[p]['nac']) <= 45 and R.random() < 0.15
-        ramo = 3 if maternidad else R.choices([1, 2], [86, 14])[0]
-        dias = R.choice([42, 84]) if ramo == 3 else R.randrange(7, 46) if ramo == 2 else R.choice([1, 2, 3, 3, 5, 7, 14, 28])
-        doctores = medicos_unidad.get(c['u'])
-        filas['incapacidad'].append((iid, c['id'], ramo, R.choices([1, 2, 3], [70, 25, 5])[0],
-                                     R.choice(doctores) if doctores and R.random() < 0.55 else None,
-                                     f'FIC-I{iid:07d}', dia, dia, dias,
-                                     R.choice(['INE', 'Pasaporte', 'Cartilla de salud']), f'FIC{iid:09d}'))
-        filas['incapacidad_afiliacion'] += [(iid, a) for a in vigentes(p, dia)]
+        filas['incapacidad'].append((iid, c['id'], c['medico'], G.ramo_id[ramo], G.tipo_inc[tipo], '', c['fh'].date(),
+                                     inicio, dias, R.choice(['INE', 'pasaporte', 'licencia']), ''))
+        filas['cubre_empleo'] += [(iid, a[0]) for a in vigentes(c['p'], inicio)]
 
-    # ------------------------------------------------------------------ escritura
-    plan = [
-        ('organizacion.consultorio', 'consultorio_id unidad_medica_id area_unidad_id numero'),
-        ('personal.empleado', 'empleado_id area_unidad_id especialidad_id matricula curp nombres primer_apellido segundo_apellido puesto tipo_contrato cedula_profesional cedula_especialidad'),
-        ('personal.empleado_telefono', 'empleado_id telefono'),
-        ('derechohabiencia.derechohabiente', 'derechohabiente_id consultorio_id turno curp nombres primer_apellido segundo_apellido sexo fecha_nacimiento lugar_nacimiento estatus calle numero_exterior numero_interior colonia codigo_postal ciudad municipio estado'),
-        ('derechohabiencia.derechohabiente_telefono', 'derechohabiente_id telefono'),
-        ('derechohabiencia.asegurado', 'derechohabiente_id parentesco_id nss'),
-        ('derechohabiencia.beneficiario', 'derechohabiente_id'),
-        ('afiliacion.afiliacion', 'afiliacion_id asegurado_id registro_patronal_id modalidad_id puesto_trabajo fecha_inicio_vigencia fecha_fin_vigencia fecha_baja'),
-        ('derechohabiencia.registro_beneficiario', 'registro_beneficiario_id asegurado_id beneficiario_id parentesco_id fecha_alta fecha_fin_vigencia'),
-        ('consulta.cita', 'cita_id derechohabiente_id area_unidad_id consultorio_id empleado_id fecha_hora tipo motivo estado'),
-        ('consulta.urgencia', 'cita_id fecha_hora_egreso destino'),
-        ('consulta.triage', 'cita_id triage_id color motivo_atencion fecha_hora_inicio fecha_hora_fin talla peso temperatura presion_arterial frecuencia_cardiaca glucosa saturacion_oxigeno apertura_ocular respuesta_verbal respuesta_motora'),
-        ('farmacia.farmacia', 'farmacia_id unidad_medica_id nombre horario'),
-        ('farmacia.farmacia_medicamento', 'farmacia_id medicamento_id'),
-        ('farmacia.receta', 'receta_id cita_id farmacia_id fecha_surtido folio fecha_expedicion horas_limite fecha_hora_limite'),
-        ('farmacia.detalle_receta', 'detalle_receta_id receta_id medicamento_id dosis frecuencia duracion_dias cantidad cantidad_surtida'),
-        ('laboratorio.solicitud_estudio', 'solicitud_estudio_id cita_id area_unidad_id empleado_captura_id folio_solicitud folio_cita tipo_solicitud estado diagnostico_presuntivo complemento_diagnostico fecha_orden fecha_hora_cita fecha_hora_admision fecha_hora_entrega'),
-        ('laboratorio.detalle_solicitud', 'detalle_solicitud_id solicitud_estudio_id estudio_id area_unidad_id empleado_libera_id metodo fecha_hora_resultado'),
-        ('laboratorio.detalle_laboratorio', 'detalle_solicitud_id'),
-        ('laboratorio.detalle_gabinete', 'detalle_solicitud_id interpretacion archivo'),
-        ('laboratorio.resultado', 'resultado_id detalle_solicitud_id detalle_estudio_id valor'),
-        ('hospitalizacion.cama', 'cama_id area_unidad_id numero ubicacion estado_operativo'),
-        ('hospitalizacion.hospitalizacion', 'hospitalizacion_id cita_id fecha_hora_ingreso motivo_ingreso'),
-        ('hospitalizacion.asignacion_cama', 'hospitalizacion_id cama_id fecha_hora_inicio fecha_hora_fin'),
-        ('hospitalizacion.hospitalizacion_empleado', 'hospitalizacion_id empleado_id'),
-        ('hospitalizacion.egreso', 'egreso_id hospitalizacion_id fecha_hora tipo_egreso persona_recibe'),
-        ('hospitalizacion.egreso_indicacion', 'egreso_id indicacion'),
-        ('expediente.expediente', 'expediente_id derechohabiente_id fecha_apertura tipo_sangre'),
-        ('expediente.expediente_alergia', 'expediente_id alergia'),
-        ('expediente.expediente_padecimiento', 'expediente_id padecimiento'),
-        ('expediente.tipo_nota', 'tipo_nota_id nombre contexto'),
-        ('expediente.nota_medica', 'nota_medica_id expediente_id tipo_nota_id empleado_id fecha_hora sintomas diagnostico recomendaciones pronostico peso talla presion_arterial temperatura frecuencia_cardiaca glucosa saturacion_oxigeno'),
-        ('expediente.nota_consulta', 'nota_medica_id cita_id'),
-        ('expediente.nota_urgencia', 'nota_medica_id cita_id'),
-        ('expediente.nota_hospitalizacion', 'nota_medica_id hospitalizacion_id'),
-        ('incapacidad.tipo_incapacidad', 'tipo_incapacidad_id clave nombre descripcion'),
-        ('incapacidad.incapacidad', 'incapacidad_id cita_id ramo_seguro_id tipo_incapacidad_id empleado_autoriza_id serie_folio fecha_expedicion fecha_inicio dias_autorizados documento_identificacion numero_identificacion'),
-        ('incapacidad.incapacidad_afiliacion', 'incapacidad_id afiliacion_id'),
-    ]
-    c = Carga('csv_inventados')
-    for tabla, columnas in plan:
-        c.tabla(tabla, columnas.split(), filas[tabla.split('.')[1]])
+    # ------------------------------------------------------------------ estatus y cierre de adscripciones
+    for p, info in personas.items():
+        if info['muerte']:
+            for a in adscripciones[p]:
+                if a[5] is None:
+                    a[5] = info['muerte']
+            info['estatus'] = 'baja'
+        elif cubierto(p, HOY):
+            info['estatus'] = 'vigente'
+        else:
+            info['estatus'] = 'no_vigente'
+            ultimo = cobertura[p][-1][1] if cobertura[p] else None
+            if ultimo and ultimo < HOY - timedelta(days=365) and R.random() < 0.4:
+                info['estatus'] = 'baja'                        # perdió el derecho hace más de un año
+                for a in adscripciones[p]:
+                    if a[5] is None:
+                        a[5] = max(ultimo, a[4])
+                # la baja cierra también sus registros, como beneficiario y como titular (el derecho ya había terminado)
+                for r in reg_de[p] + reg_titular[p]:
+                    if r[5] is None or r[5] > ultimo:
+                        r[5] = max(ultimo, r[4])
+    for p in sorted(adscripciones):
+        for a in adscripciones[p]:
+            a[0] = len(filas['adscripcion']) + 1
+            filas['adscripcion'].append(a)
 
-    extra = f"""
--- Atributos inventados sobre filas que sí vienen del zip.
--- Primas: valores de referencia por clase de riesgo; la asignación a cada registro es inventada.
-UPDATE afiliacion.registro_patronal SET
-    clase    = 1 + registro_patronal_id % 5,
-    fraccion = lpad((1 + registro_patronal_id * 7 % 276)::text, 3, '0'),
-    prima    = (ARRAY[0.54355, 1.13065, 2.59840, 4.65325, 7.58875])[1 + registro_patronal_id % 5],
-    estado   = CASE WHEN registro_patronal_id % 23 = 0 THEN 'Suspendido' ELSE 'Activo' END;
+    # ------------------------------------------------------------------ derechohabientes
+    for p, info in personas.items():
+        d = info['hogar']['dir']
+        nacio = estado if R.random() < 0.78 else R.choice(otros_estados or [estado])
+        filas['derechohabiente'].append((p, curp_base(info['nom'], info['ap1'], info['ap2'], info['nac'], info['sexo']),
+                                         info['nom'], info['ap1'], info['ap2'], info['sexo'], info['nac'], nacio,
+                                         info['estatus'], *d))
+        if R.random() < 0.7:
+            t1 = telefono()
+            filas['telefono_derechohabiente'].append((p, t1))
+            if R.random() < 0.2:
+                t2 = telefono()
+                if t2 != t1:
+                    filas['telefono_derechohabiente'].append((p, t2))
+    for p, c in sorted(calidad.items()):                       # el NSS se completa al unir (es único nacional)
+        if afil.get(p):
+            alta = min(a[5] for a in afil[p])
+            filas['asegurado'].append((p, parentesco[c], f'{alta:%y}{personas[p]["nac"]:%y}'))
+    filas['beneficiario'] = [(p,) for p in sorted(reg_de) if reg_de[p]]
+    filas['registro_beneficiario'] = registros
 
-UPDATE organizacion.area_unidad SET piso_ala = 'Piso ' || (1 + area_unidad_id % 3)
- WHERE unidad_medica_id IN ({', '.join(map(str, sorted(activas)))});
+    # ------------------------------------------------------------------ escritura de las partes
+    carpeta = os.path.join(PARTES, f'{k:02d}')
+    os.makedirs(carpeta, exist_ok=True)
+    for tabla, columnas, por_estado in PLAN:
+        if not por_estado:
+            continue
+        nombre = tabla.split('.')[1]
+        ancho = len(columnas.split())
+        lista = filas[nombre]
+        assert all(len(f) == ancho for f in lista), tabla
+        with open(os.path.join(carpeta, tabla + '.csv'), 'w', newline='', encoding='utf-8') as f:
+            csv.writer(f, lineterminator='\n').writerows(lista)
+    conteo = {'P': len(personas)}
+    conteo.update({e: len(filas[e]) for e in ENTIDADES})
+    return k, conteo
 
-UPDATE incapacidad.ramo_seguro SET descripcion = CASE clave
-    WHEN 'EG'  THEN 'Padecimiento no relacionado con el trabajo'
-    WHEN 'RT'  THEN 'Accidente o enfermedad con motivo del trabajo'
-    ELSE 'Descanso antes y después del parto' END;
-"""
-    c.escribir('sql/21_carga_datos_inventados.sql', 'Carga de datos INVENTADOS (ficticios)', [
-        ('organizacion.consultorio', 'consultorio_id'), ('personal.empleado', 'empleado_id'),
-        ('derechohabiencia.derechohabiente', 'derechohabiente_id'), ('afiliacion.afiliacion', 'afiliacion_id'),
-        ('derechohabiencia.registro_beneficiario', 'registro_beneficiario_id'), ('consulta.cita', 'cita_id'),
-        ('farmacia.farmacia', 'farmacia_id'), ('farmacia.receta', 'receta_id'),
-        ('farmacia.detalle_receta', 'detalle_receta_id'), ('laboratorio.solicitud_estudio', 'solicitud_estudio_id'),
-        ('laboratorio.detalle_solicitud', 'detalle_solicitud_id'), ('laboratorio.resultado', 'resultado_id'),
-        ('hospitalizacion.cama', 'cama_id'), ('hospitalizacion.hospitalizacion', 'hospitalizacion_id'),
-        ('hospitalizacion.egreso', 'egreso_id'), ('expediente.expediente', 'expediente_id'),
-        ('expediente.tipo_nota', 'tipo_nota_id'), ('expediente.nota_medica', 'nota_medica_id'),
-        ('incapacidad.tipo_incapacidad', 'tipo_incapacidad_id'), ('incapacidad.incapacidad', 'incapacidad_id'),
-    ], extra)
+
+def columnas_de(tabla):
+    return next(c.split() for t, c, _ in PLAN if t == tabla)
+
+
+# ---------------------------------------------------------------------------------------------- unión
+def unir_tabla(args):
+    """Junta las partes de una tabla en un solo CSV con los IDs definitivos."""
+    tabla, desplazamientos, n_estados = args
+    columnas = columnas_de(tabla)
+    mover = [(columnas.index(col), ent) for col, ent in DESPLAZA.get(tabla, {}).items()]
+    rnd = random.Random(f'{SEMILLA}:{tabla}')
+    usados, consecutivo = set(), defaultdict(int)
+    i_curp = columnas.index('curp') if tabla == 'derechohabiencia.derechohabiente' else None
+    i_nac = columnas.index('fecha_nacimiento') if i_curp is not None else None
+    filas = 0
+    with open(os.path.join(CARPETA, tabla + '.csv'), 'w', newline='', encoding='utf-8') as salida:
+        w = csv.writer(salida, lineterminator='\n')
+        w.writerow(columnas)
+        for k in range(n_estados):
+            ruta = os.path.join(PARTES, f'{k:02d}', tabla + '.csv')
+            if not os.path.exists(ruta):
+                continue
+            off = desplazamientos[k]
+            with open(ruta, newline='', encoding='utf-8') as f:
+                for fila in csv.reader(f):
+                    for i, ent in mover:
+                        if fila[i]:
+                            fila[i] = str(int(fila[i]) + off.get(ent, 0))
+                    if i_curp is not None:
+                        fila[i_curp] = curp_completa(fila[i_curp], int(fila[i_nac][:4]), usados, rnd)
+                    elif tabla == 'derechohabiencia.asegurado':
+                        fila[2] = nss(fila[2], consecutivo)
+                    elif tabla == 'farmacia.receta':
+                        fila[3] = f'FIC-R{int(fila[0]):08d}'
+                    elif tabla == 'laboratorio.solicitud_estudio':
+                        fila[4] = f'FIC-S{int(fila[0]):08d}'
+                    elif tabla == 'incapacidad.incapacidad':
+                        fila[5], fila[10] = f'FIC-I{int(fila[0]):08d}', f'FIC{int(fila[0]):09d}'
+                    elif tabla == 'laboratorio.detalle_gabinete' and fila[2]:
+                        fila[2] = f'ficticio/gabinete/{int(fila[0]):08d}.{fila[2]}'
+                    w.writerow(fila)
+                    filas += 1
+    return tabla, filas
+
+
+def nss(anios_, consecutivo):
+    """NSS de 11 dígitos: subdelegación '00' (ficticia), año de alta, año de nacimiento, consecutivo y dígito."""
+    alta, nac = int(anios_[:2]), anios_[2:]
+    for k in range(100):                                        # si se agota el consecutivo, el año de alta siguiente
+        prefijo = f'00{(alta + k) % 100:02d}{nac}'
+        if consecutivo[prefijo] < 10000:
+            n10 = f'{prefijo}{consecutivo[prefijo]:04d}'
+            consecutivo[prefijo] += 1
+            return n10 + digito_luhn(n10)
+    raise RuntimeError('Sin NSS libres')
+
+
+def escribir_sql(carga, n):
+    """El script de carga de sql/: la básica inserta con todo activo; la masiva, como pg_restore. Ambas exigen
+    todas las reglas (public.fn_exigir_reglas) antes del COMMIT: si algo no cumple, no se guarda nada."""
+    script, carpeta = CARGAS[carga]['script'], CARGAS[carga]['carpeta']
+    tablas = [t for t, _, _ in PLAN]
+    sql = [f'-- Carga {carga.upper()} de datos ficticios: {n:,} derechohabientes ({len(tablas)} tablas)',
+           '-- ARCHIVO GENERADO por datos/generar_datos_inventados.py. Ejecutar desde la carpeta raíz del proyecto,',
+           '-- en una base con la estructura (sql/instalar_esquema.sql) y los catálogos del zip (sql/20):',
+           f'--   psql -v ON_ERROR_STOP=1 -d imss -f sql/{script}']
+    if carga == 'basica':
+        sql += ['-- Cada fila entra con todo activo: llaves primarias, UNIQUE, CHECK, llaves foráneas y disparadores',
+                '-- (los de participación total, al COMMIT). Antes del COMMIT, fn_exigir_reglas revisa además las',
+                '-- cardinalidades del E-R y la coherencia entre módulos. Si algo falla, no se guarda nada.',
+                r'\set ON_ERROR_STOP on', "SET client_encoding = 'UTF8';", 'BEGIN;', '']
+    else:
+        lista = ', '.join(f"'{t}'" for t in tablas)
+        sql += ['-- Volumen grande: fn_carga_masiva_inicio quita las llaves foráneas y los índices secundarios de estas',
+                '-- tablas y apaga sus disparadores (llaves primarias, UNIQUE y CHECK siguen activos); fn_carga_masiva_fin',
+                '-- los repone (la base revisa cada llave contra todas las filas) y exige todas las reglas en bloque',
+                '-- (fn_exigir_reglas: disparadores, cardinalidades del E-R y coherencia). Si algo falla, no se guarda nada.',
+                r'\set ON_ERROR_STOP on', "SET client_encoding = 'UTF8';", "SET maintenance_work_mem = '1GB';",
+                'SET synchronous_commit = off;', 'BEGIN;', '',
+                f'DO $$ BEGIN PERFORM public.fn_carga_masiva_inicio(ARRAY[{lista}]::regclass[]); END $$;', '']
+    for tabla, columnas, _ in PLAN:
+        sql.append(f"\\echo '  {tabla}'")
+        sql.append(f"\\copy {tabla} ({', '.join(columnas.split())}) FROM 'datos/{carpeta}/{tabla}.csv' "
+                   f"WITH (FORMAT csv, HEADER true)")
+    # bloques DO con PERFORM: SQL puro, sin salida y sin \\g /dev/null (que no existe en psql de Windows)
+    sql += ['', '-- Los IDs se insertaron explícitos: avanzar las secuencias.', 'DO $$', 'BEGIN']
+    for tabla, col in IDENTIDADES:
+        sql.append(f"    PERFORM setval(pg_get_serial_sequence('{tabla}', '{col}'), (SELECT max({col}) FROM {tabla}));")
+    sql += ['END $$;']
+    if carga == 'basica':
+        sql += ['', f"ANALYZE {', '.join(tablas)};",
+                r"\echo '  reglas del modelo (disparadores, cardinalidades y coherencia)'",
+                'DO $$ BEGIN PERFORM public.fn_exigir_reglas(); END $$;', '', 'COMMIT;', '']
+    else:
+        sql += ['', r"\echo '  índices, llaves foráneas y reglas del modelo'",
+                'DO $$ BEGIN PERFORM public.fn_carga_masiva_fin(); END $$;', '', 'COMMIT;', '']
+    with open(os.path.join(RAIZ, 'sql', script), 'w', encoding='utf-8') as f:
+        f.write('\n'.join(sql))
+
+
+def main():
+    global CARPETA, PARTES
+    ap = argparse.ArgumentParser(description='Genera los datos ficticios de una carga (CSV y su script en sql/).')
+    ap.add_argument('--carga', choices=sorted(CARGAS), default='masiva',
+                    help='basica: 5,000 derechohabientes, versionada en git; masiva: 1,000,000 (por omisión)')
+    ap.add_argument('--derechohabientes', type=int, help='total de derechohabientes (por omisión, el de la carga)')
+    ap.add_argument('--procesos', type=int, default=min(8, os.cpu_count() or 1), help='procesos en paralelo')
+    a = ap.parse_args()
+    n = a.derechohabientes or CARGAS[a.carga]['derechohabientes']
+    CARPETA = os.path.join(RAIZ, 'datos', CARGAS[a.carga]['carpeta'])
+    PARTES = os.path.join(CARPETA, '.partes')
+    t0 = time.time()
+    globales = preparar(n)
+    os.makedirs(CARPETA, exist_ok=True)
+    for viejo in os.listdir(CARPETA):                           # todo lo de la carpeta es generado
+        if viejo.endswith('.csv'):
+            os.remove(os.path.join(CARPETA, viejo))
+    shutil.rmtree(PARTES, ignore_errors=True)
+    print(f'  {len(G.estados)} estados, {len(G.activas)} unidades activas, {len(globales["empleado"]):,} empleados '
+          f'({time.time() - t0:.0f} s)', flush=True)
+
+    ctx = multiprocessing.get_context('fork')                   # los procesos heredan G (catálogos y personal)
+    orden = sorted(range(len(G.estados)), key=lambda x: -G.objetivo[G.estados[x]])
+    conteos = {}
+    with ctx.Pool(a.procesos) as pool:
+        for k, conteo in pool.imap_unordered(generar_estado, orden):
+            conteos[k] = conteo
+            print(f'  {G.estados[k]:34} {conteo["P"]:>9,} derechohabientes {conteo.get("cita", 0):>10,} citas '
+                  f'({time.time() - t0:.0f} s)', flush=True)
+
+    desplazamientos, acumulado = [], defaultdict(int)
+    for k in range(len(G.estados)):
+        desplazamientos.append(dict(acumulado))
+        for ent, n in conteos[k].items():
+            acumulado[ent] += n
+    for tabla, columnas, por_estado in PLAN:                    # tablas generadas una sola vez
+        if not por_estado:
+            with open(os.path.join(CARPETA, tabla + '.csv'), 'w', newline='', encoding='utf-8') as f:
+                w = csv.writer(f, lineterminator='\n')
+                w.writerow(columnas.split())
+                w.writerows(globales[tabla.split('.')[1]])
+    tareas = [(t, desplazamientos, len(G.estados)) for t, _, por_estado in PLAN if por_estado]
+    tareas.sort(key=lambda x: -sum(os.path.getsize(os.path.join(PARTES, f'{k:02d}', x[0] + '.csv'))
+                                   for k in range(len(G.estados))))
+    with ctx.Pool(a.procesos) as pool:
+        totales = dict(pool.imap_unordered(unir_tabla, tareas))
+    shutil.rmtree(PARTES, ignore_errors=True)
+    escribir_sql(a.carga, n)
+
+    total = 0
+    for tabla, _, por_estado in PLAN:
+        n = totales[tabla] if por_estado else len(globales[tabla.split('.')[1]])
+        total += n
+        print(f'  {tabla:48} {n:>11,}')
+    print(f'  {"TOTAL":48} {total:>11,}   ({time.time() - t0:.0f} s)')
 
 
 if __name__ == '__main__':
